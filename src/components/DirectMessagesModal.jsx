@@ -15,6 +15,7 @@ import { useUsers } from "../hooks/useUsers";
 import ProfilePicture from "./ProfilePicture";
 import ConversationModal from "./ConversationModal";
 import PostRepliesModal from "./PostRepliesModal";
+import ResponsiveImage from "./ResponsiveImage";
 
 const DirectMessagesModal = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
@@ -382,11 +383,21 @@ const DirectMessagesModal = ({ isOpen, onClose }) => {
                         {/* Post image or icon */}
                         {hasImage ? (
                           <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
-                            <img
-                              src={item.post.media[0].url}
-                              alt="Post"
-                              className="w-full h-full object-cover"
-                            />
+                            {item.post.media[0].imageId ? (
+                              <ResponsiveImage
+                                imageId={item.post.media[0].imageId}
+                                fallbackUrl={item.post.media[0].url}
+                                alt="Post"
+                                className="w-full h-full object-cover"
+                                progressive={false}
+                              />
+                            ) : (
+                              <img
+                                src={item.post.media[0].url}
+                                alt="Post"
+                                className="w-full h-full object-cover"
+                              />
+                            )}
                           </div>
                         ) : (
                           <div className="w-12 h-12 rounded-lg bg-[var(--color-warm-gray-200)] flex items-center justify-center flex-shrink-0">
@@ -471,4 +482,3 @@ const DirectMessagesModal = ({ isOpen, onClose }) => {
 };
 
 export default DirectMessagesModal;
-

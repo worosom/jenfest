@@ -5,10 +5,12 @@ import { collection, addDoc, serverTimestamp, doc, updateDoc } from 'firebase/fi
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { db, storage } from '../config/firebase';
 import { useAuth } from '../hooks/useAuth';
+import { useResponsiveImage } from '../hooks/useResponsiveImage';
 import GoogleMapComponent from './Map/GoogleMapComponent';
 
 const PostFormModal = ({ isOpen, onClose, post = null }) => {
   const { user } = useAuth();
+  const { uploadImage, isUploading: isUploadingImage, uploadProgress } = useResponsiveImage();
   const isEditMode = !!post;
   
   const [title, setTitle] = useState('');
@@ -155,15 +157,34 @@ const PostFormModal = ({ isOpen, onClose, post = null }) => {
         // Create new post
         let mediaUrls = [];
 
-        // Upload images if any
+        // Upload images if any - use new responsive image system
         if (selectedImages.length > 0) {
           for (const { file } of selectedImages) {
-            const resizedBlob = await resizeImage(file);
-            const filename = `posts/${user.uid}/${Date.now()}_${file.name}`;
-            const storageRef = ref(storage, filename);
-            await uploadBytes(storageRef, resizedBlob);
-            const url = await getDownloadURL(storageRef);
-            mediaUrls.push({ type: 'image', url });
+            try {
+              // Upload using responsive image system
+              const result = await uploadImage(file, {
+                authorId: user.uid,
+                postType: 'post'
+              }, `posts/${user.uid}`);
+              
+              // Store both imageId (for responsive images) and fallback URL
+              mediaUrls.push({ 
+                type: 'image', 
+                url: result.urls?.original || result.urls?.large,
+                imageId: result.id,
+                urls: result.urls // Store all URLs for future use
+              });
+            } catch (uploadError) {
+              console.error('Responsive upload failed, falling back to direct upload:', uploadError);
+              
+              // Fallback to direct upload if responsive image system fails
+              const resizedBlob = await resizeImage(file);
+              const filename = `posts/${user.uid}/${Date.now()}_${file.name}`;
+              const storageRef = ref(storage, filename);
+              await uploadBytes(storageRef, resizedBlob);
+              const url = await getDownloadURL(storageRef);
+              mediaUrls.push({ type: 'image', url });
+            }
           }
         }
 
@@ -491,7 +512,7 @@ const PostFormModal = ({ isOpen, onClose, post = null }) => {
               {uploading ? (
                 <>
                   <Loader2 size={20} className="animate-spin" />
-                  Posting...
+                  {uploadProgress || 'Posting...'}
                 </>
               ) : (
                 'Post'

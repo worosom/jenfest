@@ -1,0 +1,179 @@
+import { useState, useEffect } from 'react';
+import { getFirestore, doc, onSnapshot } from 'firebase/firestore';
+
+/**
+ * ResponsiveImage - Displays images with progressive loading and responsive sizes
+ * 
+ * This component automatically loads the appropriate image size based on viewport
+ * and uses progressive loading (blur-up) for better UX.
+ * 
+ * @param {string} imageId - Firestore document ID for the image
+ * @param {string} alt - Alt text for accessibility
+ * @param {string} className - Additional CSS classes
+ * @param {boolean} progressive - Enable progressive loading (default: true)
+ * @param {string} fallbackUrl - Fallback image URL if responsive images not available
+ */
+const ResponsiveImage = ({ 
+  imageId, 
+  alt, 
+  className = '', 
+  progressive = true,
+  fallbackUrl = null,
+  onClick = null
+}) => {
+  const [imageUrls, setImageUrls] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [currentSrc, setCurrentSrc] = useState(null);
+
+  useEffect(() => {
+    // If no imageId, use fallback
+    if (!imageId && fallbackUrl) {
+      setImageUrls({ original: fallbackUrl });
+      setCurrentSrc(fallbackUrl);
+      setIsLoading(false);
+      return;
+    }
+
+    if (!imageId) {
+      setError('No image ID provided');
+      setIsLoading(false);
+      return;
+    }
+
+    const db = getFirestore();
+    const docRef = doc(db, 'images', imageId);
+
+    const unsubscribe = onSnapshot(
+      docRef,
+      (docSnap) => {
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          
+          // Check if responsive images are available
+          if (data.thumbUrl && data.mediumUrl && data.largeUrl) {
+            const urls = {
+              thumb: data.thumbUrl,
+              medium: data.mediumUrl,
+              large: data.largeUrl,
+              original: data.originalUrl
+            };
+            setImageUrls(urls);
+            
+            // Progressive loading: start with thumb, upgrade to large
+            if (progressive) {
+              setCurrentSrc(urls.thumb);
+              
+              // Preload larger image
+              const img = new Image();
+              img.onload = () => setCurrentSrc(urls.large);
+              img.onerror = () => setCurrentSrc(urls.original); // Fallback to original
+              img.src = urls.large;
+            } else {
+              setCurrentSrc(urls.large);
+            }
+            
+            setIsLoading(false);
+          } else if (data.originalUrl || data.originalImageUrl) {
+            // Fallback to original if responsive images not ready
+            const originalUrl = data.originalUrl || data.originalImageUrl;
+            setImageUrls({ original: originalUrl });
+            setCurrentSrc(originalUrl);
+            setIsLoading(false);
+          }
+        } else {
+          // Document doesn't exist, use fallback
+          if (fallbackUrl) {
+            setImageUrls({ original: fallbackUrl });
+            setCurrentSrc(fallbackUrl);
+            setIsLoading(false);
+          } else {
+            setError('Image not found');
+            setIsLoading(false);
+          }
+        }
+      },
+      (err) => {
+        console.error('Error loading responsive image:', err);
+        if (fallbackUrl) {
+          setImageUrls({ original: fallbackUrl });
+          setCurrentSrc(fallbackUrl);
+          setIsLoading(false);
+        } else {
+          setError(err.message);
+          setIsLoading(false);
+        }
+      }
+    );
+
+    return () => unsubscribe();
+  }, [imageId, fallbackUrl, progressive]);
+
+  if (isLoading) {
+    return (
+      <div className={`animate-pulse bg-[var(--color-warm-gray-200)] ${className}`}>
+        <div className="w-full h-full flex items-center justify-center text-[var(--color-text-light)]">
+          Loading...
+        </div>
+      </div>
+    );
+  }
+
+  if (error && !fallbackUrl) {
+    return (
+      <div className={`bg-[var(--color-sunset-red)] bg-opacity-10 border border-[var(--color-sunset-red)] p-4 text-[var(--color-sunset-red)] text-sm ${className}`}>
+        Failed to load image: {error}
+      </div>
+    );
+  }
+
+  // If we have responsive images, use picture element for best browser support
+  if (imageUrls?.thumb && imageUrls?.medium && imageUrls?.large) {
+    return (
+      <picture onClick={onClick} className={onClick ? 'cursor-pointer' : ''}>
+        <source
+          srcSet={imageUrls.large}
+          media="(min-width: 1200px)"
+          type="image/webp"
+        />
+        <source
+          srcSet={imageUrls.medium}
+          media="(min-width: 768px)"
+          type="image/webp"
+        />
+        <source
+          srcSet={imageUrls.thumb}
+          media="(max-width: 767px)"
+          type="image/webp"
+        />
+        <img
+          src={currentSrc || imageUrls.original}
+          alt={alt}
+          className={`${className} ${progressive && currentSrc === imageUrls.thumb ? 'blur-sm transition-all duration-300' : ''}`}
+          loading="lazy"
+          decoding="async"
+          onError={(e) => {
+            // Fallback to original if WebP fails
+            if (imageUrls.original) {
+              e.target.src = imageUrls.original;
+            }
+          }}
+        />
+      </picture>
+    );
+  }
+
+  // Fallback to simple img tag
+  return (
+    <img
+      src={currentSrc || fallbackUrl}
+      alt={alt}
+      className={className}
+      loading="lazy"
+      decoding="async"
+      onClick={onClick}
+    />
+  );
+};
+
+export default ResponsiveImage;
