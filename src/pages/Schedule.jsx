@@ -22,6 +22,9 @@ const Schedule = ({ onViewUserProfile }) => {
     );
 
     const unsubscribe = onSnapshot(q, (snapshot) => {
+      const now = new Date();
+      const fortyEightHoursAgo = new Date(now.getTime() - 48 * 60 * 60 * 1000);
+      
       const activitiesData = snapshot.docs
         .map(doc => ({
           id: doc.id,
@@ -29,7 +32,14 @@ const Schedule = ({ onViewUserProfile }) => {
         }))
         .filter((post) => {
           // Only show published posts
-          return post.published !== false; // Default to true if not set
+          if (post.published === false) return false;
+          
+          // Hide unscheduled activities
+          if (!post.scheduledAt) return false;
+          
+          // Only show activities that are at most 48h in the past
+          const activityDate = post.scheduledAt.toDate();
+          return activityDate >= fortyEightHoursAgo;
         });
       setActivities(activitiesData);
       setLoading(false);
