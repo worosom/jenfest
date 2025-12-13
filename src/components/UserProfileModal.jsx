@@ -19,6 +19,7 @@ import { useAuth } from "../hooks/useAuth";
 import { useUsers } from "../hooks/useUsers";
 import ProfilePicture from "./ProfilePicture";
 import ConversationModal from "./ConversationModal";
+import ResponsiveImage from "./ResponsiveImage";
 
 const UserProfileModal = ({ isOpen, onClose, userId }) => {
   const { user } = useAuth();
@@ -175,10 +176,11 @@ const UserProfileModal = ({ isOpen, onClose, userId }) => {
 
                     {post.media && post.media.length > 0 && (
                       <div className="rounded-lg overflow-hidden mb-3">
-                        <img
+                        <ResponsiveImage
                           src={post.media[0].url}
                           alt="Post media"
                           className="w-full max-h-64 object-cover"
+                          progressive={false}
                         />
                       </div>
                     )}
@@ -226,4 +228,3 @@ const UserProfileModal = ({ isOpen, onClose, userId }) => {
 };
 
 export default UserProfileModal;
-

@@ -383,21 +383,12 @@ const DirectMessagesModal = ({ isOpen, onClose }) => {
                         {/* Post image or icon */}
                         {hasImage ? (
                           <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
-                            {item.post.media[0].imageId ? (
-                              <ResponsiveImage
-                                imageId={item.post.media[0].imageId}
-                                fallbackUrl={item.post.media[0].url}
-                                alt="Post"
-                                className="w-full h-full object-cover"
-                                progressive={false}
-                              />
-                            ) : (
-                              <img
-                                src={item.post.media[0].url}
-                                alt="Post"
-                                className="w-full h-full object-cover"
-                              />
-                            )}
+                            <ResponsiveImage
+                              src={item.post.media[0].url}
+                              alt="Post"
+                              className="w-full h-full object-cover"
+                              progressive={false}
+                            />
                           </div>
                         ) : (
                           <div className="w-12 h-12 rounded-lg bg-[var(--color-warm-gray-200)] flex items-center justify-center flex-shrink-0">

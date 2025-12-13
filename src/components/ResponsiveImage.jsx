@@ -7,18 +7,25 @@ import { getFirestore, doc, onSnapshot } from 'firebase/firestore';
  * This component automatically loads the appropriate image size based on viewport
  * and uses progressive loading (blur-up) for better UX.
  * 
- * @param {string} imageId - Firestore document ID for the image
+ * According to the implementation guide, this component should:
+ * - Extract the filename (without extension) from the URL to use as the observationId
+ * - Fetch responsive variants from Firestore using the extracted observationId
+ * - Handle the fallback logic internally when responsive images aren't available
+ * - Support progressive loading from thumb -> large for better UX
+ * 
+ * @param {string} observationId - Optional Firestore document ID from 'images' collection
+ * @param {string} src - Direct image URL (observationId will be extracted from this if not provided)
  * @param {string} alt - Alt text for accessibility
  * @param {string} className - Additional CSS classes
  * @param {boolean} progressive - Enable progressive loading (default: true)
- * @param {string} fallbackUrl - Fallback image URL if responsive images not available
+ * @param {function} onClick - Optional click handler
  */
 const ResponsiveImage = ({ 
-  imageId, 
+  observationId: providedObservationId,
+  src,
   alt, 
   className = '', 
   progressive = true,
-  fallbackUrl = null,
   onClick = null
 }) => {
   const [imageUrls, setImageUrls] = useState(null);
@@ -26,23 +33,45 @@ const ResponsiveImage = ({
   const [error, setError] = useState(null);
   const [currentSrc, setCurrentSrc] = useState(null);
 
+  // Extract observationId from URL if not provided
+  const extractObservationId = (url) => {
+    if (!url) return null;
+    try {
+      // Extract filename from URL
+      // Example: https://storage.googleapis.com/bucket/path/image123.jpg -> image123
+      const urlPath = url.split('?')[0]; // Remove query params
+      const filename = urlPath.split('/').pop(); // Get last segment
+      const filenameWithoutExt = filename.split('.')[0]; // Remove extension
+      
+      // Remove Firebase Storage prefixes if present (thumb_, medium_, large_, original_)
+      const cleanFilename = filenameWithoutExt.replace(/^(thumb_|medium_|large_|original_)/, '');
+      
+      return cleanFilename || null;
+    } catch (err) {
+      console.error('Error extracting observationId from URL:', err);
+      return null;
+    }
+  };
+
+  const observationId = providedObservationId || extractObservationId(src);
+
   useEffect(() => {
-    // If no imageId, use fallback
-    if (!imageId && fallbackUrl) {
-      setImageUrls({ original: fallbackUrl });
-      setCurrentSrc(fallbackUrl);
-      setIsLoading(false);
+    // If no observationId could be determined, use direct URL
+    if (!observationId) {
+      if (src) {
+        setImageUrls({ original: src });
+        setCurrentSrc(src);
+        setIsLoading(false);
+      } else {
+        setError('No image source provided');
+        setIsLoading(false);
+      }
       return;
     }
 
-    if (!imageId) {
-      setError('No image ID provided');
-      setIsLoading(false);
-      return;
-    }
-
+    // Fetch responsive images from Firestore
     const db = getFirestore();
-    const docRef = doc(db, 'images', imageId);
+    const docRef = doc(db, 'images', observationId);
 
     const unsubscribe = onSnapshot(
       docRef,
@@ -82,10 +111,10 @@ const ResponsiveImage = ({
             setIsLoading(false);
           }
         } else {
-          // Document doesn't exist, use fallback
-          if (fallbackUrl) {
-            setImageUrls({ original: fallbackUrl });
-            setCurrentSrc(fallbackUrl);
+          // Document doesn't exist, fallback to direct URL if provided
+          if (src) {
+            setImageUrls({ original: src });
+            setCurrentSrc(src);
             setIsLoading(false);
           } else {
             setError('Image not found');
@@ -95,9 +124,10 @@ const ResponsiveImage = ({
       },
       (err) => {
         console.error('Error loading responsive image:', err);
-        if (fallbackUrl) {
-          setImageUrls({ original: fallbackUrl });
-          setCurrentSrc(fallbackUrl);
+        // Fallback to direct URL on error
+        if (src) {
+          setImageUrls({ original: src });
+          setCurrentSrc(src);
           setIsLoading(false);
         } else {
           setError(err.message);
@@ -107,7 +137,7 @@ const ResponsiveImage = ({
     );
 
     return () => unsubscribe();
-  }, [imageId, fallbackUrl, progressive]);
+  }, [observationId, src, progressive]);
 
   if (isLoading) {
     return (
@@ -119,7 +149,7 @@ const ResponsiveImage = ({
     );
   }
 
-  if (error && !fallbackUrl) {
+  if (error && !src) {
     return (
       <div className={`bg-[var(--color-sunset-red)] bg-opacity-10 border border-[var(--color-sunset-red)] p-4 text-[var(--color-sunset-red)] text-sm ${className}`}>
         Failed to load image: {error}
@@ -166,7 +196,7 @@ const ResponsiveImage = ({
   // Fallback to simple img tag
   return (
     <img
-      src={currentSrc || fallbackUrl}
+      src={currentSrc || src}
       alt={alt}
       className={className}
       loading="lazy"

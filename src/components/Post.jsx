@@ -113,29 +113,15 @@ const Post = ({
 
         {!compact && post.media && post.media.length > 0 && (
           <div className="relative rounded-lg overflow-hidden mb-3 group">
-            {/* Use ResponsiveImage if imageId exists, otherwise fallback to direct URL */}
-            {post.media[0].imageId ? (
-              <ResponsiveImage
-                imageId={post.media[0].imageId}
-                fallbackUrl={post.media[0].url}
-                alt="Post media"
-                className="w-full max-h-[400px] object-contain cursor-pointer"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setShowLightbox(true);
-                }}
-              />
-            ) : (
-              <img
-                src={post.media[0].url}
-                alt="Post media"
-                className="w-full max-h-[400px] object-contain cursor-pointer"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setShowLightbox(true);
-                }}
-              />
-            )}
+            <ResponsiveImage
+              src={post.media[0].url}
+              alt="Post media"
+              className="w-full max-h-[400px] object-contain cursor-pointer"
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowLightbox(true);
+              }}
+            />
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -325,24 +311,13 @@ const Post = ({
           >
             <X size={24} />
           </button>
-          {/* Use ResponsiveImage for lightbox with large variant */}
-          {post.media[0].imageId ? (
-            <ResponsiveImage
-              imageId={post.media[0].imageId}
-              fallbackUrl={post.media[0].url}
-              alt="Post media"
-              className="max-w-full max-h-full object-contain"
-              progressive={false}
-              onClick={(e) => e.stopPropagation()}
-            />
-          ) : (
-            <img
-              src={post.media[0].url}
-              alt="Post media"
-              className="max-w-full max-h-full object-contain"
-              onClick={(e) => e.stopPropagation()}
-            />
-          )}
+          <ResponsiveImage
+            src={post.media[0].url}
+            alt="Post media"
+            className="max-w-full max-h-full object-contain"
+            progressive={false}
+            onClick={(e) => e.stopPropagation()}
+          />
         </div>
       )}
     </>
