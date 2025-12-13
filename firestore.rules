@@ -77,7 +77,6 @@ service cloud.firestore {
       // No updates or deletes allowed (reactions are permanent)
       allow update, delete: if false;
     }
-
     // Images collection - for responsive image system
     match /images/{imageId} {
       // Anyone can read image metadata and URLs

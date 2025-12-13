@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 const CACHE_NAME = 'jenfest-v3';
 const IMAGE_CACHE_NAME = 'jenfest-images-v1';
+=======
+const CACHE_NAME = 'jenfest-v2';
+>>>>>>> 6f12f07703d2107ebae8aedcfbb196e335a04bd0
 const urlsToCache = [
   '/',
   '/jenfest_logo2.png',
@@ -96,6 +100,7 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/__/') || 
       url.hostname.includes('firebase') ||
       url.hostname.includes('auth0') ||
+      url.hostname.includes('googleapis') ||
       url.hostname.includes('netlify')) {
     return;
   }
