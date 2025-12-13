@@ -17,6 +17,7 @@ import PostRepliesModal from "./PostRepliesModal";
 import AttendeesModal from "./AttendeesModal";
 import PostFormModal from "./PostFormModal";
 import ResponsiveImage from "./ResponsiveImage";
+import ImageCarousel from "./ImageCarousel";
 
 const Post = ({
   post,
@@ -36,6 +37,7 @@ const Post = ({
   const [showEditModal, setShowEditModal] = useState(false);
   const [replyCount, setReplyCount] = useState(0);
   const [showLightbox, setShowLightbox] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
   const { postReactions, userReactions, addReaction } = useJENbucks();
 
   // Listen to reply count in real-time
@@ -112,27 +114,13 @@ const Post = ({
         </div>
 
         {!compact && post.media && post.media.length > 0 && (
-          <div className="relative rounded-lg overflow-hidden mb-3 group">
-            <ResponsiveImage
-              src={post.media[0].url}
-              alt="Post media"
-              className="w-full max-h-[400px] object-contain cursor-pointer"
-              onClick={(e) => {
-                e.stopPropagation();
-                setShowLightbox(true);
-              }}
-            />
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                setShowLightbox(true);
-              }}
-              className="absolute top-2 right-2 p-2 bg-black/50 text-white rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
-              title="View full size"
-            >
-              <ZoomIn size={20} />
-            </button>
-          </div>
+          <ImageCarousel
+            images={post.media}
+            onImageClick={(index) => {
+              setLightboxIndex(index);
+              setShowLightbox(true);
+            }}
+          />
         )}
 
         {/* Author info at bottom - only show if not compact */}
@@ -306,14 +294,54 @@ const Post = ({
         >
           <button
             onClick={() => setShowLightbox(false)}
-            className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors"
+            className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors z-10"
             title="Close"
           >
             <X size={24} />
           </button>
+          
+          {/* Image counter */}
+          {post.media.length > 1 && (
+            <div className="absolute top-4 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-white/10 text-white rounded-full text-sm">
+              {lightboxIndex + 1} / {post.media.length}
+            </div>
+          )}
+          
+          {/* Previous button */}
+          {post.media.length > 1 && lightboxIndex > 0 && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightboxIndex(prev => prev - 1);
+              }}
+              className="absolute left-4 top-1/2 transform -translate-y-1/2 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors z-10"
+              title="Previous"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+          )}
+          
+          {/* Next button */}
+          {post.media.length > 1 && lightboxIndex < post.media.length - 1 && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightboxIndex(prev => prev + 1);
+              }}
+              className="absolute right-4 top-1/2 transform -translate-y-1/2 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors z-10"
+              title="Next"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          )}
+          
           <ResponsiveImage
-            src={post.media[0].url}
-            alt="Post media"
+            src={post.media[lightboxIndex].url}
+            alt={`Post media ${lightboxIndex + 1}`}
             className="max-w-full max-h-full object-contain"
             progressive={false}
             onClick={(e) => e.stopPropagation()}

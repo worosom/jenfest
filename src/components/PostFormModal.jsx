@@ -75,12 +75,14 @@ const PostFormModal = ({ isOpen, onClose, post = null }) => {
     accept: {
       'image/*': ['.jpeg', '.jpg', '.png', '.gif', '.webp']
     },
-    maxFiles: 1,
+    maxFiles: 15,
     onDrop: (acceptedFiles) => {
       if (acceptedFiles.length > 0) {
-        const file = acceptedFiles[0];
-        const preview = URL.createObjectURL(file);
-        setSelectedImages([{ file, preview }]);
+        const newImages = acceptedFiles.map(file => ({
+          file,
+          preview: URL.createObjectURL(file)
+        }));
+        setSelectedImages(prev => [...prev, ...newImages].slice(0, 15)); // Max 15 images
       }
     }
   });
@@ -231,11 +233,12 @@ const PostFormModal = ({ isOpen, onClose, post = null }) => {
     }
   };
 
-  const removeImage = () => {
-    if (selectedImages[0]?.preview) {
-      URL.revokeObjectURL(selectedImages[0].preview);
+  const removeImage = (index) => {
+    const imageToRemove = selectedImages[index];
+    if (imageToRemove?.preview) {
+      URL.revokeObjectURL(imageToRemove.preview);
     }
-    setSelectedImages([]);
+    setSelectedImages(prev => prev.filter((_, i) => i !== index));
   };
 
   if (!isOpen) return null;
@@ -357,9 +360,34 @@ const PostFormModal = ({ isOpen, onClose, post = null }) => {
           {!isEditMode && (
             <div>
               <label className="block text-sm font-medium text-[var(--color-text-primary)] mb-2">
-                Add Photo
+                Add Photos {selectedImages.length > 0 && `(${selectedImages.length}/15)`}
               </label>
-              {selectedImages.length === 0 ? (
+              
+              {/* Image previews */}
+              {selectedImages.length > 0 && (
+                <div className="grid grid-cols-2 gap-3 mb-3">
+                  {selectedImages.map((image, index) => (
+                    <div key={index} className="relative group">
+                      <img
+                        src={image.preview}
+                        alt={`Preview ${index + 1}`}
+                        className="w-full h-40 object-cover rounded-lg"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => removeImage(index)}
+                        disabled={uploading}
+                        className="absolute top-2 right-2 p-2 bg-[var(--color-sunset-red)] text-white rounded-full hover:bg-[var(--color-clay-dark)] transition-colors disabled:opacity-50 opacity-0 group-hover:opacity-100"
+                      >
+                        <X size={16} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+              
+              {/* Upload area - show if less than 15 images */}
+              {selectedImages.length < 15 && (
                 <div
                   {...getRootProps()}
                   className={`border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors ${
@@ -371,33 +399,17 @@ const PostFormModal = ({ isOpen, onClose, post = null }) => {
                   <input {...getInputProps()} disabled={uploading} />
                   <ImageIcon size={48} className="mx-auto mb-3 text-[var(--color-warm-gray-600)]" />
                   {isDragActive ? (
-                    <p className="text-[var(--color-clay)]">Drop the image here</p>
+                    <p className="text-[var(--color-clay)]">Drop the images here</p>
                   ) : (
                     <div>
                       <p className="text-[var(--color-text-secondary)] mb-1">
-                        Drag and drop an image, or click to select
+                        Drag and drop images, or click to select
                       </p>
                       <p className="text-xs text-[var(--color-text-light)]">
-                        JPEG, PNG, GIF, WebP (max 10MB)
+                        JPEG, PNG, GIF, WebP (max 15 images, 10MB each)
                       </p>
                     </div>
                   )}
-                </div>
-              ) : (
-                <div className="relative">
-                  <img
-                    src={selectedImages[0].preview}
-                    alt="Preview"
-                    className="w-full rounded-lg"
-                  />
-                  <button
-                    type="button"
-                    onClick={removeImage}
-                    disabled={uploading}
-                    className="absolute top-2 right-2 p-2 bg-[var(--color-sunset-red)] text-white rounded-full hover:bg-[var(--color-clay-dark)] transition-colors disabled:opacity-50"
-                  >
-                    <X size={16} />
-                  </button>
                 </div>
               )}
             </div>
