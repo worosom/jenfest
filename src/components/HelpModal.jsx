@@ -9,9 +9,56 @@ import {
   MapPin,
   Smartphone,
   Share,
+  Shield,
+  ScrollText,
+  Wand2,
+  Eye,
+  Coins,
+  KeyRound,
 } from "lucide-react";
+import { useJENbucks } from "../hooks/useJENbucks";
+
+// The RemQuest Beginner's Guide, as written.
+const BEGINNERS_GUIDE = [
+  {
+    icon: Shield,
+    title: "Factions",
+    text: "RemQuest is divided into factions, each with its own culture, territory, currency, traditions, beliefs, items, allies, and enemies. Visit other factions. Trade with them. Help them. Spy on them. Befriend them. Rival them.",
+  },
+  {
+    icon: ScrollText,
+    title: "Quests",
+    text: "Quests are missions you can receive from faction leaders, the Questmaster, other players, hidden locations, or strange encounters. Some are important. Some are useful. Some are ridiculous. How you complete them is often up to you.",
+  },
+  {
+    icon: Sparkles,
+    title: "Character Cards",
+    text: "Character Cards are smaller directions or suggestions. They might tell you to find someone, go somewhere, behave strangely, investigate something, help someone, or cause a little trouble. Follow them however you interpret them.",
+  },
+  {
+    icon: Wand2,
+    title: "Spells",
+    text: "Spells can affect players, objects, quests, factions, and the world around you. Spells can be bought, traded, discovered, gifted, or earned. If someone casts a spell on you, play along.",
+  },
+  {
+    icon: Eye,
+    title: "Prophecies",
+    text: "Prophecies predict things that may happen during RemQuest. They may be true. They may be false. They may contradict each other. You may accidentally fulfill one.",
+  },
+  {
+    icon: Coins,
+    title: "Trade",
+    text: "Coins, items, favors, information, spells, food, services, and secrets may all have value. Not every faction wants the same things. If you need something, find out who has it.",
+  },
+  {
+    icon: KeyRound,
+    title: "The World",
+    text: "There are relics, shrines, markets, secrets, religions, laws, rumors, hidden objects, mysteries, mailboxes, strange characters, and places worth exploring. Not everything will be explained to you. Ask questions.",
+  },
+];
 
 const HelpModal = ({ isOpen, onClose }) => {
+  const { burned } = useJENbucks();
   if (!isOpen) return null;
 
   return (
@@ -21,13 +68,8 @@ const HelpModal = ({ isOpen, onClose }) => {
         <div className="sticky top-0 bg-[var(--color-leather-dark)] p-6 rounded-t-lg">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <img
-                src="/jenfest_logo2.png"
-                alt="Jenfest"
-                className="h-12 object-contain"
-              />
-              <h1 className="text-3xl font-bold text-[var(--color-sand-light)]">
-                Welcome to Jenfest!
+              <h1 className="font-display text-3xl font-bold text-[var(--color-sand-light)]">
+                Welcome to RemQuest.
               </h1>
             </div>
             <button
@@ -41,6 +83,46 @@ const HelpModal = ({ isOpen, onClose }) => {
 
         {/* Content */}
         <div className="p-6 space-y-6">
+          {/* Beginner's Guide */}
+          <div className="bg-white border-2 border-[var(--color-leather)] rounded-lg p-6 shadow-md space-y-4">
+            <div>
+              <h2 className="font-display text-2xl font-bold text-[var(--color-text-primary)]">
+                A Beginner's Guide
+              </h2>
+              <p className="text-[var(--color-text-secondary)] text-sm mt-1">
+                RemQuest is a living game happening throughout RemFest. There is
+                no single goal, no correct way to play, and you do not need to
+                understand everything. Explore. Participate. Make things happen.
+              </p>
+            </div>
+            {BEGINNERS_GUIDE.map(({ icon, title, text }) => {
+              const Icon = icon;
+              return (
+              <div key={title} className="flex items-start gap-3">
+                <Icon size={20} className="text-[var(--color-clay)] mt-0.5 flex-shrink-0" />
+                <p className="text-[var(--color-text-secondary)] text-sm">
+                  <strong className="text-[var(--color-text-primary)]">{title}:</strong>{" "}
+                  {text}
+                </p>
+              </div>
+              );
+            })}
+            <div className="bg-[var(--color-sand-light)] rounded-lg p-4 space-y-1">
+              <h3 className="font-display text-lg font-bold text-[var(--color-text-primary)]">
+                The Most Important Rule
+              </h3>
+              <p className="text-[var(--color-text-secondary)] text-sm">
+                You do not have to "win" RemQuest. Participate as much or as
+                little as you want. Be creative. Play along. Don't genuinely
+                fuck with someone else's weekend.
+              </p>
+              <p className="text-[var(--color-text-secondary)] text-sm">
+                And if you don't know what you're supposed to be doing…{" "}
+                <strong>Good.</strong>
+              </p>
+            </div>
+          </div>
+
           {/* Core Guidelines */}
           <div className="bg-white border-2 border-[var(--color-clay)] rounded-lg p-6 shadow-md">
             <h2 className="text-2xl font-bold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
@@ -210,6 +292,7 @@ const HelpModal = ({ isOpen, onClose }) => {
                 </div>
               </div>
 
+              {!burned && (
               <div className="flex items-start gap-3">
                 <img src="/jenbucks.png" alt="JENbucks" className="w-5 h-5 mt-0.5 flex-shrink-0" />
                 <div>
@@ -222,14 +305,15 @@ const HelpModal = ({ isOpen, onClose }) => {
                   </p>
                 </div>
               </div>
+              )}
             </div>
           </div>
 
           {/* Community Spirit */}
           <div className="bg-gradient-to-r from-[var(--color-clay)] to-[var(--color-sunset-orange)] rounded-lg p-6 text-white shadow-md">
-            <h2 className="text-xl font-bold mb-3">The Spirit of Jenfest</h2>
+            <h2 className="font-display text-xl font-bold mb-3">The Spirit of RemFest</h2>
             <p className="text-lg leading-relaxed opacity-95 font-semibold">
-              Have fun, don't be a narc.
+              No Narcs. No Quads.
             </p>
           </div>
 
@@ -241,7 +325,7 @@ const HelpModal = ({ isOpen, onClose }) => {
             </h2>
 
             <p className="text-[var(--color-text-secondary)] text-sm mb-4">
-              For the best experience, add Jenfest to your phone's home screen
+              For the best experience, add RemQuest to your phone's home screen
               for quick access:
             </p>
 

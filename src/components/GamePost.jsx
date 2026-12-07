@@ -10,7 +10,7 @@ const GamePost = ({ post, currentUserId, author, onViewUserProfile }) => {
   const [showReplies, setShowReplies] = useState(false);
   const [replyCount, setReplyCount] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const { postReactions, userReactions, addReaction } = useJENbucks();
+  const { postReactions, userReactions, addReaction, burned } = useJENbucks();
 
   // Listen to reply count in real-time
   useEffect(() => {
@@ -148,7 +148,10 @@ const GamePost = ({ post, currentUserId, author, onViewUserProfile }) => {
         {/* Reply and JENbucks buttons */}
         <div className="flex items-center justify-between pt-3 border-t border-[var(--color-warm-gray-300)]">
           {/* JENbucks Reaction */}
-          <button
+          {burned ? (
+              <span />
+            ) : (
+            <button
             onClick={(e) => {
               e.stopPropagation();
               addReaction(post.id, post.authorId);
@@ -166,6 +169,7 @@ const GamePost = ({ post, currentUserId, author, onViewUserProfile }) => {
               </span>
             )}
           </button>
+            )}
 
           {/* Replies */}
           <button

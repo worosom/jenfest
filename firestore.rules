@@ -1,9 +1,42 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Anyone can read everything
-    match /{document=**} {
-      allow read: if true;
+    // ---------- Helpers ----------
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function docPath(collectionName, id) {
+      return /databases/$(database)/documents/$(collectionName)/$(id);
+    }
+
+    // Questmasters are listed in roles/{uid}. Only Questmasters can write roles,
+    // so the first one is seated by the claimQuestmaster Netlify function (admin SDK).
+    function isQuestmaster() {
+      return signedIn()
+        && exists(docPath('roles', request.auth.uid))
+        && get(docPath('roles', request.auth.uid)).data.get('questmaster', false) == true;
+    }
+
+    function isLeaderOf(factionId) {
+      return signedIn()
+        && exists(docPath('factions', factionId))
+        && get(docPath('factions', factionId)).data.get('leaderId', null) == request.auth.uid;
+    }
+
+    function jenbucksBurned() {
+      return exists(docPath('world', 'state'))
+        && get(docPath('world', 'state')).data.get('jenbucksBurned', false) == true;
+    }
+
+    function electionOpen(factionId) {
+      return exists(docPath('elections', factionId))
+        && get(docPath('elections', factionId)).data.get('status', '') == 'open';
+    }
+
+    // Anyone can read everything, except faction secrets
+    match /{collectionName}/{document=**} {
+      allow read: if collectionName != 'factionSecrets';
     }
 
     // Only logged in users can create/update
@@ -16,7 +49,13 @@ service cloud.firestore {
     }
 
     match /users/{userId} {
-      allow write: if request.auth != null && request.auth.uid == userId;
+      // A participant may pledge to any faction, unless they were excommunicated from it
+      allow write: if request.auth != null && request.auth.uid == userId
+                   && (request.resource == null
+                       || request.resource.data.get('factionId', null) == null
+                       || (resource != null
+                           && request.resource.data.get('factionId', null) == resource.data.get('factionId', null))
+                       || !exists(/databases/$(database)/documents/factions/$(request.resource.data.factionId)/banned/$(userId)));
     }
 
     // Replies collection
@@ -73,7 +112,8 @@ service cloud.firestore {
       // Only authenticated users can create reactions for themselves
       allow create: if request.auth != null 
                     && request.resource.data.userId == request.auth.uid
-                    && request.resource.data.amount == 1;
+                    && request.resource.data.amount == 1
+                    && !jenbucksBurned();
       // No updates or deletes allowed (reactions are permanent)
       allow update, delete: if false;
     }
@@ -90,6 +130,70 @@ service cloud.firestore {
       // Only owner can delete
       allow delete: if request.auth != null 
                     && request.auth.uid == resource.data.authorId;
+    }
+
+    // ---------- RemQuest ----------
+
+    match /roles/{userId} {
+      allow write: if isQuestmaster();
+    }
+
+    // world/state holds global events, such as The Burning
+    match /world/{docId} {
+      allow write: if isQuestmaster();
+    }
+
+    match /factions/{factionId} {
+      // Anyone may found a faction and lead it; only Questmasters create the main factions
+      allow create: if isQuestmaster()
+                    || (signedIn()
+                        && request.resource.data.leaderId == request.auth.uid
+                        && request.resource.data.createdBy == request.auth.uid
+                        && request.resource.data.isMain == false
+                        && !('electionStatus' in request.resource.data));
+      // Leaders edit their faction, but not who leads it or its standing
+      allow update: if isQuestmaster()
+                    || (isLeaderOf(factionId)
+                        && !request.resource.data.diff(resource.data).affectedKeys()
+                             .hasAny(['leaderId', 'createdBy', 'isMain', 'electionStatus', 'createdAt']));
+      allow delete: if isQuestmaster();
+
+      // Excommunications and citizenships, granted by the leader
+      match /banned/{userId} {
+        allow write: if isQuestmaster() || isLeaderOf(factionId);
+      }
+      match /citizens/{userId} {
+        allow write: if isQuestmaster() || isLeaderOf(factionId);
+      }
+    }
+
+    // Collection group reads used to show everyone's standing
+    match /{path=**}/banned/{userId} {
+      allow read: if true;
+    }
+    match /{path=**}/citizens/{userId} {
+      allow read: if true;
+    }
+
+    // Secrets, rumors and quest supply: only the leader and the Questmasters
+    match /factionSecrets/{factionId} {
+      allow read, write: if isQuestmaster() || isLeaderOf(factionId);
+    }
+
+    // Leader elections: everyone may apply and vote while open; votes advise, Questmasters decide
+    match /elections/{factionId} {
+      allow write: if isQuestmaster();
+
+      match /candidates/{userId} {
+        allow create, update: if signedIn() && request.auth.uid == userId && electionOpen(factionId);
+        allow delete: if isQuestmaster() || (signedIn() && request.auth.uid == userId);
+      }
+
+      match /votes/{userId} {
+        allow create, update: if signedIn() && request.auth.uid == userId && electionOpen(factionId)
+                              && exists(/databases/$(database)/documents/elections/$(factionId)/candidates/$(request.resource.data.candidateId));
+        allow delete: if isQuestmaster() || (signedIn() && request.auth.uid == userId && electionOpen(factionId));
+      }
     }
   }
 }

@@ -7,6 +7,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useRSVP } from '../hooks/useRSVP';
 import { MapPin, Save, Camera, Loader2, FileText, AlertTriangle, Trash2, Calendar } from 'lucide-react';
 import GoogleMapComponent from '../components/Map/GoogleMapComponent';
+import FactionBadge from "../components/FactionBadge";
 import ProfilePicture from '../components/ProfilePicture';
 import Post from '../components/Post';
 
@@ -297,6 +298,9 @@ const Profile = ({ onNavigateToMap }) => {
               placeholder="Your name"
             />
             <p className="text-[var(--color-text-secondary)] text-sm mt-1">{user?.email}</p>
+            <div className="mt-2">
+              <FactionBadge uid={user?.uid} />
+            </div>
           </div>
         </div>
 

@@ -1,7 +1,7 @@
 {
-  "name": "Jenfest",
-  "short_name": "Jenfest",
-  "description": "Jenfest - Festival Community App",
+  "name": "RemQuest",
+  "short_name": "RemQuest",
+  "description": "RemQuest - the RemFest companion",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

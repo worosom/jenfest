@@ -38,7 +38,7 @@ const Post = ({
   const [replyCount, setReplyCount] = useState(0);
   const [showLightbox, setShowLightbox] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
-  const { postReactions, userReactions, addReaction } = useJENbucks();
+  const { postReactions, userReactions, addReaction, burned } = useJENbucks();
   const touchStartX = useRef(null);
   const touchEndX = useRef(null);
 
@@ -225,6 +225,9 @@ const Post = ({
         {!compact && (
           <div className="flex items-center justify-between pt-3 mb-2 border-t border-[var(--color-warm-gray-300)]">
             {/* JENbucks Reaction */}
+            {burned ? (
+              <span />
+            ) : (
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -243,6 +246,7 @@ const Post = ({
                 </span>
               )}
             </button>
+            )}
 
             {/* Replies */}
             <button

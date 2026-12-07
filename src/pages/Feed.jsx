@@ -20,7 +20,7 @@ const Feed = ({ onViewUserProfile, onNavigateToMap }) => {
   const { user } = useAuth();
   const { users } = useUsers();
   const { toggleRSVP } = useRSVP();
-  const { postReactions } = useJENbucks();
+  const { postReactions, burned } = useJENbucks();
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState("all");
@@ -114,7 +114,7 @@ const Feed = ({ onViewUserProfile, onNavigateToMap }) => {
       const dateA = a.createdAt?.toDate ? a.createdAt.toDate() : a.createdAt;
       const dateB = b.createdAt?.toDate ? b.createdAt.toDate() : b.createdAt;
       return dateB - dateA; // Newest first
-    } else if (sortBy === "jenbucks") {
+    } else if (sortBy === "jenbucks" && !burned) {
       const reactionsA = postReactions[a.id] || 0;
       const reactionsB = postReactions[b.id] || 0;
       return reactionsB - reactionsA; // Most JENbucks first
@@ -210,6 +210,7 @@ const Feed = ({ onViewUserProfile, onNavigateToMap }) => {
                   >
                     Recent
                   </button>
+                  {!burned && (
                   <button
                     onClick={() => {
                       setSortBy("jenbucks");
@@ -223,6 +224,7 @@ const Feed = ({ onViewUserProfile, onNavigateToMap }) => {
                   >
                     JENbucks
                   </button>
+                  )}
                   <button
                     onClick={() => {
                       setSortBy("replies");

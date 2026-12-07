@@ -13,6 +13,7 @@ import {
   serverTimestamp,
 } from 'firebase/firestore';
 import { db } from '../config/firebase';
+import { useRemQuest } from './useRemQuest';
 
 const JENbucksContext = createContext({});
 
@@ -27,6 +28,8 @@ export const useJENbucks = () => {
 const INITIAL_JENBUCKS = 500;
 
 export const JENbucksProvider = ({ children, user }) => {
+  // After The Burning, JENbucks survive only as lore: no balance, no reactions.
+  const { jenbucksBurned: burned } = useRemQuest();
   const [balance, setBalance] = useState(INITIAL_JENBUCKS);
   const [postReactions, setPostReactions] = useState({}); // { postId: count }
   const [userReactions, setUserReactions] = useState({}); // { postId: count } - current user's reactions
@@ -134,6 +137,10 @@ export const JENbucksProvider = ({ children, user }) => {
   }, [user?.uid]);
 
   const addReaction = async (postId, authorId) => {
+    if (burned) {
+      return false;
+    }
+
     if (!user?.uid) {
       alert('Please sign in to react with JENbucks');
       return false;
@@ -168,7 +175,8 @@ export const JENbucksProvider = ({ children, user }) => {
   };
 
   const value = {
-    balance,
+    burned,
+    balance: burned ? 0 : balance,
     postReactions,
     userReactions,
     addReaction,

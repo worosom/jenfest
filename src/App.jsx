@@ -3,6 +3,7 @@ import { Auth0Provider } from '@auth0/auth0-react';
 import { AuthProvider, useAuth } from './hooks/useAuth';
 import { UsersProvider } from './hooks/useUsers';
 import { JENbucksProvider } from './hooks/useJENbucks';
+import { RemQuestProvider } from './hooks/useRemQuest';
 import ErrorBoundary from './components/ErrorBoundary';
 import Home from './pages/Home';
 
@@ -48,9 +49,11 @@ function App() {
 function JENbucksWrapper({ children }) {
   const { user } = useAuth();
   return (
-    <JENbucksProvider user={user}>
-      {children}
-    </JENbucksProvider>
+    <RemQuestProvider user={user}>
+      <JENbucksProvider user={user}>
+        {children}
+      </JENbucksProvider>
+    </RemQuestProvider>
   );
 }
 

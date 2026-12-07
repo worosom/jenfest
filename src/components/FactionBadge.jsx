@@ -1,0 +1,40 @@
+import { Link } from 'react-router-dom';
+import { useRemQuest } from '../hooks/useRemQuest';
+import { useUsers } from '../hooks/useUsers';
+import { MAIN_FACTIONS } from '../data/factions';
+
+// Shows the faction a participant belongs to. Pass either a factionId, or a uid to look it up.
+const FactionBadge = ({ uid, factionId, size = 'sm', link = true }) => {
+  const { getFaction, effectiveFactionId, isCitizen } = useRemQuest();
+  const { getUserById } = useUsers();
+
+  const id = factionId || effectiveFactionId(uid, getUserById(uid)?.factionId);
+  const faction = getFaction(id) || MAIN_FACTIONS.find((f) => f.id === id);
+  if (!faction) return null;
+
+  const isLeader = uid && faction.leaderId === uid;
+  const citizen = uid && isCitizen(id, uid);
+  const sizing = size === 'lg' ? 'text-sm px-3 py-1' : 'text-xs px-2 py-0.5';
+
+  const content = (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full font-medium text-white ${sizing}`}
+      style={{ backgroundColor: faction.color || 'var(--color-leather)' }}
+      title={isLeader ? `${faction.leaderTitle || 'Leader'} of ${faction.name}` : faction.name}
+    >
+      <span>{faction.emoji}</span>
+      <span className="truncate max-w-[12rem]">{faction.name}</span>
+      {isLeader && <span title="Faction leader">👑</span>}
+      {!isLeader && citizen && <span title="Citizen">📜</span>}
+    </span>
+  );
+
+  if (!link) return content;
+  return (
+    <Link to={`/factions/${faction.id}`} onClick={(e) => e.stopPropagation()}>
+      {content}
+    </Link>
+  );
+};
+
+export default FactionBadge;

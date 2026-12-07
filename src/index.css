@@ -59,6 +59,9 @@
   --color-text-primary: var(--color-stone-dark);
   --color-text-secondary: var(--color-leather);
   --color-text-light: var(--color-warm-gray-600);
+
+  /* RemQuest display type: the engraved, storybook voice of the Chronicles */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
 }
 
 :root {

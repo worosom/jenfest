@@ -20,6 +20,8 @@ import {
   Users,
   MessageCircle,
   HelpCircle,
+  Shield,
+  Crown,
 } from "lucide-react";
 import MapView from "./MapView";
 import Feed from "./Feed";
@@ -31,7 +33,13 @@ import PostDetail from "./PostDetail";
 import TermsOfService from "./TermsOfService";
 import PrivacyPolicy from "./PrivacyPolicy";
 import CookiePolicy from "./CookiePolicy";
-import AdminTools from "./AdminTools";
+import Factions from "./Factions";
+import FactionDetail from "./FactionDetail";
+import FactionLead from "./FactionLead";
+import FoundFaction from "./FoundFaction";
+import QuestmasterHall from "./QuestmasterHall";
+import TheBurning from "../components/TheBurning";
+import { useRemQuest } from "../hooks/useRemQuest";
 import PostFormModal from "../components/PostFormModal";
 import LoginModal from "../components/LoginModal";
 import DirectMessagesModal from "../components/DirectMessagesModal";
@@ -42,7 +50,8 @@ import OfflineIndicator from "../components/OfflineIndicator";
 const Home = () => {
   const { user, signOut } = useAuth();
   const unreadCount = useUnreadMessages();
-  const { balance } = useJENbucks();
+  const { balance, burned } = useJENbucks();
+  const { isQuestmaster } = useRemQuest();
   const navigate = useNavigate();
   const location = useLocation();
   const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
@@ -52,7 +61,7 @@ const Home = () => {
 
   // Check if this is the user's first visit
   useEffect(() => {
-    const hasVisited = localStorage.getItem("jenfest_visited");
+    const hasVisited = localStorage.getItem("remquest_visited");
     if (!hasVisited) {
       setIsWelcomeOpen(true);
     }
@@ -107,11 +116,9 @@ const Home = () => {
         <header className="bg-[var(--color-leather-dark)] shadow-lg border-b border-[var(--color-leather)] flex-shrink-0 z-10">
           <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
             <Link to="/" className="flex-shrink-0">
-              <img
-                src="/jenfest_logo2.png"
-                alt="Jenfest"
-                className="h-10 object-contain cursor-pointer"
-              />
+              <span className="font-display text-2xl font-bold tracking-wide text-[var(--color-sand-light)]">
+                RemQuest
+              </span>
             </Link>
 
             {/* Audio Player */}
@@ -119,11 +126,23 @@ const Home = () => {
 
             {user ? (
               <div className="flex items-center gap-2">
-                {/* JENbucks Balance */}
-                <div className="flex items-center gap-1 bg-[var(--color-sunset-orange)] text-white px-2 py-1 rounded-full font-bold text-sm">
-                  <img src="/jenbucks.png" alt="JENbucks" className="w-5 h-5" />
-                  <span>{balance}</span>
-                </div>
+                {/* JENbucks Balance, until The Burning */}
+                {!burned && (
+                  <div className="flex items-center gap-1 bg-[var(--color-sunset-orange)] text-white px-2 py-1 rounded-full font-bold text-sm">
+                    <img src="/jenbucks.png" alt="JENbucks" className="w-5 h-5" />
+                    <span>{balance}</span>
+                  </div>
+                )}
+
+                {isQuestmaster && (
+                  <Link
+                    to="/questmaster"
+                    className="p-2 text-[var(--color-sunset-orange)] hover:bg-[var(--color-leather)] rounded-lg transition-colors"
+                    title="Questmaster Hall"
+                  >
+                    <Crown size={20} />
+                  </Link>
+                )}
                 
                 <button
                   onClick={() => setIsWelcomeOpen(true)}
@@ -275,10 +294,15 @@ const Home = () => {
             path="/cookies"
             element={<CookiePolicy onBack={() => navigate(-1)} />}
           />
+          <Route path="/factions" element={<Factions />} />
+          <Route path="/factions/new" element={<FoundFaction />} />
           <Route
-            path="/admin"
-            element={user ? <AdminTools /> : <Feed onViewUserProfile={handleViewUserProfile} onNavigateToMap={(location, postId) => navigate("/map", { state: { centerLocation: location, highlightMarkerId: postId ? `post-${postId}` : null } })} />}
+            path="/factions/:factionId"
+            element={<FactionDetail onViewUserProfile={handleViewUserProfile} />}
           />
+          <Route path="/factions/:factionId/lead" element={<FactionLead />} />
+          <Route path="/questmaster" element={<QuestmasterHall />} />
+          <Route path="/admin" element={<QuestmasterHall />} />
         </Routes>
       </main>
 
@@ -316,10 +340,16 @@ const Home = () => {
         />
       )}
 
+      {/* The Burning: shown once to everyone after a Questmaster burns the JENbucks */}
+      <TheBurning />
+
       {/* Welcome Modal */}
       <WelcomeModal
         isOpen={isWelcomeOpen}
-        onClose={() => setIsWelcomeOpen(false)}
+        onClose={() => {
+          localStorage.setItem("remquest_visited", "true");
+          setIsWelcomeOpen(false);
+        }}
       />
 
       {/* Bottom Navigation - Fixed */}
@@ -346,6 +376,12 @@ const Home = () => {
                 active={location.pathname === "/schedule"}
               />
               <NavButton
+                to="/factions"
+                icon={<Shield size={24} />}
+                label="Factions"
+                active={location.pathname.startsWith("/factions")}
+              />
+              <NavButton
                 to="/users"
                 icon={<Users size={24} />}
                 label="People"
@@ -364,7 +400,7 @@ const Home = () => {
           <div className="border-t border-[var(--color-leather)] py-1">
             <div className="flex justify-center gap-4 text-[.5rem] text-[var(--color-sand)]">
               <span className="hover:text-[var(--color-sand-light)] transition-colors">
-                Jenfest 2025
+                RemQuest 2027
               </span>
               <span className="text-[var(--color-warm-gray-500)]">|</span>
               <Link
@@ -400,7 +436,7 @@ const NavButton = ({ to, onClick, icon, label, active }) => {
     return (
       <button
         onClick={onClick}
-        className={`flex flex-col items-center justify-center gap-1 px-4 py-2 rounded-lg transition-colors ${
+        className={`flex flex-col items-center justify-center gap-1 px-2 sm:px-4 py-2 rounded-lg transition-colors ${
           active
             ? "text-[var(--color-sunset-orange)] bg-[var(--color-leather)]"
             : "text-[var(--color-sand)] hover:text-[var(--color-sand-light)] hover:bg-[var(--color-leather)]"
@@ -415,7 +451,7 @@ const NavButton = ({ to, onClick, icon, label, active }) => {
   return (
     <Link
       to={to}
-      className={`flex flex-col items-center justify-center gap-1 px-4 py-2 rounded-lg transition-colors ${
+      className={`flex flex-col items-center justify-center gap-1 px-2 sm:px-4 py-2 rounded-lg transition-colors ${
         active
           ? "text-[var(--color-sunset-orange)] bg-[var(--color-leather)]"
           : "text-[var(--color-sand)] hover:text-[var(--color-sand-light)] hover:bg-[var(--color-leather)]"

@@ -28,6 +28,7 @@ export const UsersProvider = ({ children }) => {
           photoURL: data.photoURL,
           bio: data.bio,
           campLocation: data.campLocation,
+          factionId: data.factionId || null,
         };
       });
       setUsers(usersMap);

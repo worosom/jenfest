@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useUsers } from '../hooks/useUsers';
 import { Users as UsersIcon, Search, MapPin } from 'lucide-react';
+import FactionBadge from "../components/FactionBadge";
 import ProfilePicture from '../components/ProfilePicture';
 
 const UsersDirectory = ({ onViewUserProfile }) => {
@@ -82,6 +83,7 @@ const UsersDirectory = ({ onViewUserProfile }) => {
                   <h3 className="font-semibold text-[var(--color-text-primary)] text-lg truncate">
                     {user.displayName || 'Anonymous'}
                   </h3>
+                  <FactionBadge uid={user.uid} link={false} />
                   {user.bio && (
                     <p className="text-sm text-[var(--color-text-secondary)] truncate">
                       {user.bio}

@@ -1,7 +1,7 @@
 {
-  "name": "Jenfest 2025",
-  "short_name": "Jenfest",
-  "description": "Jenfest 2025 - Festival companion app",
+  "name": "RemQuest",
+  "short_name": "RemQuest",
+  "description": "RemQuest - the RemFest companion",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f4ede3",
