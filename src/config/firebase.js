@@ -1,5 +1,10 @@
 import { initializeApp } from 'firebase/app';
-import { connectAuthEmulator, getAuth } from 'firebase/auth';
+import {
+  browserLocalPersistence,
+  connectAuthEmulator,
+  indexedDBLocalPersistence,
+  initializeAuth,
+} from 'firebase/auth';
 import {
   connectFirestoreEmulator,
   getFirestore,
@@ -42,7 +47,13 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
 const app = initializeApp(firebaseConfig);
 
 // Initialize services
-export const auth = getAuth(app);
+// Sign-in happens through Auth0, which hands Firebase a custom token, so Firebase never needs its
+// own Google pop-up/redirect helper. getAuth() would load that helper from apis.google.com at startup,
+// and Firestore waits for Auth to be ready: on a weak connection (or in some WebKit builds) that
+// leaves every screen on "Loading…". initializeAuth without a popupRedirectResolver avoids it.
+export const auth = initializeAuth(app, {
+  persistence: [indexedDBLocalPersistence, browserLocalPersistence],
+});
 
 let db;
 if (USE_EMULATORS) {
