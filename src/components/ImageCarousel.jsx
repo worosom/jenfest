@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { publicStorageUrl } from "../utils/storageUrl";
 import { ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 import ResponsiveImage from './ResponsiveImage';
 
@@ -16,7 +17,7 @@ const ImageCarousel = ({ images, onImageClick }) => {
     const imagesToPreload = [];
     for (let i = 1; i <= 4; i++) {
       const nextIndex = (currentIndex + i) % images.length;
-      imagesToPreload.push(images[nextIndex].url);
+      imagesToPreload.push(publicStorageUrl(images[nextIndex].url));
     }
 
     // Preload images
@@ -31,7 +32,7 @@ const ImageCarousel = ({ images, onImageClick }) => {
     return (
       <div className="relative rounded-lg overflow-hidden mb-3 group">
         <ResponsiveImage
-          src={images[0].url}
+          src={publicStorageUrl(images[0].url)}
           alt="Post media"
           className="w-full max-h-[400px] object-contain cursor-pointer"
           onClick={(e) => {
@@ -109,7 +110,7 @@ const ImageCarousel = ({ images, onImageClick }) => {
         onTouchEnd={handleTouchEnd}
       >
         <ResponsiveImage
-          src={images[currentIndex].url}
+          src={publicStorageUrl(images[currentIndex].url)}
           alt={`Post media ${currentIndex + 1}`}
           className="w-full h-[400px] object-contain cursor-pointer"
           onClick={(e) => {

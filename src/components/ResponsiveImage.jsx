@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { getFirestore, doc, onSnapshot } from 'firebase/firestore';
 import { Loader2 } from 'lucide-react';
+import { publicStorageUrl } from '../utils/storageUrl';
 
 /**
  * ResponsiveImage - Displays images with progressive loading and responsive sizes
@@ -79,8 +80,8 @@ const ResponsiveImage = ({
     // If no imageId could be determined, use direct URL
     if (!imageId) {
       if (src) {
-        setImageUrls({ original: src });
-        setCurrentSrc(src);
+        setImageUrls({ original: publicStorageUrl(src) });
+        setCurrentSrc(publicStorageUrl(src));
         setIsLoading(false);
       } else {
         setError('No image source provided');
@@ -111,10 +112,10 @@ const ResponsiveImage = ({
           // Check if responsive images are available
           if (data.thumbUrl && data.mediumUrl && data.largeUrl) {
             const urls = {
-              thumb: data.thumbUrl,
-              medium: data.mediumUrl,
-              large: data.largeUrl,
-              original: data.originalUrl
+              thumb: publicStorageUrl(data.thumbUrl),
+              medium: publicStorageUrl(data.mediumUrl),
+              large: publicStorageUrl(data.largeUrl),
+              original: publicStorageUrl(data.originalUrl)
             };
             setImageUrls(urls);
             
@@ -137,7 +138,7 @@ const ResponsiveImage = ({
             setIsLoading(false);
           } else if (data.originalUrl || data.originalImageUrl) {
             // Fallback to original if responsive images not ready
-            const originalUrl = data.originalUrl || data.originalImageUrl;
+            const originalUrl = publicStorageUrl(data.originalUrl || data.originalImageUrl);
             setImageUrls({ original: originalUrl });
             
             // Wait for image to load before hiding placeholder
@@ -155,16 +156,16 @@ const ResponsiveImage = ({
         } else {
           // Document doesn't exist, fallback to direct URL if provided
           if (src) {
-            setImageUrls({ original: src });
+            setImageUrls({ original: publicStorageUrl(src) });
             
             // Wait for image to load before hiding placeholder
             const img = new Image();
             img.onload = () => {
-              setCurrentSrc(src);
+              setCurrentSrc(publicStorageUrl(src));
               setIsLoading(false);
             };
             img.onerror = () => {
-              setCurrentSrc(src);
+              setCurrentSrc(publicStorageUrl(src));
               setIsLoading(false);
             };
             img.src = src;
@@ -178,16 +179,16 @@ const ResponsiveImage = ({
         console.error('Error loading responsive image:', err);
         // Fallback to direct URL on error
         if (src) {
-          setImageUrls({ original: src });
+          setImageUrls({ original: publicStorageUrl(src) });
           
           // Wait for image to load before hiding placeholder
           const img = new Image();
           img.onload = () => {
-            setCurrentSrc(src);
+            setCurrentSrc(publicStorageUrl(src));
             setIsLoading(false);
           };
           img.onerror = () => {
-            setCurrentSrc(src);
+            setCurrentSrc(publicStorageUrl(src));
             setIsLoading(false);
           };
           img.src = src;
@@ -304,7 +305,7 @@ const ResponsiveImage = ({
   // Fallback to simple img tag
   return (
     <img
-      src={currentSrc || src}
+      src={currentSrc || publicStorageUrl(src)}
       alt={alt}
       className={className}
       loading="lazy"

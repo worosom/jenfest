@@ -18,6 +18,7 @@ import AttendeesModal from "./AttendeesModal";
 import PostFormModal from "./PostFormModal";
 import ResponsiveImage from "./ResponsiveImage";
 import ImageCarousel from "./ImageCarousel";
+import { publicStorageUrl } from '../utils/storageUrl';
 
 const Post = ({
   post,
@@ -370,7 +371,7 @@ const Post = ({
           
           <div className="w-full h-full flex items-center justify-center">
             <ResponsiveImage
-              src={post.media[lightboxIndex].url}
+              src={publicStorageUrl(post.media[lightboxIndex].url)}
               alt={`Post media ${lightboxIndex + 1}`}
               className="max-w-full max-h-full object-contain"
               progressive={true}
