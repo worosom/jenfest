@@ -30,7 +30,7 @@ const TermsOfService = ({ onBack }) => {
         <section>
           <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-3">1. Agreement to Terms</h2>
           <p className="text-[var(--color-text-secondary)]">
-            By accessing Jenfest, you agree to these Terms of Service. If you disagree with any part, 
+            By accessing RemQuest, you agree to these Terms of Service. If you disagree with any part, 
             you may not use the service.
           </p>
         </section>
@@ -38,7 +38,7 @@ const TermsOfService = ({ onBack }) => {
         <section>
           <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-3">2. Use License</h2>
           <p className="text-[var(--color-text-secondary)]">
-            Jenfest grants you a temporary, non-exclusive, non-transferable license to use this 
+            RemQuest grants you a temporary, non-exclusive, non-transferable license to use this 
             application for personal festival coordination purposes.
           </p>
           <p className="mt-2 text-[var(--color-text-secondary)]">You may not:</p>
@@ -54,7 +54,7 @@ const TermsOfService = ({ onBack }) => {
         <section>
           <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-3">3. User Content</h2>
           <p className="text-[var(--color-text-secondary)]">
-            You retain ownership of content you post. By posting content, you grant Jenfest a 
+            You retain ownership of content you post. By posting content, you grant RemQuest a 
             license to display, distribute, and store your content as necessary to provide the service.
           </p>
           <p className="mt-2 text-[var(--color-text-secondary)]">
@@ -78,7 +78,7 @@ const TermsOfService = ({ onBack }) => {
             the service will be uninterrupted, secure, or error-free.
           </p>
           <p className="mt-2 text-[var(--color-text-secondary)]">
-            Jenfest is not responsible for any physical harm, property damage, or incidents that 
+            RemQuest is not responsible for any physical harm, property damage, or incidents that 
             occur at festival events. Users attend events at their own risk.
           </p>
         </section>
@@ -86,7 +86,7 @@ const TermsOfService = ({ onBack }) => {
         <section>
           <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-3">6. Limitation of Liability</h2>
           <p className="text-[var(--color-text-secondary)]">
-            Jenfest shall not be liable for any indirect, incidental, special, consequential, or 
+            RemQuest shall not be liable for any indirect, incidental, special, consequential, or 
             punitive damages resulting from your use of the service.
           </p>
         </section>

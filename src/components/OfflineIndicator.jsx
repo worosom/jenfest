@@ -32,9 +32,10 @@ const OfflineIndicator = () => {
   }
 
   return (
-    <div className="fixed top-0 left-0 right-0 bg-[var(--color-sunset-red)] text-white px-4 py-2 z-50 flex items-center justify-center gap-2 text-sm font-medium shadow-lg">
+    <div className="dyed-cloth fixed top-0 left-0 right-0 text-[#f6ead2] px-4 py-2 z-50 flex items-center justify-center gap-2 text-sm font-medium shadow-lg [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]"
+      style={{ '--dye': '#9b2d20' }}>
       <WifiOff size={16} />
-      <span>Offline Mode - Viewing cached data</span>
+      <span>Offline. Showing what you last loaded.</span>
       <button
         onClick={() => setIsDismissed(true)}
         className="ml-2 p-1 hover:bg-white/20 rounded transition-colors"

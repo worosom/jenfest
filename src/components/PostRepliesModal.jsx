@@ -152,7 +152,7 @@ const PostRepliesModal = ({ isOpen, onClose, post, onViewUserProfile }) => {
         <div className="flex items-center justify-between p-4 border-b border-[var(--color-warm-gray-300)]">
           <div className="flex items-center gap-2">
             <MessageCircle size={20} className="text-[var(--color-clay)]" />
-            <h2 className="text-lg font-bold text-[var(--color-text-primary)]">Replies</h2>
+            <h2 className="font-display text-2xl text-[var(--color-text-primary)]">Replies</h2>
           </div>
           <button
             onClick={onClose}

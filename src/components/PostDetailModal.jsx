@@ -9,7 +9,7 @@ const PostDetailModal = ({ isOpen, onClose, post, currentUserId, author, onViewU
       <div className="bg-[var(--color-bg-primary)] rounded-lg max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-[var(--color-warm-gray-300)] vellum">
-          <h2 className="text-lg font-bold text-[var(--color-text-primary)]">
+          <h2 className="font-display text-2xl text-[var(--color-text-primary)]">
             {post.title || 'Post'}
           </h2>
           <button

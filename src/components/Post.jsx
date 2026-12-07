@@ -206,14 +206,12 @@ const Post = ({
                     e.stopPropagation();
                     onToggleRSVP?.(post);
                   }}
-                  className={`px-4 py-2 rounded-lg font-medium text-sm transition-colors ${
-                    post.attendees?.includes(currentUserId)
-                      ? "bg-[var(--color-clay-light)] text-[var(--color-leather-dark)] hover:bg-[var(--color-clay)]"
-                      : "bg-[var(--color-warm-gray-200)] text-[var(--color-text-secondary)] hover:bg-[var(--color-warm-gray-300)]"
+                  className={`py-1.5 rounded-md font-medium text-sm ${
+                    post.attendees?.includes(currentUserId) ? "brass px-4" : "iron"
                   }`}
                 >
                   {post.attendees?.includes(currentUserId)
-                    ? "Attending"
+                    ? "✓ Attending"
                     : "Join"}
                 </button>
               )}

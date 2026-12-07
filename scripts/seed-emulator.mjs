@@ -73,6 +73,36 @@ posts.forEach((post, i) => {
   });
 });
 
+// An activity on the schedule, a reply, and a direct message, so every screen has something in it
+const tomorrowEvening = new Date();
+tomorrowEvening.setDate(tomorrowEvening.getDate() + 1);
+tomorrowEvening.setHours(20, 0, 0, 0);
+batch.set(db.doc('posts/seed-gospel-brunch'), {
+  authorId: 'dev-alexis',
+  title: "Brother Gabriel's Gospel Brunch",
+  content: 'Forgiveness pairs well with food. Bring a cup.',
+  media: [],
+  mapLocation: null,
+  isActivity: true,
+  scheduledAt: admin.firestore.Timestamp.fromDate(tomorrowEvening),
+  attendees: ['dev-alexis', 'dev-scott'],
+  published: true,
+  createdAt: admin.firestore.Timestamp.fromMillis(Date.now() - 30 * 60_000),
+});
+batch.set(db.doc('replies/seed-reply-1'), {
+  postId: 'seed-fish',
+  authorId: 'dev-hannah',
+  content: 'I will be there. Do not draw too near.',
+  createdAt: admin.firestore.Timestamp.fromMillis(Date.now() - 20 * 60_000),
+});
+batch.set(db.doc('messages/seed-dm-1'), {
+  senderId: 'dev-hannah',
+  recipientId: 'dev-alex',
+  content: 'Who invites Joel?',
+  read: false,
+  createdAt: admin.firestore.Timestamp.fromMillis(Date.now() - 10 * 60_000),
+});
+
 // A few JENbucks reactions, so there is something to burn
 [['dev-hannah', 'seed-welcome', 'dev-jenny'], ['dev-scott', 'seed-welcome', 'dev-jenny'], ['dev-alexis', 'seed-fish', 'dev-rusty']].forEach(
   ([userId, postId, authorId], i) => {

@@ -265,7 +265,7 @@ const DirectMessagesModal = ({ isOpen, onClose }) => {
           <div className="flex items-center justify-between p-4 border-b border-[var(--color-warm-gray-300)] vellum">
             <div className="flex items-center gap-2">
               <MessageCircle size={24} className="text-[var(--color-clay)]" />
-              <h2 className="text-xl font-bold text-[var(--color-text-primary)]">
+              <h2 className="font-display text-2xl text-[var(--color-text-primary)]">
                 Messages
               </h2>
             </div>

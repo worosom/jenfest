@@ -22,11 +22,11 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-[var(--color-warm-gray-100)] px-4">
-          <div className="max-w-2xl w-full bg-white rounded-lg shadow-lg p-8">
+        <div className="min-h-screen flex items-center justify-center cloth-ground px-4">
+          <div className="max-w-2xl w-full vellum rounded-sm shadow-[0_10px_30px_rgba(0,0,0,0.7)] p-8">
             <div className="flex items-center gap-3 mb-4">
-              <AlertTriangle className="text-red-500" size={32} />
-              <h1 className="text-2xl font-bold text-[var(--color-text-primary)]">
+              <AlertTriangle className="text-[var(--color-clay)]" size={32} />
+              <h1 className="font-display text-3xl text-[var(--color-text-primary)]">
                 Oops! Something went wrong
               </h1>
             </div>
@@ -41,7 +41,7 @@ class ErrorBoundary extends React.Component {
                   Show error details
                 </summary>
                 <div className="bg-[var(--color-warm-gray-100)] rounded-lg p-4 overflow-auto">
-                  <p className="font-mono text-sm text-red-600 mb-2">
+                  <p className="font-mono text-sm text-[var(--color-clay)] mb-2">
                     {this.state.error.toString()}
                   </p>
                   {this.state.errorInfo && (
@@ -55,7 +55,7 @@ class ErrorBoundary extends React.Component {
 
             <button
               onClick={() => window.location.reload()}
-              className="px-6 py-2 bg-[var(--color-sunset-orange)] text-white rounded-lg hover:bg-[var(--color-clay)] transition-colors"
+              className="iron py-2 rounded-md font-medium"
             >
               Refresh Page
             </button>

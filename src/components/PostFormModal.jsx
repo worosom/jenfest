@@ -248,7 +248,7 @@ const PostFormModal = ({ isOpen, onClose, post = null }) => {
       <div className="vellum border-2 border-[var(--color-leather)] rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-[var(--color-warm-gray-300)] sticky top-0 vellum">
-          <h2 className="text-xl font-bold text-[var(--color-text-primary)]">
+          <h2 className="font-display text-2xl text-[var(--color-text-primary)]">
             {isEditMode ? 'Edit Post' : 'Create Post'}
           </h2>
           <button

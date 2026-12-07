@@ -152,7 +152,7 @@ const UserProfile = ({ onBack, onNavigateToMap }) => {
       </div>
 
       {/* RSVP'd Activities Section */}
-      <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
+      <h2 className="font-display text-2xl text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
         <Calendar size={20} />
         RSVP'd Activities
       </h2>
@@ -190,7 +190,7 @@ const UserProfile = ({ onBack, onNavigateToMap }) => {
 
       {/* User's Posts */}
       {/* RSVP'd Activities Section */}
-      <h2 className="text-xl font-bold text-[var(--color-text-primary)] my-4 flex items-center gap-2">
+      <h2 className="font-display text-2xl text-[var(--color-text-primary)] my-4 flex items-center gap-2">
         Posts
       </h2>
       {loadingPosts ? (

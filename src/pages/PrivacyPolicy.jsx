@@ -57,7 +57,7 @@ const PrivacyPolicy = ({ onBack }) => {
           <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-3">2. How We Use Your Information</h2>
           <p className="text-[var(--color-text-secondary)]">We use collected information to:</p>
           <ul className="list-disc list-inside space-y-2 text-[var(--color-text-secondary)] ml-4">
-            <li>Provide and maintain the Jenfest service</li>
+            <li>Provide and maintain the RemQuest service</li>
             <li>Display your content to other festival attendees</li>
             <li>Show your camp location and profile to other users</li>
             <li>Enable social features like RSVPs and user discovery</li>
@@ -70,7 +70,7 @@ const PrivacyPolicy = ({ onBack }) => {
           
           <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mt-4 mb-2">Public Information</h3>
           <p className="text-[var(--color-text-secondary)]">
-            Most information on Jenfest is <strong>publicly visible</strong> to all users, including:
+            Most information on RemQuest is <strong>publicly visible</strong> to all users, including:
           </p>
           <ul className="list-disc list-inside space-y-2 text-[var(--color-text-secondary)] ml-4">
             <li>Your display name and profile photo</li>
@@ -129,7 +129,7 @@ const PrivacyPolicy = ({ onBack }) => {
         <section>
           <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-3">7. Children's Privacy</h2>
           <p className="text-[var(--color-text-secondary)]">
-            Jenfest is not intended for users under 18 years of age. We do not knowingly 
+            RemQuest is not intended for users under 18 years of age. We do not knowingly 
             collect information from children.
           </p>
         </section>

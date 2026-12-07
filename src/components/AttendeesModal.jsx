@@ -16,7 +16,7 @@ const AttendeesModal = ({ isOpen, onClose, attendees, activityTitle, onViewUserP
         <div className="flex items-center justify-between p-4 border-b border-[var(--color-warm-gray-300)]">
           <div className="flex items-center gap-2">
             <UsersIcon size={20} className="text-[var(--color-clay)]" />
-            <h2 className="text-lg font-bold text-[var(--color-text-primary)]">
+            <h2 className="font-display text-2xl text-[var(--color-text-primary)]">
               {attendeesList.length} {attendeesList.length === 1 ? 'Person' : 'People'} Attending
             </h2>
           </div>

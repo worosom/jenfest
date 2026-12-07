@@ -14,8 +14,8 @@ function AppContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-gray-500">Loading...</div>
+      <div className="min-h-screen flex items-center justify-center cloth-ground">
+        <div className="font-display text-4xl gilt-text animate-pulse">RemQuest</div>
       </div>
     );
   }

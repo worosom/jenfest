@@ -400,17 +400,17 @@ const Profile = ({ onNavigateToMap }) => {
             {!showDeleteConfirm ? (
               <button
                 onClick={() => setShowDeleteConfirm(true)}
-                className="w-full bg-red-50 border border-red-200 text-red-600 py-2 px-4 rounded-lg hover:bg-red-100 transition-colors flex items-center justify-center gap-2 font-medium text-sm"
+                className="w-full border border-[var(--color-clay)]/50 text-[var(--color-clay)] py-2 px-4 rounded-md hover:bg-[var(--color-clay)]/10 transition-colors flex items-center justify-center gap-2 font-medium text-sm"
               >
                 <Trash2 size={16} />
                 Delete My Profile
               </button>
             ) : (
               <div className="space-y-3">
-                <div className="bg-red-50 border border-red-200 rounded-lg p-3">
+                <div className="border border-[var(--color-clay)]/50 bg-[var(--color-clay)]/5 rounded-md p-3">
                   <div className="flex gap-2 mb-2">
-                    <AlertTriangle size={20} className="text-red-600 flex-shrink-0" />
-                    <div className="text-sm text-red-800">
+                    <AlertTriangle size={20} className="text-[var(--color-clay)] flex-shrink-0" />
+                    <div className="text-sm text-[var(--color-clay-dark)]">
                       <p className="font-semibold mb-1">This action cannot be undone!</p>
                       <p>This will permanently delete:</p>
                       <ul className="list-disc list-inside mt-1 space-y-0.5">
@@ -432,7 +432,7 @@ const Profile = ({ onNavigateToMap }) => {
                   <button
                     onClick={handleDeleteProfile}
                     disabled={deleting}
-                    className="flex-1 bg-red-600 text-white py-2 px-4 rounded-lg hover:bg-red-700 transition-colors font-medium text-sm disabled:opacity-50 flex items-center justify-center gap-2"
+                    className="flex-1 iron iron-madder py-2 rounded-md font-medium text-sm disabled:opacity-50 flex items-center justify-center gap-2"
                   >
                     {deleting ? (
                       <>
@@ -455,7 +455,7 @@ const Profile = ({ onNavigateToMap }) => {
 
       {/* RSVP'd Activities Section */}
       <div className="vellum border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6 mb-6">
-        <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
+        <h2 className="font-display text-2xl text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
           <Calendar size={20} />
           My Activities
         </h2>
@@ -489,7 +489,7 @@ const Profile = ({ onNavigateToMap }) => {
 
       {/* User's Posts Section */}
       <div className="vellum border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6">
-        <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
+        <h2 className="font-display text-2xl text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
           <FileText size={20} />
           My Posts
         </h2>
