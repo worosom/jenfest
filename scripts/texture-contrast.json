@@ -1,0 +1,9 @@
+[
+ {"name":"vellum","tex":"vellum","overlays":[[238,228,204,0.5]],"texts":[["primary #2a2118","#2a2118"],["secondary #43341f","#43341f"],["light #5a4a35","#5a4a35"],["rubric #7e2215","#7e2215"]]},
+ {"name":"cloth","tex":"woad","overlays":[[12,18,34,0.5]],"texts":[["primary #f6eedc","#f6eedc"],["secondary #ece2c9","#ece2c9"],["light #d6ccb3","#d6ccb3"]]},
+ {"name":"wood","tex":"wood","overlays":[[22,12,5,0.55]],"texts":[["sand #e3d2a8","#e3d2a8"]]},
+ {"name":"iron","tex":"iron","overlays":[[10,8,6,0.5]],"texts":[["#f8efdc","#f8efdc"]]},
+ {"name":"brass","tex":"brass","overlays":[[212,178,96,0.62]],"texts":[["#1e1406","#1e1406"]]},
+ {"name":"stone","tex":"stone","overlays":[[20,16,12,0.62]],"texts":[["secondary #e6d8b8","#e6d8b8"]]},
+ {"name":"gold","tex":"gold","overlays":[[228,192,100,0.55]],"texts":[["#1e1406","#1e1406"]]}
+]

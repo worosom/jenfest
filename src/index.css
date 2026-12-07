@@ -16,11 +16,11 @@
   --color-sunset-red: #9b2d20; /* madder */
   --color-sunset-pink: #c0614f;
 
-  --color-clay-dark: #6e1f14; /* rubric red, as in manuscript initials */
-  --color-clay: #8f2a1c;
+  --color-clay-dark: #6a1c12; /* rubric red, as in manuscript initials */
+  --color-clay: #7e2215;
   --color-clay-light: #b8574a;
   --color-dirt: #5a4632;
-  --color-sand: #d9c69c;
+  --color-sand: #e3d2a8;
   --color-sand-light: #e9dcc0; /* vellum */
 
   --color-leather-dark: #2b1d12;
@@ -42,7 +42,7 @@
   --color-warm-gray-100: #ece1c6;
   --color-warm-gray-200: #dccba5;
   --color-warm-gray-300: #b9a27a;
-  --color-warm-gray-600: #6f5f49;
+  --color-warm-gray-600: #5a4a35;
   --color-warm-gray-700: #4a3a28;
   --color-warm-gray-800: #33281c;
   --color-warm-gray-900: #2a2118;
@@ -62,8 +62,8 @@
 
   /* Oak-gall ink on vellum */
   --color-text-primary: #2a2118;
-  --color-text-secondary: #4a3a28;
-  --color-text-light: #6f5f49;
+  --color-text-secondary: #43341f;
+  --color-text-light: #5a4a35;
 
   --font-display: "Uncial Antiqua", "Alegreya", Georgia, serif;
   --font-body: "Alegreya", Georgia, serif;
@@ -90,27 +90,44 @@
 .on-cloth,
 .wood,
 .stone {
-  --color-text-primary: #f1e5c9;
-  --color-text-secondary: #ddcca8;
-  --color-text-light: #b4ab98;
+  --color-text-primary: #f6eedc;
+  --color-text-secondary: #ece2c9;
+  --color-text-light: #d6ccb3;
+}
+/* A soft dark halo keeps light text legible over woven and grained texture */
+.on-cloth,
+.wood,
+.stone {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+.on-cloth .vellum,
+.on-cloth .brass,
+.on-cloth .gilt,
+.on-cloth .ribbon,
+.stone .vellum {
+  text-shadow: none;
 }
 
 /* The ground everything rests on: woad-dyed cloth */
 .cloth-ground {
-  background: var(--color-lake-dark) url(/textures/woad.webp) 0 0 / 450px auto repeat;
+  background-color: var(--color-lake-dark);
+  background-image: linear-gradient(rgba(12, 18, 34, 0.5), rgba(12, 18, 34, 0.5)), url(/textures/woad.webp);
+  background-size: auto, 450px auto;
 }
 
 /* Things you read */
 .vellum {
   --color-text-primary: #2a2118;
-  --color-text-secondary: #4a3a28;
-  --color-text-light: #6f5f49;
+  --color-text-secondary: #43341f;
+  --color-text-light: #5a4a35;
   color: var(--color-text-primary);
   background-color: var(--color-sand-light);
+  /* A cream wash calms the stains so ink always reads */
   background-image:
-    radial-gradient(ellipse at center, transparent 55%, rgba(110, 70, 25, 0.28) 100%),
+    radial-gradient(ellipse at center, transparent 60%, rgba(110, 70, 25, 0.16) 100%),
+    linear-gradient(rgba(238, 228, 204, 0.5), rgba(238, 228, 204, 0.5)),
     url(/textures/vellum.webp);
-  background-size: auto, cover;
+  background-size: auto, auto, cover;
   background-position: center;
 }
 
@@ -119,7 +136,7 @@
   color: var(--color-text-primary);
   background-color: #33241a;
   background-image:
-    linear-gradient(rgba(25, 14, 6, 0.35), rgba(25, 14, 6, 0.55)),
+    linear-gradient(rgba(22, 12, 5, 0.5), rgba(22, 12, 5, 0.62)),
     url(/textures/wood.webp);
   background-size: auto, cover;
   background-position: center;
@@ -129,13 +146,13 @@
 .iron {
   --color-text-primary: #f1e5c9;
   position: relative;
-  color: #f1e5c9 !important;
-  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.75);
+  color: #f8efdc !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
   background-color: #2d2622 !important;
   background-image:
     radial-gradient(circle at 9px 50%, #b3a594 0, #6c5f52 1.5px, #1d1713 3px, transparent 3.5px),
     radial-gradient(circle at calc(100% - 9px) 50%, #b3a594 0, #6c5f52 1.5px, #1d1713 3px, transparent 3.5px),
-    linear-gradient(rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.35)),
+    linear-gradient(rgba(10, 8, 6, 0.42), rgba(10, 8, 6, 0.58)),
     url(/textures/iron.webp) !important;
   background-size: auto, auto, auto, 320px auto !important;
   background-position: center !important;
@@ -167,12 +184,15 @@
 
 /* Where you are: the brass plate */
 .brass {
-  --color-text-primary: #2a2118;
-  color: #2a2118 !important;
-  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.35);
-  background-color: #a8842f !important;
+  --color-text-primary: #1e1406;
+  --color-text-secondary: #1e1406;
+  --color-text-light: #2e2210;
+  color: #1e1406 !important;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.4);
+  background-color: #c9a75a !important;
+  /* A polish wash hides the patina behind the lettering */
   background-image:
-    linear-gradient(rgba(255, 240, 190, 0.2), rgba(60, 40, 0, 0.2)),
+    linear-gradient(rgba(212, 178, 96, 0.62), rgba(212, 178, 96, 0.62)),
     url(/textures/brass.webp) !important;
   background-size: auto, 260px auto !important;
   background-position: center !important;
@@ -220,7 +240,7 @@
   padding: 0.3em calc(var(--tail) + 0.9em) 0.35em;
   background-color: var(--color-sand-light);
   background-image:
-    linear-gradient(rgba(255, 250, 235, 0.15), rgba(90, 60, 20, 0.22)),
+    linear-gradient(rgba(238, 228, 204, 0.45), rgba(205, 185, 140, 0.45)),
     url(/textures/vellum.webp);
   background-size: auto, 400px auto;
   background-position: center;
@@ -377,11 +397,11 @@ button.wax-seal:active {
 
 /* Gold leaf: honour. Leaders, the Questmaster, and the name of the game itself. */
 .gilt {
-  --color-text-primary: #2a1a08;
-  color: #2a1a08 !important;
-  text-shadow: 0 1px 0 rgba(255, 240, 190, 0.4);
-  background-color: #c9a24a !important;
-  background-image: linear-gradient(rgba(255, 245, 200, 0.15), rgba(80, 50, 0, 0.15)), url(/textures/gold.webp) !important;
+  --color-text-primary: #1e1406;
+  color: #1e1406 !important;
+  text-shadow: 0 1px 0 rgba(255, 240, 190, 0.45);
+  background-color: #d9b45a !important;
+  background-image: linear-gradient(rgba(228, 192, 100, 0.55), rgba(228, 192, 100, 0.55)), url(/textures/gold.webp) !important;
   background-size: auto, 300px auto !important;
   background-position: center !important;
   box-shadow: inset 0 1px 0 rgba(255, 250, 220, 0.6), 0 1px 2px rgba(0, 0, 0, 0.5);
@@ -394,5 +414,6 @@ button.wax-seal:active {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  text-shadow: none; /* a halo would show through the transparent letters */
   filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.85)) drop-shadow(0 1px 0 rgba(255, 220, 150, 0.12));
 }
