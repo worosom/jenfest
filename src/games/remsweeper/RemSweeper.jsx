@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { animate } from 'animejs';
 import { Shovel, Eye, ChevronLeft } from 'lucide-react';
 import GameShell from '../GameShell';
+import { useGameRecord } from '../badges';
 import { AGES, HELPS, SURVIVED_KEY } from './ages';
 import {
   createBoard,
@@ -89,7 +90,7 @@ const AgePicker = ({ onPick }) => {
   );
 };
 
-const Game = ({ age, onLeave }) => {
+const Game = ({ age, onLeave, record }) => {
   const { cols, rows, hazards } = age;
   const [board, setBoard] = useState(() => createBoard(cols, rows));
   const [laid, setLaid] = useState(false);
@@ -129,6 +130,7 @@ const Game = ({ age, onLeave }) => {
   const finish = useCallback(
     (next, outcome, origin) => {
       if (outcome === 'won') {
+        record.completed(age.id);
         // Every remaining hazard gets its eye
         const sealed = next.map((c) => (c.hazard && !c.open ? { ...c, marked: true } : c));
         setBoard(sealed);
@@ -142,7 +144,7 @@ const Game = ({ age, onLeave }) => {
       setState(outcome);
       setAiming(false);
     },
-    [age.id],
+    [age.id, record],
   );
 
   // After a dig, settle what happened: Wally's refill, a loss, a clearing, or nothing yet
@@ -169,6 +171,7 @@ const Game = ({ age, onLeave }) => {
     if (!laid) {
       current = layHazards(board, cols, rows, hazards, i);
       setLaid(true);
+      record.tried();
       setNote(age.help ? `${help.note}` : 'Read the numbers. Mark what you suspect.');
     }
     const cell = current[i];
@@ -430,9 +433,10 @@ const Game = ({ age, onLeave }) => {
 
 const RemSweeper = ({ onClose }) => {
   const [age, setAge] = useState(null);
+  const record = useGameRecord('remsweeper');
   return (
-    <GameShell title="RemSweeper" onClose={onClose}>
-      {age ? <Game key={age.id} age={age} onLeave={() => setAge(null)} /> : <AgePicker onPick={setAge} />}
+    <GameShell title="RemSweeper" onClose={onClose} toast={record.toast}>
+      {age ? <Game key={age.id} age={age} record={record} onLeave={() => setAge(null)} /> : <AgePicker onPick={setAge} />}
     </GameShell>
   );
 };

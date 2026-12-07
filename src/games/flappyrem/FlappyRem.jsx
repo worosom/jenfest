@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { animate } from 'animejs';
 import GameShell from '../GameShell';
+import { useGameRecord } from '../badges';
 import { FALCON_X, GROUND, HEIGHT, PLACES, TREE_W, createWorld, flap, step } from './world';
 
 const FURTHEST_KEY = 'flappyrem_furthest';
@@ -322,6 +323,12 @@ const FlappyRem = ({ onClose }) => {
   const [place, setPlace] = useState(0);
   const [announce, setAnnounce] = useState(null);
   const [furthest, setFurthest] = useState(readFurthest);
+  const record = useGameRecord('flappyrem');
+  // The flight loop is set up once, so it reaches the latest record through a ref
+  const recordRef = useRef(record);
+  useEffect(() => {
+    recordRef.current = record;
+  });
 
   const start = useCallback(() => {
     worldRef.current = createWorld(sizeRef.current.width);
@@ -338,7 +345,10 @@ const FlappyRem = ({ onClose }) => {
       if (performance.now() - downAtRef.current > 600) start();
       return;
     }
-    if (w.phase === 'ready') setPhase('flying');
+    if (w.phase === 'ready') {
+      setPhase('flying');
+      recordRef.current.tried();
+    }
     flap(w);
   }, [start]);
 
@@ -383,6 +393,7 @@ const FlappyRem = ({ onClose }) => {
       if (events.newPlace !== null) {
         setPlace(events.newPlace);
         setAnnounce({ key: now, place: events.newPlace });
+        if (events.newPlace === PLACES.length - 1) recordRef.current.completed();
       }
       if (events.crashed) {
         downAtRef.current = now;
@@ -445,7 +456,7 @@ const FlappyRem = ({ onClose }) => {
   const shown = announce ? PLACES[announce.place] : null;
 
   return (
-    <GameShell title="FlappyRem" onClose={onClose} scroll={false}>
+    <GameShell title="FlappyRem" onClose={onClose} scroll={false} toast={record.toast}>
       <div
         ref={areaRef}
         className="relative flex-1 min-h-0 flex justify-center overflow-hidden bg-[#0a1124] select-none touch-none"

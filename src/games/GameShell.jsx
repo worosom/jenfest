@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 
 // The frame every RemQuest game opens in: woad cloth, a wooden header with the gilded name,
 // and an iron close button. Escape closes it, and the page underneath stops scrolling.
-const GameShell = ({ title, onClose, children, scroll = true }) => {
+const GameShell = ({ title, onClose, children, scroll = true, toast = null }) => {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
@@ -33,6 +33,20 @@ const GameShell = ({ title, onClose, children, scroll = true }) => {
           <X size={20} />
         </button>
       </header>
+      {/* A badge earned: the seal is pressed under the header for a moment */}
+      <div className="absolute top-[calc(3.6rem+env(safe-area-inset-top))] inset-x-0 z-20 flex justify-center pointer-events-none px-3" aria-live="polite">
+        {toast && (
+          <div key={toast.key} className="badge-toast vellum rounded-sm shadow-[0_8px_18px_-4px_rgba(0,0,0,0.7)] flex items-center gap-3 pl-2 pr-4 py-2 max-w-sm">
+            <span className={`badge-seal ${toast.kind === 'completed' ? 'gilt' : 'wax-seal'}`} aria-hidden="true">
+              {toast.sigil}
+            </span>
+            <span className="min-w-0">
+              <span className="block text-xs text-[var(--color-text-light)]">Badge earned</span>
+              <span className="block font-display text-lg leading-tight">{toast.name}</span>
+            </span>
+          </div>
+        )}
+      </div>
       <div className={`flex-1 min-h-0 ${scroll ? 'overflow-y-auto overscroll-contain' : 'overflow-hidden flex flex-col'}`}>
         {children}
       </div>

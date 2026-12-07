@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { animate } from 'animejs';
 import GameShell from '../GameShell';
+import { useGameRecord } from '../badges';
 import { CARD_BY_KEY, DARECY, JOEL, PAIRS } from './cards';
 import { deal, flip, hideUnmatched, upUnmatched } from './logic';
 
@@ -76,6 +77,7 @@ const RobbedBank = ({ onClose }) => {
     body: 'All money. All cards. Gone. Turn them two at a time and recover the cards in pairs.',
   });
   const [done, setDone] = useState(false);
+  const record = useGameRecord('robbedbank');
 
   useEffect(
     () => () => {
@@ -116,6 +118,7 @@ const RobbedBank = ({ onClose }) => {
     const result = flip(current, i);
     if (result.table === current) return;
     setTable(result.table);
+    record.tried();
     const card = CARD_BY_KEY[result.table.cards[i].key];
 
     if (result.match) {
@@ -139,6 +142,7 @@ const RobbedBank = ({ onClose }) => {
     if (result.miss) missTimer.current = setTimeout(() => setTable((t) => hideUnmatched(t)), MISS_MS);
     if (result.done) {
       setDone(true);
+      record.completed();
       setNote({ head: 'The cards were recovered', body: 'No culprit was named. No resolution recorded.' });
     }
   };
@@ -156,7 +160,7 @@ const RobbedBank = ({ onClose }) => {
   const twoUp = upUnmatched(current).length >= 2;
 
   return (
-    <GameShell title="The Robbed Bank" onClose={onClose} scroll={false}>
+    <GameShell title="The Robbed Bank" onClose={onClose} scroll={false} toast={record.toast}>
       <div ref={areaRef} className="flex-1 min-h-0 flex flex-col items-center px-3 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         <div
           ref={tableRef}

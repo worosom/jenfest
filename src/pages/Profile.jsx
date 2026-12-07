@@ -8,6 +8,7 @@ import { useRSVP } from '../hooks/useRSVP';
 import { MapPin, Save, Camera, Loader2, FileText, AlertTriangle, Trash2, Calendar, LogOut } from 'lucide-react';
 import GoogleMapComponent from '../components/Map/GoogleMapComponent';
 import FactionBadge from "../components/FactionBadge";
+import GameBadges from "../components/GameBadges";
 import ProfilePicture from '../components/ProfilePicture';
 import Post from '../components/Post';
 
@@ -452,6 +453,8 @@ const Profile = ({ onNavigateToMap }) => {
           </div>
         </div>
       </div>
+
+      <GameBadges games={userProfile?.games} own />
 
       {/* RSVP'd Activities Section */}
       <div className="vellum border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6 mb-6">

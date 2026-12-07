@@ -29,6 +29,7 @@ export const UsersProvider = ({ children }) => {
           bio: data.bio,
           campLocation: data.campLocation,
           factionId: data.factionId || null,
+          games: data.games || null,
         };
       });
       setUsers(usersMap);
