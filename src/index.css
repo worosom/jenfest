@@ -1,9 +1,17 @@
 @import "tailwindcss";
-@import "@fontsource/uncial-antiqua/400.css";
 @import "@fontsource/alegreya/400.css";
 @import "@fontsource/alegreya/400-italic.css";
 @import "@fontsource/alegreya/500.css";
 @import "@fontsource/alegreya/700.css";
+
+/* Olde English (TypographerMediengestaltung): the blackletter of the Chronicles' title pages */
+@font-face {
+  font-family: "Olde English";
+  src: url("/fonts/olde-english.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* RemQuest — "things you'd carry at the Fair Grounds"
    Every surface is a material, and each material means one thing:
@@ -65,7 +73,7 @@
   --color-text-secondary: #43341f;
   --color-text-light: #5a4a35;
 
-  --font-display: "Uncial Antiqua", "Alegreya", Georgia, serif;
+  --font-display: "Olde English", "Alegreya", Georgia, serif;
   --font-body: "Alegreya", Georgia, serif;
 }
 
@@ -78,10 +86,14 @@
   color: var(--color-text-primary);
 }
 
-/* Uncial has one weight; never fake a bold */
-.font-display {
+/* Blackletter has a tiny x-height: scale it so its lowercase matches the body text's,
+   instead of hand-tuning every heading size */
+.font-display,
+.ribbon {
   font-synthesis: none;
-  letter-spacing: 0.01em;
+  font-size-adjust: 0.53;
+  letter-spacing: 0.015em;
+  word-spacing: 0.08em;
 }
 
 /* ---------- Materials ---------- */

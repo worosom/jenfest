@@ -720,11 +720,6 @@
   resolved "https://registry.npmjs.org/@fontsource/alegreya/-/alegreya-5.3.1.tgz"
   integrity sha512-KT3tcvvMKftMdxqDAwjb8j6Xy/ww/yvmbcfxKMIDeGzbG0vF4Ago7vzpIj6b8IgVWU9emOHlIowC23ZEgYRHdA==
 
-"@fontsource/uncial-antiqua@^5.3.1":
-  version "5.3.1"
-  resolved "https://registry.npmjs.org/@fontsource/uncial-antiqua/-/uncial-antiqua-5.3.1.tgz"
-  integrity sha512-qEB8rox0diVqAHkH3wjWx13CHdXQiRlsCHnY0N4pYwuo9SyWhtPNzsLH3nz2gvt/gc+t/m60ivWxQQaVAaJtbg==
-
 "@google-cloud/cloud-sql-connector@^1.3.3":
   version "1.13.1"
   resolved "https://registry.npmjs.org/@google-cloud/cloud-sql-connector/-/cloud-sql-connector-1.13.1.tgz"
