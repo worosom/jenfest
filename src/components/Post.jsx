@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   Calendar,
   MapPin,
@@ -39,6 +39,8 @@ const Post = ({
   const [showLightbox, setShowLightbox] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const { postReactions, userReactions, addReaction } = useJENbucks();
+  const touchStartX = useRef(null);
+  const touchEndX = useRef(null);
 
   // Listen to reply count in real-time
   useEffect(() => {
@@ -291,6 +293,31 @@ const Post = ({
         <div 
           className="fixed inset-0 bg-black bg-opacity-95 flex items-center justify-center z-50 p-4"
           onClick={() => setShowLightbox(false)}
+          onTouchStart={(e) => {
+            touchStartX.current = e.touches[0].clientX;
+          }}
+          onTouchMove={(e) => {
+            touchEndX.current = e.touches[0].clientX;
+          }}
+          onTouchEnd={() => {
+            if (!touchStartX.current || !touchEndX.current) return;
+            
+            const distance = touchStartX.current - touchEndX.current;
+            const minSwipeDistance = 50;
+            
+            if (Math.abs(distance) > minSwipeDistance) {
+              if (distance > 0 && lightboxIndex < post.media.length - 1) {
+                // Swiped left - go to next
+                setLightboxIndex(prev => prev + 1);
+              } else if (distance < 0 && lightboxIndex > 0) {
+                // Swiped right - go to previous
+                setLightboxIndex(prev => prev - 1);
+              }
+            }
+            
+            touchStartX.current = null;
+            touchEndX.current = null;
+          }}
         >
           <button
             onClick={() => setShowLightbox(false)}
@@ -339,13 +366,16 @@ const Post = ({
             </button>
           )}
           
-          <ResponsiveImage
-            src={post.media[lightboxIndex].url}
-            alt={`Post media ${lightboxIndex + 1}`}
-            className="max-w-full max-h-full object-contain"
-            progressive={false}
-            onClick={(e) => e.stopPropagation()}
-          />
+          <div className="w-full h-full flex items-center justify-center">
+            <ResponsiveImage
+              src={post.media[lightboxIndex].url}
+              alt={`Post media ${lightboxIndex + 1}`}
+              className="max-w-full max-h-full object-contain"
+              progressive={true}
+              preferOriginal={true}
+              onClick={(e) => e.stopPropagation()}
+            />
+          </div>
         </div>
       )}
     </>

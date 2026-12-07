@@ -13,8 +13,7 @@ import { useAuth } from "../hooks/useAuth";
 import { useUsers } from "../hooks/useUsers";
 import { useRSVP } from "../hooks/useRSVP";
 import { useJENbucks } from "../hooks/useJENbucks";
-import Post from "../components/Post";
-import GamePost from "../components/GamePost";
+import VirtualizedPostsList from "../components/VirtualizedPostsList";
 import { gamesData } from "../utils/gamesData";
 
 const Feed = ({ onViewUserProfile, onNavigateToMap }) => {
@@ -148,141 +147,126 @@ const Feed = ({ onViewUserProfile, onNavigateToMap }) => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 pb-12 pt-4 space-y-4">
-      {/* Filter Tabs */}
-      <div className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-2 sticky top-0 z-10">
-        <div className="flex gap-2">
-          <FilterTab
-            label="All"
-            icon={<Home size={18} />}
-            active={activeFilter === "all"}
-            onClick={() => setActiveFilter("all")}
-            count={posts.length}
-          />
-          <FilterTab
-            label="Posts"
-            icon={<MessageSquare size={18} />}
-            active={activeFilter === "posts"}
-            onClick={() => setActiveFilter("posts")}
-            count={
-              posts.filter((p) => !p.isActivity && p.postType !== "game").length
-            }
-          />
-          <FilterTab
-            label="Activities"
-            icon={<Calendar size={18} />}
-            active={activeFilter === "activities"}
-            onClick={() => setActiveFilter("activities")}
-            count={posts.filter((p) => p.isActivity).length}
-          />
-          <FilterTab
-            label="Games"
-            icon={<Gamepad2 size={18} />}
-            active={activeFilter === "games"}
-            onClick={() => setActiveFilter("games")}
-            count={posts.filter((p) => p.postType === "game").length}
-          />
-          
-          {/* Sort Dropdown Button */}
-          <div className="relative">
-            <button
-              onClick={() => setSortDropdownOpen(!sortDropdownOpen)}
-              className="h-full flex items-center gap-1 px-3 py-2 rounded-lg font-medium text-sm bg-white border border-[var(--color-warm-gray-300)] text-[var(--color-text-secondary)] hover:bg-[var(--color-warm-gray-100)] transition-all"
-            >
-              <ArrowUpDown size={18} />
-              <span className="hidden sm:inline">{sortLabels[sortBy]}</span>
-              <ChevronDown size={16} />
-            </button>
+    <div className="max-w-2xl mx-auto h-full flex flex-col">
+      {/* Filter Tabs - Fixed at top */}
+      <div className="flex-shrink-0 px-4 pb-0">
+        <div className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-b-lg shadow-lg p-2">
+          <div className="flex gap-2">
+            <FilterTab
+              label="All"
+              icon={<Home size={18} />}
+              active={activeFilter === "all"}
+              onClick={() => setActiveFilter("all")}
+              count={posts.length}
+            />
+            <FilterTab
+              label="Posts"
+              icon={<MessageSquare size={18} />}
+              active={activeFilter === "posts"}
+              onClick={() => setActiveFilter("posts")}
+              count={
+                posts.filter((p) => !p.isActivity && p.postType !== "game").length
+              }
+            />
+            <FilterTab
+              label="Activities"
+              icon={<Calendar size={18} />}
+              active={activeFilter === "activities"}
+              onClick={() => setActiveFilter("activities")}
+              count={posts.filter((p) => p.isActivity).length}
+            />
+            <FilterTab
+              label="Games"
+              icon={<Gamepad2 size={18} />}
+              active={activeFilter === "games"}
+              onClick={() => setActiveFilter("games")}
+              count={posts.filter((p) => p.postType === "game").length}
+            />
             
-            {/* Dropdown Menu */}
-            {sortDropdownOpen && (
-              <div className="absolute right-0 mt-1 bg-white border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg overflow-hidden z-20 min-w-[140px]">
-                <button
-                  onClick={() => {
-                    setSortBy("recent");
-                    setSortDropdownOpen(false);
-                  }}
-                  className={`w-full px-4 py-2 text-left text-sm hover:bg-[var(--color-warm-gray-100)] transition-colors ${
-                    sortBy === "recent"
-                      ? "bg-[var(--color-sunset-orange)] text-white hover:bg-[var(--color-sunset-orange)]"
-                      : "text-[var(--color-text-secondary)]"
-                  }`}
-                >
-                  Recent
-                </button>
-                <button
-                  onClick={() => {
-                    setSortBy("jenbucks");
-                    setSortDropdownOpen(false);
-                  }}
-                  className={`w-full px-4 py-2 text-left text-sm hover:bg-[var(--color-warm-gray-100)] transition-colors ${
-                    sortBy === "jenbucks"
-                      ? "bg-[var(--color-sunset-orange)] text-white hover:bg-[var(--color-sunset-orange)]"
-                      : "text-[var(--color-text-secondary)]"
-                  }`}
-                >
-                  JENbucks
-                </button>
-                <button
-                  onClick={() => {
-                    setSortBy("replies");
-                    setSortDropdownOpen(false);
-                  }}
-                  className={`w-full px-4 py-2 text-left text-sm hover:bg-[var(--color-warm-gray-100)] transition-colors ${
-                    sortBy === "replies"
-                      ? "bg-[var(--color-sunset-orange)] text-white hover:bg-[var(--color-sunset-orange)]"
-                      : "text-[var(--color-text-secondary)]"
-                  }`}
-                >
-                  Replies
-                </button>
-              </div>
-            )}
+            {/* Sort Dropdown Button */}
+            <div className="relative">
+              <button
+                onClick={() => setSortDropdownOpen(!sortDropdownOpen)}
+                className="h-full flex items-center gap-1 px-3 py-2 rounded-lg font-medium text-sm bg-white border border-[var(--color-warm-gray-300)] text-[var(--color-text-secondary)] hover:bg-[var(--color-warm-gray-100)] transition-all"
+              >
+                <ArrowUpDown size={18} />
+                <span className="hidden sm:inline">{sortLabels[sortBy]}</span>
+                <ChevronDown size={16} />
+              </button>
+              
+              {/* Dropdown Menu */}
+              {sortDropdownOpen && (
+                <div className="absolute right-0 mt-1 bg-white border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg overflow-hidden z-20 min-w-[140px]">
+                  <button
+                    onClick={() => {
+                      setSortBy("recent");
+                      setSortDropdownOpen(false);
+                    }}
+                    className={`w-full px-4 py-2 text-left text-sm hover:bg-[var(--color-warm-gray-100)] transition-colors ${
+                      sortBy === "recent"
+                        ? "bg-[var(--color-sunset-orange)] text-white hover:bg-[var(--color-sunset-orange)]"
+                        : "text-[var(--color-text-secondary)]"
+                    }`}
+                  >
+                    Recent
+                  </button>
+                  <button
+                    onClick={() => {
+                      setSortBy("jenbucks");
+                      setSortDropdownOpen(false);
+                    }}
+                    className={`w-full px-4 py-2 text-left text-sm hover:bg-[var(--color-warm-gray-100)] transition-colors ${
+                      sortBy === "jenbucks"
+                        ? "bg-[var(--color-sunset-orange)] text-white hover:bg-[var(--color-sunset-orange)]"
+                        : "text-[var(--color-text-secondary)]"
+                    }`}
+                  >
+                    JENbucks
+                  </button>
+                  <button
+                    onClick={() => {
+                      setSortBy("replies");
+                      setSortDropdownOpen(false);
+                    }}
+                    className={`w-full px-4 py-2 text-left text-sm hover:bg-[var(--color-warm-gray-100)] transition-colors ${
+                      sortBy === "replies"
+                        ? "bg-[var(--color-sunset-orange)] text-white hover:bg-[var(--color-sunset-orange)]"
+                        : "text-[var(--color-text-secondary)]"
+                    }`}
+                  >
+                    Replies
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Posts List */}
-      {sortedPosts.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-12 px-4">
-          <MessageSquare
-            size={48}
-            className="text-[var(--color-warm-gray-300)] mb-4"
-          />
-          <p className="text-[var(--color-text-light)] text-center">
-            No {activeFilter === "all" ? "posts" : activeFilter} yet.
-          </p>
-        </div>
-      ) : (
-        sortedPosts.map((post) => {
-          // Render GamePost for games, regular Post for everything else
-          if (post.postType === "game") {
-            return (
-              <GamePost
-                key={post.id}
-                post={post}
-                currentUserId={user?.uid}
-                author={users[post.authorId]}
-                onViewUserProfile={onViewUserProfile}
-              />
-            );
-          }
-
-          return (
-            <Post
-              key={post.id}
-              post={post}
-              currentUserId={user?.uid}
-              author={users[post.authorId]}
-              onViewUserProfile={onViewUserProfile}
-              onNavigateToMap={onNavigateToMap}
-              onDelete={deletePost}
-              onToggleRSVP={toggleRSVP}
-              showEditDelete={true}
+      {/* Posts List - Scrollable area */}
+      <div className="flex-1 overflow-hidden px-4">
+        {sortedPosts.length === 0 ? (
+          <div className="flex flex-col items-center justify-center h-full">
+            <MessageSquare
+              size={48}
+              className="text-[var(--color-warm-gray-300)] mb-4"
             />
-          );
-        })
-      )}
+            <p className="text-[var(--color-text-light)] text-center">
+              No {activeFilter === "all" ? "posts" : activeFilter} yet.
+            </p>
+          </div>
+        ) : (
+          <VirtualizedPostsList
+            posts={sortedPosts}
+            currentUserId={user?.uid}
+            users={users}
+            onViewUserProfile={onViewUserProfile}
+            onNavigateToMap={onNavigateToMap}
+            onDelete={deletePost}
+            onToggleRSVP={toggleRSVP}
+          />
+        )}
+      </div>
     </div>
   );
 };

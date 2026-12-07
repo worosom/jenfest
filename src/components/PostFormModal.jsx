@@ -180,10 +180,10 @@ const PostFormModal = ({ isOpen, onClose, post = null }) => {
               console.error('Responsive upload failed, falling back to direct upload:', uploadError);
               
               // Fallback to direct upload if responsive image system fails
-              const resizedBlob = await resizeImage(file);
+              // Upload original file without resizing to preserve quality
               const filename = `posts/${user.uid}/${Date.now()}_${file.name}`;
               const storageRef = ref(storage, filename);
-              await uploadBytes(storageRef, resizedBlob);
+              await uploadBytes(storageRef, file);
               const url = await getDownloadURL(storageRef);
               mediaUrls.push({ type: 'image', url });
             }

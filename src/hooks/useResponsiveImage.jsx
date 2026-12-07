@@ -29,8 +29,9 @@ export const useResponsiveImage = () => {
     setError(null);
 
     try {
-      // Generate unique ID
-      const fileId = `${storagePath}_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+      // Generate unique ID (replace slashes to avoid invalid Firestore path)
+      const safeStoragePath = storagePath.replace(/\//g, '_');
+      const fileId = `${safeStoragePath}_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
       const ext = file.name.split('.').pop();
       const fileName = `${fileId}.${ext}`;
 
@@ -65,7 +66,7 @@ export const useResponsiveImage = () => {
             },
             timeout: true
           });
-        }, 120000); // 2 minute timeout
+        }, 5000); // 5 second timeout (Cloud Function not deployed, fail fast)
 
         const unsubscribe = onSnapshot(
           docRef,
