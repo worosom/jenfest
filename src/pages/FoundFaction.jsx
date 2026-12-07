@@ -65,7 +65,7 @@ const FoundFaction = () => {
 
   return (
     <div className="max-w-xl mx-auto px-4 py-6 space-y-6">
-      <Link to="/factions" className="inline-flex items-center gap-1 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]">
+      <Link to="/factions" className="hit inline-flex items-center gap-1 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]">
         <ArrowLeft size={16} /> All factions
       </Link>
       <div className="text-center">

@@ -47,7 +47,7 @@ const VirtualizedPostsList = ({
   return (
     <div 
       ref={containerRef}
-      className="h-full w-full overflow-y-auto pt-2"
+      className="h-full w-full overflow-y-auto pt-2 pb-24"
       style={{ scrollBehavior: 'smooth' }}
     >
       <div className="space-y-4">

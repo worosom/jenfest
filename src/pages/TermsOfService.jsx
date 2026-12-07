@@ -6,7 +6,7 @@ const TermsOfService = ({ onBack }) => {
       {/* Back Button */}
       <button
         onClick={onBack}
-        className="flex items-center gap-2 text-[var(--color-text-secondary)] hover:text-[var(--color-clay)] transition-colors mb-6 font-medium"
+        className="hit flex items-center gap-2 text-[var(--color-text-secondary)] hover:text-[var(--color-clay)] transition-colors mb-6 font-medium"
       >
         <ArrowLeft size={20} />
         <span>Back</span>

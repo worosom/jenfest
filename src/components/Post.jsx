@@ -148,7 +148,7 @@ const Post = ({
                     e.stopPropagation();
                     onViewUserProfile?.(post.authorId);
                   }}
-                  className="text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-clay)] transition-colors font-medium text-left"
+                  className="hit text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-clay)] transition-colors font-medium text-left"
                 >
                   {author?.displayName || "Anonymous"}
                 </button>
@@ -194,7 +194,7 @@ const Post = ({
                 e.stopPropagation();
                 setShowAttendees(true);
               }}
-              className="flex items-center gap-1 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-clay)] transition-colors font-medium"
+              className="hit flex items-center gap-1 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-clay)] transition-colors font-medium"
             >
               <Users size={16} />
               <span>{post.attendees?.length || 0} attending</span>

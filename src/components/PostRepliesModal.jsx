@@ -147,7 +147,7 @@ const PostRepliesModal = ({ isOpen, onClose, post, onViewUserProfile }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
-      <div className="vellum border-2 border-[var(--color-leather)] rounded-lg max-w-2xl w-full max-h-[80vh] flex flex-col shadow-2xl">
+      <div className="vellum border-2 border-[var(--color-leather)] rounded-lg max-w-2xl w-full max-h-[80dvh] flex flex-col shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-[var(--color-warm-gray-300)]">
           <div className="flex items-center gap-2">

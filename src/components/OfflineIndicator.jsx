@@ -32,7 +32,7 @@ const OfflineIndicator = () => {
   }
 
   return (
-    <div className="dyed-cloth fixed top-0 left-0 right-0 text-[#f6ead2] px-4 py-2 z-50 flex items-center justify-center gap-2 text-sm font-medium shadow-lg [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]"
+    <div className="dyed-cloth fixed top-0 left-0 right-0 text-[#f6ead2] px-4 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top))] z-50 flex items-center justify-center gap-2 text-sm font-medium shadow-lg [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]"
       style={{ '--dye': '#9b2d20' }}>
       <WifiOff size={16} />
       <span>Offline. Showing what you last loaded.</span>

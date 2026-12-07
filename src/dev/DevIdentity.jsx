@@ -62,7 +62,7 @@ export const DevPanel = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed bottom-24 left-2 z-[90] text-xs flex flex-col-reverse">
+    <div className="fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] left-2 z-[90] text-xs flex flex-col-reverse">
       <button
         onClick={() => setOpen((o) => !o)}
         className="bg-purple-700 text-white font-bold px-3 py-1.5 rounded-full shadow-lg opacity-90 hover:opacity-100"

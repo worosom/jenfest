@@ -199,7 +199,7 @@ const GamePost = ({ post, currentUserId, author, onViewUserProfile }) => {
       {/* Fullscreen Modal */}
       {isFullscreen && post.gameType === "iframe" && post.iframeUrl && (
         <div className="fixed inset-0 bg-black bg-opacity-95 flex items-center justify-center z-50 p-4">
-          <div className="relative w-full h-full max-w-7xl max-h-[90vh] flex flex-col">
+          <div className="relative w-full h-full max-w-7xl max-h-[90dvh] flex flex-col">
             {/* Header */}
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-bold text-white">

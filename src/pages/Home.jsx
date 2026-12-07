@@ -111,6 +111,7 @@ const Home = () => {
     location.pathname === "/terms" ||
     location.pathname === "/privacy" ||
     location.pathname === "/cookies";
+  const showCreatePost = !isLegalPage && !hideCreatePost;
 
   return (
     <div className="h-[100dvh] cloth-ground flex flex-col overflow-hidden">
@@ -119,7 +120,7 @@ const Home = () => {
       
       {/* Header */}
       {!isLegalPage && (
-        <header className="wood flex-shrink-0 z-10 border-b-2 border-black/60 shadow-[0_4px_10px_rgba(0,0,0,0.55)]">
+        <header className="wood flex-shrink-0 z-10 border-b-2 border-black/60 shadow-[0_4px_10px_rgba(0,0,0,0.55)] pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
           <div className="max-w-7xl mx-auto px-3 py-3 flex items-center justify-between gap-2">
             <Link to="/" className="flex-shrink-0">
               <span className="font-display text-[1.15rem] min-[380px]:text-[1.35rem] sm:text-[1.7rem] gilt-text">
@@ -215,7 +216,15 @@ const Home = () => {
       )}
 
       {/* Main Content - Scrollable */}
-      <main className="on-cloth flex-1 overflow-y-auto overflow-x-hidden">
+      <div className="relative flex-1 min-h-0 flex flex-col">
+      <main
+        className={`on-cloth flex-1 overflow-y-auto overflow-x-hidden ${
+          isLegalPage ? "pt-[env(safe-area-inset-top)]" : ""
+        } ${
+          // The feed and map size themselves to the screen; the feed pads its own list
+          showCreatePost && !["/", "/map"].includes(location.pathname) ? "pb-24" : ""
+        }`}
+      >
         {/* Keep MapView mounted but hidden to preserve map state */}
         <div style={{ display: location.pathname === '/map' ? 'block' : 'none', height: '100%' }}>
           <MapView onViewUserProfile={handleViewUserProfile} />
@@ -313,16 +322,17 @@ const Home = () => {
       </main>
 
       {/* Floating Action Button (hidden on pages with their own primary action) */}
-      {!isLegalPage && !hideCreatePost && (
+      {showCreatePost && (
         <button
           onClick={handleCreatePostClick}
-          className="fixed bottom-24 right-5 wax-seal w-16 h-16 flex items-center justify-center z-20"
+          className="absolute bottom-3 right-4 wax-seal w-16 h-16 flex items-center justify-center z-20"
           title="Post a note"
           aria-label="Post a note"
         >
           <Feather size={26} />
         </button>
       )}
+      </div>
 
       {/* Create Post Modal */}
       {user && (
@@ -361,9 +371,9 @@ const Home = () => {
 
       {/* Bottom Navigation - Fixed */}
       {!isLegalPage && (
-        <nav className="wood border-t-2 border-black/60 shadow-[0_-4px_10px_rgba(0,0,0,0.5)] flex-shrink-0">
-          <div className="max-w-7xl mx-auto px-4">
-            <div className="flex justify-around items-center h-16">
+        <nav className="wood border-t-2 border-black/60 shadow-[0_-4px_10px_rgba(0,0,0,0.5)] flex-shrink-0 pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+          <div className="max-w-7xl mx-auto px-1 sm:px-4">
+            <div className="flex justify-around items-center h-16 gap-0.5">
               <NavButton
                 to="/"
                 icon={<HomeIcon size={24} />}
@@ -404,7 +414,7 @@ const Home = () => {
           </div>
 
           {/* Footer Links */}
-          <div className="border-t border-[var(--color-leather)] py-1">
+          <div className="hidden sm:block border-t border-[var(--color-leather)] py-1">
             <div className="flex justify-center gap-4 text-[.5rem] text-[var(--color-sand)]">
               <span className="hover:text-[var(--color-sand-light)] transition-colors">
                 RemQuest 2027
@@ -443,14 +453,14 @@ const NavButton = ({ to, onClick, icon, label, active }) => {
     return (
       <button
         onClick={onClick}
-        className={`flex flex-col items-center justify-center gap-1 px-2 sm:px-4 py-2 rounded-lg transition-colors ${
+        className={`flex-1 min-w-0 max-w-[6.5rem] flex flex-col items-center justify-center gap-1 px-0.5 sm:px-4 py-2 rounded-lg transition-colors ${
           active
             ? "brass"
             : "text-[var(--color-sand)] hover:text-[var(--color-sand-light)] hover:bg-black/25"
         }`}
       >
         {icon}
-        <span className="text-xs font-medium">{label}</span>
+        <span className="text-[11px] min-[360px]:text-xs font-medium leading-tight truncate max-w-full">{label}</span>
       </button>
     );
   }
@@ -458,14 +468,14 @@ const NavButton = ({ to, onClick, icon, label, active }) => {
   return (
     <Link
       to={to}
-      className={`flex flex-col items-center justify-center gap-1 px-2 sm:px-4 py-2 rounded-lg transition-colors ${
+      className={`flex-1 min-w-0 max-w-[6.5rem] flex flex-col items-center justify-center gap-1 px-0.5 sm:px-4 py-2 rounded-lg transition-colors ${
         active
           ? "brass"
           : "text-[var(--color-sand)] hover:text-[var(--color-sand-light)] hover:bg-black/25"
       }`}
     >
       {icon}
-      <span className="text-xs font-medium">{label}</span>
+      <span className="text-[11px] min-[360px]:text-xs font-medium leading-tight truncate max-w-full">{label}</span>
     </Link>
   );
 };

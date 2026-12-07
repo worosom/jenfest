@@ -139,8 +139,8 @@ const FactionLead = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-6 space-y-6 pb-28">
-      <Link to={`/factions/${faction.id}`} className="inline-flex items-center gap-1 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]">
+    <div className="max-w-2xl mx-auto px-4 py-6 space-y-6">
+      <Link to={`/factions/${faction.id}`} className="hit inline-flex items-center gap-1 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]">
         <ArrowLeft size={16} /> {faction.name}
       </Link>
 
@@ -282,7 +282,7 @@ const FactionLead = () => {
       </section>
 
       {/* Sticky save bar */}
-      <div className="fixed bottom-24 left-0 right-0 z-20 pointer-events-none">
+      <div className="sticky bottom-3 z-20 pointer-events-none">
         <div className="max-w-2xl mx-auto px-4 flex justify-end items-center gap-3">
           {savedAt && (
             <span className="pointer-events-auto text-xs bg-white/90 px-2 py-1 rounded text-[var(--color-text-secondary)]">

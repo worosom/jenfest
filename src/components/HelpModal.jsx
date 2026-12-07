@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   X,
   Flame,
@@ -64,7 +65,7 @@ const HelpModal = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 bg-black/75 flex items-center justify-center z-50 p-4">
-      <div className="vellum relative rounded-sm max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+      <div className="vellum relative rounded-sm max-w-2xl w-full max-h-[90dvh] overflow-y-auto shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
         {/* The Chronicles tapestry */}
         <div className="relative">
           <img
@@ -370,6 +371,13 @@ const HelpModal = ({ isOpen, onClose }) => {
           >
             Got it
           </button>
+
+          {/* Legal links live here on phones, where the footer row is hidden */}
+          <div className="flex justify-center gap-5 text-sm text-[var(--color-text-light)]">
+            <Link to="/terms" onClick={onClose} className="hit underline">Terms</Link>
+            <Link to="/privacy" onClick={onClose} className="hit underline">Privacy</Link>
+            <Link to="/cookies" onClick={onClose} className="hit underline">Cookies</Link>
+          </div>
         </div>
       </div>
     </div>

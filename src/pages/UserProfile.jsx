@@ -96,7 +96,7 @@ const UserProfile = ({ onBack, onNavigateToMap }) => {
       {/* Back Button */}
       <button
         onClick={onBack}
-        className="flex items-center gap-2 text-[var(--color-text-secondary)] hover:text-[var(--color-clay)] transition-colors mb-6 font-medium"
+        className="hit flex items-center gap-2 text-[var(--color-text-secondary)] hover:text-[var(--color-clay)] transition-colors mb-6 font-medium"
       >
         <ArrowLeft size={20} />
         <span>Back</span>
@@ -131,7 +131,7 @@ const UserProfile = ({ onBack, onNavigateToMap }) => {
                 userData.campLocation.lng <= -96 && (
                   <button
                     onClick={() => onNavigateToMap?.(userData.campLocation)}
-                    className="flex items-center gap-1 text-sm text-[var(--color-clay)] hover:text-[var(--color-clay-dark)] font-medium transition-colors"
+                    className="hit flex items-center gap-1 text-sm text-[var(--color-clay)] hover:text-[var(--color-clay-dark)] font-medium transition-colors"
                   >
                     <MapPin size={16} />
                     <span>View camp location</span>
@@ -140,7 +140,7 @@ const UserProfile = ({ onBack, onNavigateToMap }) => {
               {user && user.uid !== userId && (
                 <button
                   onClick={() => setShowConversation(true)}
-                  className="flex items-center gap-1 text-sm text-[var(--color-clay)] hover:text-[var(--color-clay-dark)] font-medium transition-colors"
+                  className="hit flex items-center gap-1 text-sm text-[var(--color-clay)] hover:text-[var(--color-clay-dark)] font-medium transition-colors"
                 >
                   <MessageCircle size={16} />
                   <span>Send Message</span>

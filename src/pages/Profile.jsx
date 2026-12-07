@@ -259,8 +259,8 @@ const Profile = ({ onNavigateToMap }) => {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <div className="vellum border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6 mb-6">
-        <div className="flex items-center gap-4 mb-6">
+      <div className="vellum border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-4 min-[380px]:p-6 mb-6">
+        <div className="flex flex-col min-[380px]:flex-row items-center gap-4 mb-6">
           <div className="relative">
             <ProfilePicture
               src={photoURL}
@@ -288,13 +288,13 @@ const Profile = ({ onNavigateToMap }) => {
               className="hidden"
             />
           </div>
-          <div className="flex-1">
+          <div className="flex-1 min-w-0 w-full text-center min-[380px]:text-left">
             <p className="text-sm text-[var(--color-text-light)] mb-1">Display Name</p>
             <input
               type="text"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              className="text-2xl font-bold text-[var(--color-text-primary)] border-b-2 border-transparent hover:border-[var(--color-warm-gray-300)] focus:border-[var(--color-clay)] focus:outline-none w-full bg-transparent"
+              className="text-2xl font-bold text-[var(--color-text-primary)] border-b-2 border-[var(--color-warm-gray-300)]/60 hover:border-[var(--color-warm-gray-300)] focus:border-[var(--color-clay)] focus:outline-none w-full bg-transparent text-center min-[380px]:text-left"
               placeholder="Your name"
             />
             <p className="text-[var(--color-text-secondary)] text-sm mt-1">{user?.email}</p>

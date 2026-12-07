@@ -27,7 +27,7 @@ const Factions = () => {
       </div>
 
       {user && (
-        <div className="vellum rounded-sm p-4 flex items-center justify-between gap-3 shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)]">
+        <div className="vellum rounded-sm p-4 flex flex-wrap items-center justify-between gap-3 shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)]">
           <div className="text-[var(--color-text-secondary)]">
             <div className="text-sm mb-1">You walk with</div>
             <FactionBadge uid={user.uid} factionId={effectiveFactionId(user.uid, userProfile?.factionId)} size="lg" />

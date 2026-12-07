@@ -72,7 +72,7 @@ const FactionDetail = ({ onViewUserProfile }) => {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6 space-y-6">
-      <Link to="/factions" className="inline-flex items-center gap-1 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]">
+      <Link to="/factions" className="hit inline-flex items-center gap-1 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]">
         <ArrowLeft size={16} /> All factions
       </Link>
 
@@ -84,7 +84,7 @@ const FactionDetail = ({ onViewUserProfile }) => {
           <div className="flex items-center gap-2 text-sm">
             <Crown size={16} className="text-[var(--color-sunset-orange)]" />
             {leader ? (
-              <button onClick={() => onViewUserProfile?.(faction.leaderId)} className="flex items-center gap-2 hover:underline">
+              <button onClick={() => onViewUserProfile?.(faction.leaderId)} className="hit flex items-center gap-2 hover:underline">
                 <ProfilePicture src={leader.photoURL} alt={leader.displayName} size="xs" />
                 <span>
                   <strong>{faction.leaderTitle || 'Leader'}</strong>: {leader.displayName}

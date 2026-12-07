@@ -95,6 +95,14 @@
   letter-spacing: 0.015em;
   word-spacing: 0.08em;
 }
+/* iOS 15–16 Safari has no font-size-adjust (it arrived in Safari 17): scale blackletter
+   by the same ratio instead. Olde English's x-height is 0.377em; 0.53 / 0.377 ≈ 1.4 */
+@supports not (font-size-adjust: 0.53) {
+  .font-display,
+  .ribbon {
+    zoom: 1.4;
+  }
+}
 
 /* ---------- Materials ---------- */
 
@@ -271,6 +279,16 @@
     url(/textures/cloth.webp);
   background-size: auto, 350px auto;
   background-blend-mode: normal, multiply;
+}
+
+/* Bigger touch area for small links and buttons, without changing how they look */
+.hit {
+  position: relative;
+}
+.hit::after {
+  content: "";
+  position: absolute;
+  inset: -12px -8px;
 }
 
 /* Keyboard focus stays visible on every material */

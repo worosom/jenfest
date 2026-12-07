@@ -30,7 +30,7 @@ const FactionBadge = ({ uid, factionId, size = 'sm', link = true }) => {
 
   if (!link) return content;
   return (
-    <Link to={`/factions/${faction.id}`} onClick={(e) => e.stopPropagation()}>
+    <Link to={`/factions/${faction.id}`} onClick={(e) => e.stopPropagation()} className="hit inline-block">
       {content}
     </Link>
   );

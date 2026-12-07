@@ -245,7 +245,7 @@ const PostFormModal = ({ isOpen, onClose, post = null }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
-      <div className="vellum border-2 border-[var(--color-leather)] rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div className="vellum border-2 border-[var(--color-leather)] rounded-lg max-w-2xl w-full max-h-[90dvh] overflow-y-auto shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-[var(--color-warm-gray-300)] sticky top-0 vellum">
           <h2 className="font-display text-2xl text-[var(--color-text-primary)]">
@@ -299,7 +299,7 @@ const PostFormModal = ({ isOpen, onClose, post = null }) => {
               id="isActivity"
               checked={isActivity}
               onChange={(e) => setIsActivity(e.target.checked)}
-              className="w-4 h-4 text-[var(--color-clay)] focus:ring-[var(--color-clay)] border-[var(--color-warm-gray-300)] rounded"
+              className="w-6 h-6 flex-shrink-0 text-[var(--color-clay)] focus:ring-[var(--color-clay)] border-[var(--color-warm-gray-300)] rounded"
               disabled={uploading}
             />
             <label htmlFor="isActivity" className="text-sm font-medium text-[var(--color-text-primary)] flex items-center gap-1">
@@ -315,7 +315,7 @@ const PostFormModal = ({ isOpen, onClose, post = null }) => {
               id="published"
               checked={published}
               onChange={(e) => setPublished(e.target.checked)}
-              className="w-4 h-4 text-[var(--color-clay)] focus:ring-[var(--color-clay)] border-[var(--color-warm-gray-300)] rounded"
+              className="w-6 h-6 flex-shrink-0 text-[var(--color-clay)] focus:ring-[var(--color-clay)] border-[var(--color-warm-gray-300)] rounded"
               disabled={uploading}
             />
             <label htmlFor="published" className="text-sm font-medium text-[var(--color-text-primary)]">
