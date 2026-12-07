@@ -452,3 +452,129 @@ button.wax-seal:active {
   text-shadow: none; /* a halo would show through the transparent letters */
   filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.85)) drop-shadow(0 1px 0 rgba(255, 220, 150, 0.12));
 }
+
+/* ---------- RemSweeper ----------
+   A game board on the table: wooden lids over a vellum map. Lift a lid (dig) and read
+   what is written beneath; press a wax eye onto a lid you suspect (mark). */
+.rs-board {
+  /* Tiles fit the narrower of the screen's width and height, but never shrink below a fingertip */
+  /* page padding 1.5rem, frame 14px, and a 2px gap between tiles */
+  --cell: max(
+    26px,
+    min(2.6rem, calc((100vw - 1.5rem - 14px - (var(--cols) - 1) * 2px) / var(--cols)), calc((100dvh - 15rem) / var(--rows)))
+  );
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  grid-auto-rows: var(--cell);
+  gap: 2px;
+  padding: 7px;
+  border-radius: 6px;
+  background-color: #1c130c;
+  background-image: linear-gradient(rgba(22, 12, 5, 0.55), rgba(22, 12, 5, 0.7)), url(/textures/wood.webp);
+  background-size: auto, 400px auto;
+  box-shadow:
+    inset 0 0 0 2px #120b06,
+    inset 0 2px 6px rgba(0, 0, 0, 0.8),
+    0 8px 18px -6px rgba(0, 0, 0, 0.75);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.rs-board-won {
+  box-shadow:
+    inset 0 0 0 2px #d9b45a,
+    inset 0 2px 6px rgba(0, 0, 0, 0.8),
+    0 0 22px -4px rgba(217, 180, 90, 0.7);
+}
+.rs-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(var(--cell) * 0.56);
+  line-height: 1;
+  text-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.rs-face {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+/* A wooden lid, each with its own patch of grain */
+.rs-tile {
+  border-radius: 3px;
+  background-color: #4a3322;
+  background-image: linear-gradient(145deg, rgba(255, 225, 180, 0.2), rgba(0, 0, 0, 0.28)), url(/textures/wood.webp);
+  background-size: auto, 280px auto;
+  background-position: 0 0, var(--grain, 0 0);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 230, 190, 0.32),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.6),
+    0 1px 1px rgba(0, 0, 0, 0.5);
+  transition: filter 100ms ease;
+}
+.rs-tile:hover {
+  filter: brightness(1.18);
+}
+.rs-tile:active {
+  filter: brightness(0.9);
+}
+/* The map under the lids */
+.rs-ground {
+  border-radius: 2px;
+  color: #2a2118;
+  background-color: #e6d8b8;
+  background-image: linear-gradient(rgba(238, 228, 204, 0.64), rgba(238, 228, 204, 0.64)), url(/textures/vellum.webp);
+  background-size: auto, 240px auto;
+  box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.5);
+}
+/* Numbers in the tapestry's dyes */
+.rs-face[data-n="1"] { color: #2e3f61; }
+.rs-face[data-n="2"] { color: #3a5029; }
+.rs-face[data-n="3"] { color: #9b2d20; }
+.rs-face[data-n="4"] { color: #4b2a5c; }
+.rs-face[data-n="5"] { color: #6a1c12; }
+.rs-face[data-n="6"] { color: #1f4a4a; }
+.rs-face[data-n="7"] { color: #2a2118; }
+.rs-face[data-n="8"] { color: #5a4a35; }
+/* Where it went wrong: madder cloth */
+.rs-struck {
+  background-color: #9b2d20;
+  background-image: linear-gradient(rgba(155, 45, 32, 0.7), rgba(106, 28, 18, 0.8)), url(/textures/cloth.webp);
+  background-size: auto, 200px auto;
+}
+.rs-board-lost .rs-ground:not(.rs-struck) {
+  filter: saturate(0.75) brightness(0.92);
+}
+/* The glowstick's light */
+.rs-lit {
+  box-shadow:
+    inset 0 0 0 2px #9be67f,
+    0 0 14px 2px rgba(155, 230, 127, 0.75);
+  z-index: 1;
+}
+/* Choosing a tile for Joel or the glowstick */
+.rs-aim.rs-tile {
+  box-shadow:
+    inset 0 0 0 2px rgba(217, 180, 90, 0.85),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.6);
+}
+.rs-mark {
+  display: grid;
+  place-items: center;
+  width: 78%;
+  height: 78%;
+}
+.rs-mark-wrong {
+  --wax: #4a3f36;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rs-tile {
+    transition: none;
+  }
+}

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { MessageCircle, Gamepad2, Maximize2, X } from "lucide-react";
 import { collection, query, where, onSnapshot } from "firebase/firestore";
 import { db } from "../config/firebase";
@@ -6,10 +6,21 @@ import { useJENbucks } from "../hooks/useJENbucks";
 import ProfilePicture from "./ProfilePicture";
 import PostRepliesModal from "./PostRepliesModal";
 
+const RemSweeper = lazy(() => import("../games/remsweeper/RemSweeper"));
+
+// A few lids lifted, to show what the game looks like before you open it
+const SWEEPER_PREVIEW = [
+  "t", "t", "1", "", "", "1", "t",
+  "t", "e", "2", "", "1", "3", "t",
+  "t", "t", "2", "1", "2", "e", "t",
+];
+
 const GamePost = ({ post, currentUserId, author, onViewUserProfile }) => {
   const [showReplies, setShowReplies] = useState(false);
   const [replyCount, setReplyCount] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const isRemSweeper = post.gameType === "remsweeper";
   const { postReactions, userReactions, addReaction, burned } = useJENbucks();
 
   // Listen to reply count in real-time
@@ -81,6 +92,42 @@ const GamePost = ({ post, currentUserId, author, onViewUserProfile }) => {
           </div>
         )}
 
+        {isRemSweeper && (
+          <div className="my-4 flex flex-col items-center gap-4">
+            <button
+              onClick={() => setIsPlaying(true)}
+              aria-label="Play RemSweeper"
+              className="rs-board"
+              style={{ "--cols": 7, "--rows": 3, "--cell": "2.1rem" }}
+            >
+              {SWEEPER_PREVIEW.map((v, i) => (
+                <span
+                  key={i}
+                  className={`rs-cell ${v === "t" || v === "e" ? "rs-tile" : "rs-ground"}`}
+                  style={{ "--grain": `${(i * 37) % 280}px ${(i * 61) % 280}px` }}
+                >
+                  <span className="rs-face" data-n={/[1-8]/.test(v) ? v : undefined}>
+                    {v === "e" ? (
+                      <span className="rs-mark wax-seal">
+                        <svg viewBox="0 0 24 24" className="w-[62%] h-[62%]" aria-hidden="true">
+                          <path d="M2 12c2.8-4.4 6.2-6.6 10-6.6S19.2 7.6 22 12c-2.8 4.4-6.2 6.6-10 6.6S4.8 16.4 2 12Z" fill="none" stroke="currentColor" strokeWidth="2" />
+                          <circle cx="12" cy="12" r="3.2" fill="currentColor" />
+                        </svg>
+                      </span>
+                    ) : /[1-8]/.test(v) ? v : null}
+                  </span>
+                </span>
+              ))}
+            </button>
+            <button
+              onClick={() => setIsPlaying(true)}
+              className="iron rounded-lg py-2.5 font-bold"
+            >
+              Play RemSweeper
+            </button>
+          </div>
+        )}
+
         {/* Author info and Fullscreen button at bottom */}
         <div className="flex items-center justify-between gap-2 py-2 border-t border-[var(--color-warm-gray-300)] mt-3">
           <div className="flex items-center gap-2">
@@ -122,7 +169,7 @@ const GamePost = ({ post, currentUserId, author, onViewUserProfile }) => {
                 </div>
                 <div className="flex flex-col">
                   <span className="text-xs text-[var(--color-text-secondary)] font-medium">
-                    Jenfest Esports™
+                    RemQuest Esports™
                   </span>
                   <p className="text-xs text-[var(--color-text-light)]">
                     {post.createdAt?.toLocaleDateString?.() || ""}
@@ -195,6 +242,12 @@ const GamePost = ({ post, currentUserId, author, onViewUserProfile }) => {
         post={post}
         onViewUserProfile={onViewUserProfile}
       />
+
+      {isPlaying && (
+        <Suspense fallback={null}>
+          <RemSweeper onClose={() => setIsPlaying(false)} />
+        </Suspense>
+      )}
 
       {/* Fullscreen Modal */}
       {isFullscreen && post.gameType === "iframe" && post.iframeUrl && (

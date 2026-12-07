@@ -278,6 +278,8 @@ const FilterTab = ({ label, icon, active, onClick, count }) => {
   return (
     <button
       onClick={onClick}
+      aria-label={label}
+      aria-pressed={active}
       className={`flex-1 px-3 py-2 rounded-lg font-medium text-sm transition-all flex items-center justify-center gap-1.5 ${
         active
           ? "iron shadow-md"
