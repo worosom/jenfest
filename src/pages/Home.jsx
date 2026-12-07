@@ -101,6 +101,11 @@ const Home = () => {
   };
 
   // Check if we're on a legal page (hide nav/footer)
+  const hideCreatePost =
+    location.pathname === "/factions/new" ||
+    location.pathname === "/questmaster" ||
+    location.pathname.endsWith("/lead");
+
   const isLegalPage =
     location.pathname === "/terms" ||
     location.pathname === "/privacy" ||
@@ -306,8 +311,8 @@ const Home = () => {
         </Routes>
       </main>
 
-      {/* Floating Action Button */}
-      {!isLegalPage && (
+      {/* Floating Action Button (hidden on pages with their own primary action) */}
+      {!isLegalPage && !hideCreatePost && (
         <button
           onClick={handleCreatePostClick}
           className="fixed bottom-20 right-6 bg-[var(--color-clay)] text-white p-4 rounded-full shadow-lg hover:bg-[var(--color-clay-dark)] transition-all hover:scale-110 z-20"

@@ -1,8 +1,12 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
 import { doc, getDoc, setDoc, onSnapshot } from 'firebase/firestore';
-import { signInWithCustomToken } from 'firebase/auth';
-import { db, auth } from '../config/firebase';
+import { signInWithCustomToken, signOut as firebaseSignOut } from 'firebase/auth';
+import { db, auth, USE_EMULATORS } from '../config/firebase';
+import { emulatorCustomToken, useDevIdentity } from '../dev/DevIdentity';
+
+// Locally, a test-persona switcher stands in for Auth0 (see src/dev/DevIdentity.jsx)
+const useIdentity = USE_EMULATORS ? useDevIdentity : useAuth0;
 
 const AuthContext = createContext({});
 
@@ -15,7 +19,7 @@ export const useAuth = () => {
 };
 
 export const AuthProvider = ({ children }) => {
-  const { user: auth0User, isLoading, loginWithRedirect, logout: auth0Logout, getAccessTokenSilently } = useAuth0();
+  const { user: auth0User, isLoading, loginWithRedirect, logout: auth0Logout, getAccessTokenSilently } = useIdentity();
   const [userProfile, setUserProfile] = useState(null);
   const [syncing, setSyncing] = useState(false);
   const [firebaseUser, setFirebaseUser] = useState(null);
@@ -25,6 +29,17 @@ export const AuthProvider = ({ children }) => {
     const authenticateWithFirebase = async () => {
       if (!auth0User) {
         setFirebaseUser(null);
+        if (USE_EMULATORS) await firebaseSignOut(auth);
+        return;
+      }
+
+      if (USE_EMULATORS) {
+        try {
+          await signInWithCustomToken(auth, emulatorCustomToken(auth0User));
+          setFirebaseUser(auth.currentUser);
+        } catch (error) {
+          console.error('Error signing in to the Auth emulator:', error);
+        }
         return;
       }
 

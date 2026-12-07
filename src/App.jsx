@@ -6,6 +6,8 @@ import { JENbucksProvider } from './hooks/useJENbucks';
 import { RemQuestProvider } from './hooks/useRemQuest';
 import ErrorBoundary from './components/ErrorBoundary';
 import Home from './pages/Home';
+import { USE_EMULATORS } from './config/firebase';
+import { DevIdentityProvider, DevPanel } from './dev/DevIdentity';
 
 function AppContent() {
   const { loading } = useAuth();
@@ -25,14 +27,7 @@ function App() {
   return (
     <ErrorBoundary>
       <BrowserRouter>
-        <Auth0Provider
-          domain={import.meta.env.VITE_AUTH0_DOMAIN}
-          clientId={import.meta.env.VITE_AUTH0_CLIENT_ID}
-          authorizationParams={{
-            redirect_uri: window.location.origin,
-          }}
-          cacheLocation="localstorage"
-        >
+        <IdentityProvider>
           <AuthProvider>
             <UsersProvider>
               <JENbucksWrapper>
@@ -40,9 +35,33 @@ function App() {
               </JENbucksWrapper>
             </UsersProvider>
           </AuthProvider>
-        </Auth0Provider>
+        </IdentityProvider>
       </BrowserRouter>
     </ErrorBoundary>
+  );
+}
+
+// Auth0 in production; locally, a test-persona switcher (npm run dev:local)
+function IdentityProvider({ children }) {
+  if (USE_EMULATORS) {
+    return (
+      <DevIdentityProvider>
+        {children}
+        <DevPanel />
+      </DevIdentityProvider>
+    );
+  }
+  return (
+    <Auth0Provider
+      domain={import.meta.env.VITE_AUTH0_DOMAIN}
+      clientId={import.meta.env.VITE_AUTH0_CLIENT_ID}
+      authorizationParams={{
+        redirect_uri: window.location.origin,
+      }}
+      cacheLocation="localstorage"
+    >
+      {children}
+    </Auth0Provider>
   );
 }
 

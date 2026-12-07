@@ -24,6 +24,22 @@ npm run dev
 
 Then throw a `map.jpg` in `/public` and configure Firebase or nothing will work.
 
+## Testing Locally (RemQuest)
+
+Everything runs against the Firebase emulators under a fake `demo-remquest` project. Production is never touched.
+
+```bash
+npm run emulators      # terminal 1: Auth, Firestore, Storage + UI at http://localhost:4000
+npm run seed           # terminal 2: test participants, Alex as Questmaster, a few posts
+npm run dev:local      # terminal 2: the app at http://localhost:5173
+```
+
+- Use the purple 🧪 button (bottom left) to switch between test participants. Open a second browser window to be two people at once.
+- `npm run seed -- gathered` starts with the 8 factions gathered, pledges made, Hannah leading the Unstable, and an open Pirates election.
+- `npm run seed` wipes the emulator and starts over. Emulator data is otherwise kept between runs in `.emulator-data/`.
+- `npm run test:rules` checks the Firestore security rules (stop `npm run emulators` first; it starts its own).
+- On a phone on the same Wi-Fi, open `http://<your-computer's-IP>:5173`.
+
 ## Architecture Choices
 
 - **Real-time everything**: Firebase listeners everywhere because this is 2025 and polling is for losers

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { User } from 'lucide-react';
+import { USE_EMULATORS } from '../config/firebase';
 
 const ProfilePicture = ({ 
   src, 
@@ -24,7 +25,8 @@ const ProfilePicture = ({
   };
 
   // Block Google profile URLs - only allow Firebase Storage
-  const isValidPhoto = src && src.includes('firebasestorage.googleapis.com');
+  const isValidPhoto =
+    src && (src.includes('firebasestorage.googleapis.com') || (USE_EMULATORS && src.includes(':9199/')));
 
   // Show icon fallback if no valid src or image failed to load
   if (!isValidPhoto || imageError) {
