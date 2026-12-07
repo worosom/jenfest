@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { animate } from 'animejs';
-import { X, Shovel, Eye, ChevronLeft } from 'lucide-react';
+import { Shovel, Eye, ChevronLeft } from 'lucide-react';
+import GameShell from '../GameShell';
 import { AGES, HELPS, SURVIVED_KEY } from './ages';
 import {
   createBoard,
@@ -429,30 +430,10 @@ const Game = ({ age, onLeave }) => {
 
 const RemSweeper = ({ onClose }) => {
   const [age, setAge] = useState(null);
-
-  useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = overflow;
-    };
-  }, [onClose]);
-
   return (
-    <div role="dialog" aria-modal="true" aria-label="RemSweeper" className="fixed inset-0 z-[90] cloth-ground on-cloth text-[var(--color-text-primary)] flex flex-col">
-      <header className="wood flex items-center justify-between gap-3 px-4 pt-[calc(0.6rem+env(safe-area-inset-top))] pb-2.5 shadow-[0_3px_8px_rgba(0,0,0,0.55)]">
-        <h1 className="font-display text-[1.6rem] leading-none gilt-text">RemSweeper</h1>
-        <button onClick={onClose} aria-label="Close RemSweeper" className="iron rounded-full p-2" style={{ paddingLeft: '0.5rem', paddingRight: '0.5rem' }}>
-          <X size={20} />
-        </button>
-      </header>
-      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
-        {age ? <Game key={age.id} age={age} onLeave={() => setAge(null)} /> : <AgePicker onPick={setAge} />}
-      </div>
-    </div>
+    <GameShell title="RemSweeper" onClose={onClose}>
+      {age ? <Game key={age.id} age={age} onLeave={() => setAge(null)} /> : <AgePicker onPick={setAge} />}
+    </GameShell>
   );
 };
 

@@ -23,5 +23,27 @@ export const gamesData = [
     createdAt: new Date("2026-12-07"),
     published: true,
   },
+  {
+    id: "flappyrem",
+    title: "FlappyRem",
+    postType: "game",
+    gameType: "flappyrem",
+    content:
+      "A Falcon was seen circling low above the grounds, a full cob of corn clutched firmly in its claws. Fly it between the lit trees and over the Fair Grounds, as far as it will go.",
+    authorId: "system",
+    createdAt: new Date("2026-12-07T12:00:00"),
+    published: true,
+  },
+  {
+    id: "robbedbank",
+    title: "The Robbed Bank",
+    postType: "game",
+    gameType: "robbedbank",
+    content:
+      "The Bank was robbed. All money. All cards. Gone. Recover the Trading Cards in pairs, and watch out for Joel and Darecy.",
+    authorId: "system",
+    createdAt: new Date("2026-12-07T12:00:01"),
+    published: true,
+  },
   // Add more games here as needed
 ];

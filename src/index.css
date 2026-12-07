@@ -578,3 +578,122 @@ button.wax-seal:active {
     transition: none;
   }
 }
+
+/* ---------- The Robbed Bank ----------
+   Trading cards: the Jetral Bank's woad backs with a gold seal, vellum fronts. */
+.bank-table {
+  display: grid;
+  justify-content: center;
+}
+.bank-card {
+  width: var(--cw);
+  aspect-ratio: 5 / 7;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+/* A card turns by narrowing to an edge and opening out on its other face */
+.bank-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: bank-turn 300ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+@keyframes bank-turn {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.bank-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+.bank-back {
+  --dye: #2e3f61;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset 0 0 0 3px rgba(217, 180, 90, 0.55),
+    inset 0 0 0 5px rgba(0, 0, 0, 0.35),
+    0 3px 6px rgba(0, 0, 0, 0.55);
+}
+.bank-seal {
+  display: grid;
+  place-items: center;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: calc(var(--cw) * 0.3);
+  line-height: 1;
+}
+.bank-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--cw) * 0.03);
+  padding: 6% 5%;
+  text-align: center;
+  box-shadow:
+    inset 0 0 0 2px rgba(90, 70, 50, 0.45),
+    0 3px 6px rgba(0, 0, 0, 0.55);
+}
+.bank-front.is-rare {
+  box-shadow:
+    inset 0 0 0 3px #d9b45a,
+    inset 0 0 0 4px rgba(90, 55, 0, 0.5),
+    0 3px 6px rgba(0, 0, 0, 0.55);
+}
+.bank-front.is-special {
+  --color-text-primary: #f6eedc;
+  color: #f6eedc;
+  background-color: #5a1a12;
+  background-image: linear-gradient(rgba(106, 28, 18, 0.6), rgba(60, 14, 8, 0.75)), url(/textures/cloth.webp);
+  background-size: auto, 200px auto;
+}
+.bank-sigil {
+  font-size: calc(var(--cw) * 0.4);
+  line-height: 1.05;
+}
+.bank-name {
+  font-size: calc(var(--cw) * 0.16);
+  line-height: 1.05;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.bank-title {
+  font-size: calc(var(--cw) * 0.1);
+  line-height: 1.1;
+  opacity: 0.8;
+}
+.bank-card.is-matched .bank-front {
+  filter: saturate(0.85);
+}
+.bank-card.is-peek .bank-front {
+  box-shadow:
+    inset 0 0 0 3px #b48ad8,
+    0 0 14px 2px rgba(180, 138, 216, 0.7);
+}
+.bank-card:focus-visible {
+  outline: 3px solid #d9b45a;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bank-card-inner {
+    animation: none;
+  }
+}
+@supports not (font-size-adjust: 0.53) {
+  /* Olde English is zoomed on old Safari; on cards that would overflow, so keep names plain there */
+  .bank-name {
+    zoom: 1;
+    font-family: var(--font-body);
+    font-weight: 700;
+  }
+}

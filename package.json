@@ -13,7 +13,7 @@
     "emulators:fresh": "firebase emulators:start --project demo-remquest",
     "seed": "node scripts/seed-emulator.mjs",
     "test:rules": "firebase emulators:exec --only firestore --project demo-remquest-rules \"vitest run tests/firestore.rules.test.mjs\"",
-    "test:games": "vitest run tests/remsweeper.test.mjs"
+    "test:games": "vitest run tests/remsweeper.test.mjs tests/games.test.mjs"
   },
   "dependencies": {
     "@auth0/auth0-react": "^2.9.0",
