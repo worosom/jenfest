@@ -97,3 +97,32 @@ describe('The Robbed Bank', () => {
     expect(d.table.cards[x].key).toBe(t.cards[y].key);
   });
 });
+
+describe('Badges', async () => {
+  const { levelsFor, BADGES } = await import('../src/badges/catalog.js');
+  const at = (stats, id) => levelsFor(stats).find((l) => l.badge.id === id);
+
+  it('presses wax the first time and gilds at the threshold', () => {
+    expect(at({ posts: 0 }, 'posting').level).toBe(null);
+    expect(at({ posts: 1 }, 'posting').level).toBe('wax');
+    expect(at({ posts: 9 }, 'posting').next.name).toBe('Town Crier');
+    expect(at({ posts: 10 }, 'posting').level).toBe('gold');
+  });
+
+  it('single honours go straight to gold', () => {
+    expect(at({ jentrified: 1 }, 'jentrified').level).toBe('gold');
+    expect(at({ jentrified: 0 }, 'jentrified').level).toBe(null);
+  });
+
+  it('games: tried is wax, completed is gold', () => {
+    expect(at({ games: { flappyrem: { triedAt: 1 } } }, 'game-flappyrem').level).toBe('wax');
+    expect(at({ games: { flappyrem: { triedAt: 1, completedAt: 2 } } }, 'game-flappyrem').level).toBe('gold');
+  });
+
+  it('every badge has a name for each of its marks', () => {
+    for (const b of BADGES) {
+      expect(b.gold?.name || b.wax?.name).toBeTruthy();
+      if (b.wax) expect(b.gold.need).toBeGreaterThan(b.wax.need);
+    }
+  });
+});

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
-import { doc, getDoc, setDoc, onSnapshot } from 'firebase/firestore';
+import { doc, getDoc, setDoc, onSnapshot, serverTimestamp } from 'firebase/firestore';
 import { signInWithCustomToken, signOut as firebaseSignOut } from 'firebase/auth';
 import { db, auth, USE_EMULATORS } from '../config/firebase';
 import { emulatorCustomToken, useDevIdentity } from '../dev/DevIdentity';
@@ -110,6 +110,9 @@ export const AuthProvider = ({ children }) => {
             email: user.email,
             campLocation: null,
             bio: '',
+            // Accounts from before RemQuest lack this, which is how the Jentrified badge knows them
+            joinedIn: 'remquest',
+            firstSeenAt: serverTimestamp(),
           };
           await setDoc(userRef, newProfile);
         }

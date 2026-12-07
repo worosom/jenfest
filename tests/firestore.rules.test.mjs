@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, collectionGroup, getDocs, addDoc, writeBatch, serverTimestamp } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, collectionGroup, getDocs, addDoc, writeBatch, serverTimestamp, query, where, or, and, getCountFromServer } from 'firebase/firestore';
 import { beforeAll, beforeEach, afterAll, test } from 'vitest';
 
 let env;
@@ -115,4 +115,25 @@ test('existing collections unchanged', async () => {
   await assertSucceeds(getDocs(collection(as(null), 'posts')));
   await assertSucceeds(getDocs(collection(as(null), 'users')));
   await assertSucceeds(addDoc(collection(as('alice'), 'messages'), { senderId: 'alice', recipientId: 'bob' }));
+});
+
+test('direct messages are readable only by their sender and recipient', async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), 'messages/m1'), { senderId: 'alice', recipientId: 'bob', content: 'hi', read: false });
+  });
+  await assertFails(getDoc(doc(as(null), 'messages/m1')));
+  await assertFails(getDoc(doc(as('carol'), 'messages/m1')));
+  await assertFails(getDocs(collection(as('carol'), 'messages')));
+  await assertSucceeds(getDoc(doc(as('alice'), 'messages/m1')));
+  await assertSucceeds(getDoc(doc(as('bob'), 'messages/m1')));
+  // The app's own queries: the inbox, one conversation, unread count, and counting your own sent messages
+  const bob = as('bob');
+  await assertSucceeds(getDocs(query(collection(bob, 'messages'), or(where('senderId', '==', 'bob'), where('recipientId', '==', 'bob')))));
+  await assertSucceeds(getDocs(query(collection(bob, 'messages'), or(
+    and(where('senderId', '==', 'bob'), where('recipientId', '==', 'alice')),
+    and(where('senderId', '==', 'alice'), where('recipientId', '==', 'bob')),
+  ))));
+  await assertSucceeds(getDocs(query(collection(bob, 'messages'), where('recipientId', '==', 'bob'), where('read', '==', false))));
+  await assertSucceeds(getCountFromServer(query(collection(as('alice'), 'messages'), where('senderId', '==', 'alice'))));
+  await assertFails(getCountFromServer(query(collection(as('carol'), 'messages'), where('senderId', '==', 'alice'))));
 });

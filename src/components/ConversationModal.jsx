@@ -14,6 +14,8 @@ import {
   updateDoc,
   writeBatch,
   deleteDoc,
+  setDoc,
+  increment,
 } from 'firebase/firestore';
 import { db } from '../config/firebase';
 import { useAuth } from '../hooks/useAuth';
@@ -137,6 +139,8 @@ const ConversationModal = ({ isOpen, onClose, recipientId, onViewUserProfile }) 
         createdAt: serverTimestamp(),
         read: false,
       });
+      // Counts toward the Sent Word badge; messages themselves stay private
+      setDoc(doc(db, 'users', user.uid), { messagesSent: increment(1) }, { merge: true }).catch(() => {});
 
       setNewMessage('');
     } catch (error) {

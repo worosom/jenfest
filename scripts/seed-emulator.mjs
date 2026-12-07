@@ -47,6 +47,8 @@ for (const p of PERSONAS) {
     bio: p.bio,
     campLocation: null,
     factionId: null,
+    // The newcomer joined in the RemQuest era; everyone else was here in the JENfest days
+    ...(p.uid === 'dev-newcomer' ? { joinedIn: 'remquest' } : {}),
   });
   if (p.questmaster) {
     batch.set(db.doc(`roles/${p.uid}`), { questmaster: true, appointedBy: 'seed', appointedAt: now });

@@ -34,9 +34,10 @@ service cloud.firestore {
         && get(docPath('elections', factionId)).data.get('status', '') == 'open';
     }
 
-    // Anyone can read everything, except faction secrets
+    // Anyone can read everything, except faction secrets and direct messages, which have their own rules.
+    // (Rules are combined with OR, so a blanket read here would make every message public.)
     match /{collectionName}/{document=**} {
-      allow read: if collectionName != 'factionSecrets';
+      allow read: if collectionName != 'factionSecrets' && collectionName != 'messages';
     }
 
     // Only logged in users can create/update

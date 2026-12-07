@@ -20,7 +20,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import FactionBadge from "../components/FactionBadge";
-import GameBadges from "../components/GameBadges";
+import ProfileBadges from "../badges/ProfileBadges";
 import ProfilePicture from "../components/ProfilePicture";
 import Post from "../components/Post";
 import ConversationModal from "../components/ConversationModal";
@@ -115,8 +115,9 @@ const UserProfile = ({ onBack, onNavigateToMap }) => {
             <h1 className="text-2xl font-bold text-[var(--color-text-primary)]">
               {userData?.displayName || "Anonymous"}
             </h1>
-            <div className="my-1">
+            <div className="my-1 flex flex-wrap items-center gap-x-3 gap-y-2">
               <FactionBadge uid={userId} />
+              <ProfileBadges uid={userId} name={userData?.displayName} />
             </div>
             {userData?.bio && (
               <p className="text-[var(--color-text-secondary)] mb-1">
@@ -151,8 +152,6 @@ const UserProfile = ({ onBack, onNavigateToMap }) => {
           </div>
         </div>
       </div>
-
-      <GameBadges games={userData?.games} own={user?.uid === userId} />
 
       {/* RSVP'd Activities Section */}
       <h2 className="font-display text-2xl text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
