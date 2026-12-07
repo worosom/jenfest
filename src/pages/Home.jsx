@@ -40,6 +40,7 @@ import FactionLead from "./FactionLead";
 import FoundFaction from "./FoundFaction";
 import QuestmasterHall from "./QuestmasterHall";
 import TheBurning from "../components/TheBurning";
+import BadgeUnlocks from "../badges/BadgeUnlocks";
 import { useRemQuest } from "../hooks/useRemQuest";
 import PostFormModal from "../components/PostFormModal";
 import LoginModal from "../components/LoginModal";
@@ -359,6 +360,7 @@ const Home = () => {
 
       {/* The Burning: shown once to everyone after a Questmaster burns the JENbucks */}
       <TheBurning />
+      <BadgeUnlocks />
 
       {/* Welcome Modal */}
       <WelcomeModal

@@ -169,6 +169,8 @@ export const AuthProvider = ({ children }) => {
     user,
     userProfile,
     loading: isLoading || syncing,
+    // True once Firebase has signed in too, so reads that need it (like your own messages) can wait for it
+    firebaseReady: !!firebaseUser,
     signInWithGoogle,
     signOut,
   };

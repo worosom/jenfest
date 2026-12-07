@@ -3,6 +3,7 @@ import { arrayUnion, doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { db } from '../config/firebase';
 import { useAuth } from '../hooks/useAuth';
 import { useUsers } from '../hooks/useUsers';
+import { markSeen } from '../badges/seen';
 
 // Badges for the games, kept on each participant's own user document:
 //   users/{uid}.games.{gameId} = { triedAt, completedAt, ages? }
@@ -42,6 +43,8 @@ export const useGameRecord = (gameId) => {
   useEffect(() => () => clearTimeout(toastTimer.current), []);
 
   const show = (kind) => {
+    // Shown here, in the game, so the full ceremony does not repeat it afterwards
+    markSeen(user.uid, `game-${gameId}`, kind === 'completed' ? 'gold' : 'wax');
     setToast({ key: Date.now(), kind, sigil: GAME_BADGES[gameId].sigil, ...GAME_BADGES[gameId][kind] });
     clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToast(null), 3800);

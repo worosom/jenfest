@@ -4,7 +4,7 @@ import { db } from '../config/firebase';
 import { useAuth } from './useAuth';
 
 export const useUnreadMessages = () => {
-  const { user } = useAuth();
+  const { user, firebaseReady } = useAuth();
   const [unreadCount, setUnreadCount] = useState(0);
 
   useEffect(() => {
@@ -12,6 +12,8 @@ export const useUnreadMessages = () => {
       setUnreadCount(0);
       return;
     }
+    // Messages are private: wait until Firebase knows who is asking
+    if (!firebaseReady) return;
 
     const messagesRef = collection(db, 'messages');
     
@@ -84,7 +86,7 @@ export const useUnreadMessages = () => {
     });
 
     return () => unsubscribeMessages();
-  }, [user?.uid]);
+  }, [user?.uid, firebaseReady]);
 
   return unreadCount;
 };

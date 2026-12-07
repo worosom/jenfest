@@ -19,7 +19,7 @@ import ResponsiveImage from "./ResponsiveImage";
 
 const DirectMessagesModal = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, firebaseReady } = useAuth();
   const { users } = useUsers();
   const [items, setItems] = useState([]); // Combined list of messages and post replies
   const [loading, setLoading] = useState(true);
@@ -27,7 +27,7 @@ const DirectMessagesModal = ({ isOpen, onClose }) => {
   const [selectedPost, setSelectedPost] = useState(null);
 
   useEffect(() => {
-    if (!isOpen || !user?.uid) return;
+    if (!isOpen || !user?.uid || !firebaseReady) return;
 
     setLoading(true);
 
@@ -244,7 +244,7 @@ const DirectMessagesModal = ({ isOpen, onClose }) => {
         unsubscribeLastViewed();
       }
     };
-  }, [isOpen, user?.uid]);
+  }, [isOpen, user?.uid, firebaseReady]);
 
   const handleItemClick = (item) => {
     if (item.type === "message") {

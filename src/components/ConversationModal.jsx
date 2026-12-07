@@ -24,7 +24,7 @@ import ProfilePicture from './ProfilePicture';
 import MessageBubble from './MessageBubble';
 
 const ConversationModal = ({ isOpen, onClose, recipientId, onViewUserProfile }) => {
-  const { user } = useAuth();
+  const { user, firebaseReady } = useAuth();
   const { users } = useUsers();
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState('');
@@ -75,7 +75,7 @@ const ConversationModal = ({ isOpen, onClose, recipientId, onViewUserProfile }) 
 
   // Listen to messages in real-time
   useEffect(() => {
-    if (!isOpen || !user || !recipientId) {
+    if (!isOpen || !user || !recipientId || !firebaseReady) {
       setMessages([]);
       setLoading(true);
       return;
@@ -121,7 +121,7 @@ const ConversationModal = ({ isOpen, onClose, recipientId, onViewUserProfile }) 
     );
 
     return () => unsubscribe();
-  }, [isOpen, user, recipientId]);
+  }, [isOpen, user, recipientId, firebaseReady]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
