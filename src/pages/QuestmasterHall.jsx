@@ -8,10 +8,11 @@ import { useUsers } from '../hooks/useUsers';
 import { useRemQuest } from '../hooks/useRemQuest';
 import { MAIN_FACTIONS } from '../data/factions';
 import ProfilePicture from '../components/ProfilePicture';
+import { Ribbon } from '../components/Heraldry';
 
-const card = 'bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg shadow p-5 space-y-3';
-const h2 = 'font-display text-xl font-bold text-[var(--color-text-primary)] flex items-center gap-2';
-const button = 'px-4 py-2 rounded-lg font-medium text-white disabled:opacity-50 transition-colors';
+const card = 'vellum rounded-sm shadow-[0_6px_14px_-4px_rgba(0,0,0,0.7)] p-5 space-y-3';
+const h2 = 'font-display text-xl text-[var(--color-text-primary)] flex items-center gap-2';
+const button = 'iron py-2 rounded-md font-medium disabled:opacity-50';
 
 const BURNING_CHRONICLE = `At midnight, the Crab gathered everyone present.
 
@@ -70,16 +71,18 @@ const QuestmasterHall = () => {
 
   if (!isQuestmaster) {
     return (
+      <div className="stone min-h-full">
       <div className="max-w-xl mx-auto px-4 py-10 space-y-4 text-center">
         <Crown size={40} className="mx-auto text-[var(--color-sunset-orange)]" />
-        <h1 className="font-display text-3xl font-bold text-[var(--color-text-primary)]">The Questmaster Hall</h1>
+        <Ribbon>The Questmaster Hall</Ribbon>
         <p className="text-[var(--color-text-secondary)]">Only Questmasters may pass. Questmasters are appointed by other Questmasters.</p>
         {roles.length === 0 && (
-          <button onClick={claimSeat} disabled={busy} className={`${button} bg-[var(--color-clay)] hover:bg-[var(--color-clay-dark)]`}>
+          <button onClick={claimSeat} disabled={busy} className={`${button} iron`}>
             Claim the first seat
           </button>
         )}
-        {message && <p className={message.ok ? 'text-[var(--color-grass-dark)]' : 'text-[var(--color-sunset-red)]'}>{message.text}</p>}
+        {message && <p className={message.ok ? 'text-[var(--color-grass-light)]' : 'text-[var(--color-sunset-pink)]'}>{message.text}</p>}
+      </div>
       </div>
     );
   }
@@ -138,12 +141,11 @@ const QuestmasterHall = () => {
     .sort(([, a], [, b]) => (a.displayName || '').localeCompare(b.displayName || ''));
 
   return (
+    <div className="stone min-h-full">
     <div className="max-w-2xl mx-auto px-4 py-6 space-y-6">
-      <div>
-        <h1 className="font-display text-3xl font-bold text-[var(--color-text-primary)] flex items-center gap-2">
-          <Crown className="text-[var(--color-sunset-orange)]" /> The Questmaster Hall
-        </h1>
-        <p className="text-[var(--color-text-secondary)] mt-1">Faction leaders help make RemQuest move. You keep it moving.</p>
+      <div className="text-center">
+        <Ribbon className="mb-3">The Questmaster Hall</Ribbon>
+        <p className="text-[var(--color-text-secondary)] text-lg">Faction leaders help make RemQuest move. You keep it moving.</p>
       </div>
 
       {message && (
@@ -190,7 +192,7 @@ const QuestmasterHall = () => {
             <span className="text-sm text-[var(--color-text-secondary)]">
               {missingFactions.length} of the {MAIN_FACTIONS.length} main factions have not been created yet.
             </span>
-            <button onClick={seedFactions} disabled={busy} className={`${button} bg-[var(--color-clay)] hover:bg-[var(--color-clay-dark)] flex-shrink-0`}>
+            <button onClick={seedFactions} disabled={busy} className={`${button} iron flex-shrink-0`}>
               Gather them
             </button>
           </div>
@@ -214,8 +216,8 @@ const QuestmasterHall = () => {
       </section>
 
       {/* The Burning */}
-      <section className="bg-[var(--color-stone-dark)] text-[var(--color-sand-light)] rounded-lg shadow p-5 space-y-3">
-        <h2 className="font-display text-xl font-bold flex items-center gap-2"><Flame size={20} className="text-[var(--color-sunset-orange)]" /> The Burning</h2>
+      <section className="rounded-sm p-5 space-y-3 border border-black/60 bg-black/45 shadow-[inset_0_0_30px_rgba(0,0,0,0.6)] text-[var(--color-sand-light)]">
+        <h2 className="font-display text-xl flex items-center gap-2"><Flame size={20} className="text-[var(--color-sunset-orange)]" /> The Burning</h2>
         {jenbucksBurned ? (
           <p className="text-sm opacity-80">
             The JENbucks were burned{world.burnedAt ? ` on ${world.burnedAt.toDate().toLocaleString()}` : ''}
@@ -234,13 +236,14 @@ const QuestmasterHall = () => {
                 placeholder='Type "BURN"'
                 className="flex-1 p-2 rounded-lg bg-[var(--color-stone)] border border-[var(--color-stone-light)] text-sm"
               />
-              <button onClick={burn} disabled={busy || burnWord !== 'BURN'} className={`${button} bg-[var(--color-sunset-red)] hover:bg-[var(--color-clay-dark)]`}>
+              <button onClick={burn} disabled={busy || burnWord !== 'BURN'} className={`${button} iron-madder`}>
                 Burn it all
               </button>
             </div>
           </>
         )}
       </section>
+    </div>
     </div>
   );
 };

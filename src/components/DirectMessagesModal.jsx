@@ -262,7 +262,7 @@ const DirectMessagesModal = ({ isOpen, onClose }) => {
       <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
         <div className="bg-white rounded-lg max-w-lg w-full max-h-[80vh] overflow-hidden flex flex-col">
           {/* Header */}
-          <div className="flex items-center justify-between p-4 border-b border-[var(--color-warm-gray-300)] bg-[var(--color-sand-light)]">
+          <div className="flex items-center justify-between p-4 border-b border-[var(--color-warm-gray-300)] vellum">
             <div className="flex items-center gap-2">
               <MessageCircle size={24} className="text-[var(--color-clay)]" />
               <h2 className="text-xl font-bold text-[var(--color-text-primary)]">

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useUsers } from '../hooks/useUsers';
 import { Users as UsersIcon, Search, MapPin } from 'lucide-react';
+import { Ribbon } from '../components/Heraldry';
 import FactionBadge from "../components/FactionBadge";
 import ProfilePicture from '../components/ProfilePicture';
 
@@ -34,12 +35,9 @@ const UsersDirectory = ({ onViewUserProfile }) => {
     <>
       <div className="max-w-4xl mx-auto px-4 py-6">
         {/* Header */}
-        <div className="mb-6">
-          <h1 className="text-2xl font-bold text-[var(--color-text-primary)] mb-2 flex items-center gap-2">
-            <UsersIcon size={28} />
-            Festival Attendees
-          </h1>
-          <p className="text-[var(--color-text-secondary)]">
+        <div className="mb-6 space-y-3 text-center">
+          <Ribbon>The Folk</Ribbon>
+          <p className="text-[var(--color-text-secondary)] text-lg">
             {usersArray.length} {usersArray.length === 1 ? 'person' : 'people'} at the festival
           </p>
         </div>
@@ -67,7 +65,7 @@ const UsersDirectory = ({ onViewUserProfile }) => {
             </p>
           </div>
         ) : (
-          <div className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg divide-y divide-[var(--color-warm-gray-300)]">
+          <div className="vellum border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg divide-y divide-[var(--color-warm-gray-300)]">
             {filteredUsers.map((user) => (
               <button
                 key={user.uid}

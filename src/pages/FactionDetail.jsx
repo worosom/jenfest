@@ -9,6 +9,7 @@ import { useRemQuest } from '../hooks/useRemQuest';
 import { FACTION_SECTIONS, hasValue } from '../data/factionSchema';
 import { COMMON_FOLK_ID } from '../data/factions';
 import ElectionPanel from '../components/ElectionPanel';
+import { FactionBanner } from '../components/Heraldry';
 import ProfilePicture from '../components/ProfilePicture';
 
 const FieldValue = ({ field, value }) =>
@@ -75,13 +76,10 @@ const FactionDetail = ({ onViewUserProfile }) => {
         <ArrowLeft size={16} /> All factions
       </Link>
 
-      <header className="rounded-lg overflow-hidden shadow-lg">
-        <div className="p-6 text-white" style={{ backgroundColor: faction.color || 'var(--color-leather)' }}>
-          <div className="text-5xl mb-2">{faction.emoji}</div>
-          <h1 className="font-display text-3xl font-bold">{faction.name}</h1>
-          {faction.motto && <p className="italic opacity-90 mt-1">"{faction.motto}"</p>}
-        </div>
-        <div className="bg-[var(--color-sand-light)] p-4 space-y-3">
+      <header className="space-y-5">
+        <h1 className="sr-only">{faction.name}</h1>
+        <FactionBanner faction={faction} />
+        <div className="vellum nailed rounded-sm px-4 pt-7 pb-4 space-y-3 shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)]">
           <p className="text-[var(--color-text-secondary)]">{faction.description}</p>
           <div className="flex items-center gap-2 text-sm">
             <Crown size={16} className="text-[var(--color-sunset-orange)]" />
@@ -107,8 +105,7 @@ const FactionDetail = ({ onViewUserProfile }) => {
                 <button
                   disabled={busy}
                   onClick={() => setPledge(faction.id)}
-                  className="px-4 py-2 rounded-lg font-medium text-white disabled:opacity-60"
-                  style={{ backgroundColor: faction.color || 'var(--color-clay)' }}
+                  className="iron py-2 rounded-md font-medium disabled:opacity-60"
                 >
                   Pledge to {faction.name}
                 </button>
@@ -118,7 +115,7 @@ const FactionDetail = ({ onViewUserProfile }) => {
               <button
                 disabled={busy}
                 onClick={() => confirm(`Leave ${faction.name} and return to the Common Folk?`) && setPledge(null)}
-                className="px-4 py-2 rounded-lg font-medium border border-[var(--color-warm-gray-300)] text-[var(--color-text-secondary)] disabled:opacity-60"
+                className="px-4 py-2 rounded-md font-medium border border-[var(--color-warm-gray-300)] text-[var(--color-text-secondary)] hover:bg-black/5 disabled:opacity-60"
               >
                 Leave faction
               </button>
@@ -129,7 +126,7 @@ const FactionDetail = ({ onViewUserProfile }) => {
             {(isLeader || isQuestmaster) && (
               <Link
                 to={`/factions/${faction.id}/lead`}
-                className="flex items-center gap-1 px-4 py-2 rounded-lg font-medium bg-[var(--color-leather)] text-white hover:bg-[var(--color-leather-dark)]"
+                className="iron flex items-center gap-1.5 py-2 rounded-md font-medium"
               >
                 <Pencil size={16} /> Leader dashboard
               </Link>
@@ -141,12 +138,12 @@ const FactionDetail = ({ onViewUserProfile }) => {
       <ElectionPanel faction={faction} />
 
       {publicSections.map((section) => (
-        <section key={section.id} className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg p-4">
-          <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)] mb-3">{section.title}</h2>
+        <section key={section.id} className="vellum rounded-sm p-4 shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)]">
+          <h2 className="font-display text-xl text-[var(--color-text-primary)] mb-3">{section.title}</h2>
           <dl className="space-y-3">
             {section.fields.map((field) => (
               <div key={field.key}>
-                <dt className="text-xs font-bold uppercase tracking-wide text-[var(--color-text-light)]">{field.label}</dt>
+                <dt className="text-sm italic text-[var(--color-clay)]">{field.label}</dt>
                 <dd className="text-[var(--color-text-secondary)]">
                   <FieldValue field={field} value={faction[field.key]} />
                 </dd>
@@ -156,8 +153,8 @@ const FactionDetail = ({ onViewUserProfile }) => {
         </section>
       ))}
 
-      <section className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg p-4">
-        <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)] mb-3">
+      <section className="vellum rounded-sm p-4 shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)]">
+        <h2 className="font-display text-xl text-[var(--color-text-primary)] mb-3">
           Members <span className="text-base font-normal text-[var(--color-text-light)]">({members.length})</span>
         </h2>
         {members.length === 0 ? (

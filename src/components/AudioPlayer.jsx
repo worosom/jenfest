@@ -36,7 +36,7 @@ const AudioPlayer = ({ src }) => {
   };
 
   return (
-    <div className="flex items-center gap-2 flex-1 max-w-md mx-4">
+    <div className="flex items-center gap-2 flex-1 max-w-md mx-1 sm:mx-4">
       {/* Play/Pause Button - Visible on mobile only */}
       <button
         onClick={togglePlay}

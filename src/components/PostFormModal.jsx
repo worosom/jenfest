@@ -245,9 +245,9 @@ const PostFormModal = ({ isOpen, onClose, post = null }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
-      <div className="bg-[var(--color-sand-light)] border-2 border-[var(--color-leather)] rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div className="vellum border-2 border-[var(--color-leather)] rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-[var(--color-warm-gray-300)] sticky top-0 bg-[var(--color-sand-light)]">
+        <div className="flex items-center justify-between p-4 border-b border-[var(--color-warm-gray-300)] sticky top-0 vellum">
           <h2 className="text-xl font-bold text-[var(--color-text-primary)]">
             {isEditMode ? 'Edit Post' : 'Create Post'}
           </h2>
@@ -500,7 +500,7 @@ const PostFormModal = ({ isOpen, onClose, post = null }) => {
               <button
                 type="submit"
                 disabled={uploading || !content.trim()}
-                className="flex-1 bg-[var(--color-clay)] text-white py-3 px-6 rounded-lg hover:bg-[var(--color-clay-dark)] transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg"
+                className="flex-1 iron py-3 px-6 rounded-lg hover:bg-[var(--color-clay-dark)] transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg"
               >
                 {uploading ? (
                   <>
@@ -519,7 +519,7 @@ const PostFormModal = ({ isOpen, onClose, post = null }) => {
             <button
               type="submit"
               disabled={uploading || !content.trim()}
-              className="w-full bg-[var(--color-clay)] text-white py-3 px-6 rounded-lg hover:bg-[var(--color-clay-dark)] transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg"
+              className="w-full iron py-3 px-6 rounded-lg hover:bg-[var(--color-clay-dark)] transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg"
             >
               {uploading ? (
                 <>

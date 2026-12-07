@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react';
 import { db } from '../config/firebase';
 import { useAuth } from '../hooks/useAuth';
 import { useRemQuest } from '../hooks/useRemQuest';
+import { Ribbon } from '../components/Heraldry';
 
 const inputClass = 'w-full p-2 rounded-lg border border-[var(--color-warm-gray-300)] bg-white';
 
@@ -67,14 +68,14 @@ const FoundFaction = () => {
       <Link to="/factions" className="inline-flex items-center gap-1 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]">
         <ArrowLeft size={16} /> All factions
       </Link>
-      <div>
-        <h1 className="font-display text-3xl font-bold text-[var(--color-text-primary)]">Found a Faction</h1>
-        <p className="text-[var(--color-text-secondary)] mt-1">
+      <div className="text-center">
+        <Ribbon className="mb-3">Found a Faction</Ribbon>
+        <p className="text-[var(--color-text-secondary)] text-lg">
           You will be its leader. You will also be responsible for whatever happens next.
         </p>
       </div>
 
-      <form onSubmit={found} className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg p-4 space-y-4">
+      <form onSubmit={found} className="vellum border border-[var(--color-warm-gray-300)] rounded-lg p-4 space-y-4">
         <div className="grid grid-cols-[4rem_1fr_3.5rem] gap-2 items-end">
           <label className="block">
             <span className="text-sm font-medium">Emblem</span>
@@ -107,7 +108,7 @@ const FoundFaction = () => {
         <button
           type="submit"
           disabled={saving || !name.trim()}
-          className="w-full bg-[var(--color-clay)] hover:bg-[var(--color-clay-dark)] text-white font-bold py-3 rounded-lg disabled:opacity-60"
+          className="w-full iron text-white font-bold py-3 rounded-lg disabled:opacity-60"
         >
           {saving ? 'Raising the banner…' : 'Raise the banner'}
         </button>

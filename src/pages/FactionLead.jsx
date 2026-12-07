@@ -9,6 +9,7 @@ import { useRemQuest } from '../hooks/useRemQuest';
 import { FACTION_SECTIONS, LEADER_CHECKLIST, PRIVATE_FIELDS, PUBLIC_FIELDS } from '../data/factionSchema';
 import { COMMON_FOLK_ID } from '../data/factions';
 import ProfilePicture from '../components/ProfilePicture';
+import { Ribbon } from '../components/Heraldry';
 
 const toDraft = (field, value) => (field.type === 'list' ? (value || []).join('\n') : value || '');
 const fromDraft = (field, value) =>
@@ -144,17 +145,17 @@ const FactionLead = () => {
       </Link>
 
       <div>
-        <h1 className="font-display text-3xl font-bold text-[var(--color-text-primary)]">Leader Dashboard</h1>
-        <p className="text-[var(--color-text-secondary)] mt-1">
+        <Ribbon className="mb-3">Leader Dashboard</Ribbon>
+        <p className="text-[var(--color-text-secondary)] text-lg text-center">
           Your faction should feel like its own little world. Your job is to give people reasons to visit, trade, help,
           explore, scheme, and interact with other factions.
         </p>
       </div>
 
       {/* Checklist */}
-      <section className="bg-[var(--color-sand-light)] border-2 border-[var(--color-leather)] rounded-lg p-4">
+      <section className="vellum border-2 border-[var(--color-leather)] rounded-lg p-4">
         <div className="flex items-baseline justify-between mb-3">
-          <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)]">Before RemFest</h2>
+          <h2 className="font-display text-xl text-[var(--color-text-primary)]">Before RemFest</h2>
           <span className="text-sm font-bold text-[var(--color-text-secondary)]">
             {doneCount}/{LEADER_CHECKLIST.length}
           </span>
@@ -183,8 +184,8 @@ const FactionLead = () => {
       </section>
 
       {/* Basics */}
-      <section className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg p-4 space-y-3">
-        <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)]">The Faction</h2>
+      <section className="vellum border border-[var(--color-warm-gray-300)] rounded-lg p-4 space-y-3">
+        <h2 className="font-display text-xl text-[var(--color-text-primary)]">The Faction</h2>
         <div className="grid grid-cols-[4rem_1fr_3.5rem] gap-2">
           <input value={draft.emoji} onChange={set('emoji')} className={`${inputClass} text-center text-xl`} maxLength={4} aria-label="Emoji" />
           <input
@@ -200,9 +201,9 @@ const FactionLead = () => {
       </section>
 
       {FACTION_SECTIONS.map((section) => (
-        <section key={section.id} className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg p-4 space-y-3">
+        <section key={section.id} className="vellum border border-[var(--color-warm-gray-300)] rounded-lg p-4 space-y-3">
           <div>
-            <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)] flex items-center gap-2">
+            <h2 className="font-display text-xl text-[var(--color-text-primary)] flex items-center gap-2">
               {section.title}
               {(section.private || section.fields.every((f) => f.private)) && (
                 <span className="flex items-center gap-1 text-xs font-sans font-medium text-[var(--color-text-light)]">
@@ -235,8 +236,8 @@ const FactionLead = () => {
       ))}
 
       {/* Members */}
-      <section className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg p-4 space-y-3">
-        <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)]">Members</h2>
+      <section className="vellum border border-[var(--color-warm-gray-300)] rounded-lg p-4 space-y-3">
+        <h2 className="font-display text-xl text-[var(--color-text-primary)]">Members</h2>
         <p className="text-sm italic text-[var(--color-text-light)]">
           Grant citizenship to those who have earned it. Excommunicate those who must go: they return to the Common Folk and cannot rejoin unless pardoned.
         </p>

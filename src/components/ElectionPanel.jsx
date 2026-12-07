@@ -126,14 +126,14 @@ const ElectionPanel = ({ faction }) => {
   if (!election && !isQuestmaster) return null;
 
   return (
-    <section className="bg-[var(--color-sand-light)] border-2 border-[var(--color-sunset-orange)] rounded-lg p-4 space-y-4">
+    <section className="vellum nailed rounded-sm px-4 pt-7 pb-4 space-y-4 shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)]">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)] flex items-center gap-2">
+        <h2 className="font-display text-xl text-[var(--color-text-primary)] flex items-center gap-2">
           <Vote size={20} className="text-[var(--color-sunset-orange)]" />
           Leadership Election
         </h2>
         {status && (
-          <span className="text-xs font-bold uppercase tracking-wide text-[var(--color-text-light)]">
+          <span className="text-sm italic text-[var(--color-clay)]">
             {status === 'open' ? 'Voting open' : status === 'closed' ? 'Voting closed' : 'Decided'}
           </span>
         )}
@@ -161,19 +161,19 @@ const ElectionPanel = ({ faction }) => {
                 const isFront = frontrunners.some((f) => f.uid === c.uid);
                 const isConfirmed = election.confirmedLeaderId === c.uid;
                 return (
-                  <li key={c.uid} className="bg-white rounded-lg p-3 border border-[var(--color-warm-gray-300)]">
+                  <li key={c.uid} className="rounded-sm p-3 border border-[var(--color-warm-gray-300)] bg-white/40">
                     <div className="flex items-center gap-3">
                       <ProfilePicture src={person?.photoURL} alt={person?.displayName} size="sm" />
                       <div className="flex-1 min-w-0">
                         <div className="font-medium text-[var(--color-text-primary)] flex items-center gap-2 flex-wrap">
                           {person?.displayName || 'A mysterious stranger'}
                           {isConfirmed && (
-                            <span className="text-xs text-white bg-[var(--color-grass)] px-2 py-0.5 rounded-full flex items-center gap-1">
+                            <span className="text-xs gilt px-2 py-0.5 rounded flex items-center gap-1">
                               <Crown size={12} /> Leader
                             </span>
                           )}
                           {!isConfirmed && isFront && (
-                            <span className="text-xs text-white bg-[var(--color-sunset-orange)] px-2 py-0.5 rounded-full">
+                            <span className="text-xs brass px-2 py-0.5 rounded">
                               Frontrunner
                             </span>
                           )}
@@ -190,7 +190,7 @@ const ElectionPanel = ({ faction }) => {
                         <button
                           disabled={busy || myVote === c.uid}
                           onClick={() => vote(c.uid)}
-                          className="text-sm px-3 py-1 rounded-lg font-medium bg-[var(--color-clay)] text-white hover:bg-[var(--color-clay-dark)] disabled:opacity-60 transition-colors"
+                          className="text-sm px-3 py-1 rounded-lg font-medium iron hover:bg-[var(--color-clay-dark)] disabled:opacity-60 transition-colors"
                         >
                           {myVote === c.uid ? '✓ Your vote' : myVote ? 'Change vote' : 'Vote'}
                         </button>
@@ -199,7 +199,7 @@ const ElectionPanel = ({ faction }) => {
                         <button
                           disabled={busy}
                           onClick={() => confirmLeader(c.uid)}
-                          className="text-sm px-3 py-1 rounded-lg font-medium bg-[var(--color-leather)] text-white hover:bg-[var(--color-leather-dark)] disabled:opacity-60 transition-colors"
+                          className="text-sm py-1 rounded-md font-medium iron disabled:opacity-60 transition-colors"
                         >
                           Confirm as leader
                         </button>
@@ -229,7 +229,7 @@ const ElectionPanel = ({ faction }) => {
                   <button
                     disabled={busy}
                     onClick={apply}
-                    className="text-sm px-3 py-1 rounded-lg font-medium bg-[var(--color-sunset-orange)] text-white disabled:opacity-60"
+                    className="text-sm py-1 rounded-md font-medium iron disabled:opacity-60"
                   >
                     Submit application
                   </button>
@@ -255,19 +255,19 @@ const ElectionPanel = ({ faction }) => {
 
       {isQuestmaster && (
         <div className="border-t border-[var(--color-warm-gray-300)] pt-3 flex flex-wrap gap-2">
-          <span className="text-xs font-bold uppercase tracking-wide text-[var(--color-text-light)] w-full">Questmaster</span>
+          <span className="text-sm italic text-[var(--color-clay)] w-full">Questmaster</span>
           {(!election || status === 'decided') && (
-            <button disabled={busy} onClick={startNewElection} className="text-sm px-3 py-1 rounded-lg bg-[var(--color-sunset-orange)] text-white disabled:opacity-60">
+            <button disabled={busy} onClick={startNewElection} className="text-sm py-1 rounded-md font-medium iron disabled:opacity-60">
               {election ? 'Start a new election' : 'Call an election'}
             </button>
           )}
           {status === 'open' && (
-            <button disabled={busy} onClick={() => setStatus('closed')} className="text-sm px-3 py-1 rounded-lg bg-[var(--color-leather)] text-white disabled:opacity-60">
+            <button disabled={busy} onClick={() => setStatus('closed')} className="text-sm py-1 rounded-md font-medium iron disabled:opacity-60">
               Close voting
             </button>
           )}
           {status === 'closed' && (
-            <button disabled={busy} onClick={() => setStatus('open')} className="text-sm px-3 py-1 rounded-lg bg-[var(--color-leather-light)] text-white disabled:opacity-60">
+            <button disabled={busy} onClick={() => setStatus('open')} className="text-sm py-1 rounded-md font-medium iron disabled:opacity-60">
               Reopen voting
             </button>
           )}

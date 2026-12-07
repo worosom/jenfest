@@ -32,9 +32,9 @@ const ProfilePicture = ({
   if (!isValidPhoto || imageError) {
     return (
       <div 
-        className={`${sizeClasses[size]} rounded-full bg-gray-200 flex items-center justify-center ${className}`}
+        className={`${sizeClasses[size]} rounded-full bg-[#cdb98f] ring-1 ring-black/20 shadow-inner flex items-center justify-center ${className}`}
       >
-        <User size={iconSizes[size]} className="text-gray-500" />
+        <User size={iconSizes[size]} className="text-[#6f5f49]" />
       </div>
     );
   }

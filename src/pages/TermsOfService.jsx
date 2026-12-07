@@ -13,7 +13,7 @@ const TermsOfService = ({ onBack }) => {
       </button>
 
       {/* Header */}
-      <div className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6 mb-6">
+      <div className="vellum border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6 mb-6">
         <div className="flex items-center gap-3 mb-4">
           <FileText size={32} className="text-[var(--color-clay)]" />
           <h1 className="text-3xl font-bold text-[var(--color-text-primary)]">
@@ -26,7 +26,7 @@ const TermsOfService = ({ onBack }) => {
       </div>
 
       {/* Content */}
-      <div className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6 space-y-6">
+      <div className="vellum border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6 space-y-6">
         <section>
           <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-3">1. Agreement to Terms</h2>
           <p className="text-[var(--color-text-secondary)]">

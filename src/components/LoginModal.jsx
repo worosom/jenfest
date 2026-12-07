@@ -25,7 +25,7 @@ const LoginModal = ({ isOpen, onClose, onSuccess }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
-      <div className="bg-[var(--color-sand-light)] border-2 border-[var(--color-leather)] rounded-lg max-w-md w-full p-6 shadow-2xl">
+      <div className="vellum border-2 border-[var(--color-leather)] rounded-lg max-w-md w-full p-6 shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold text-[var(--color-text-primary)]">Sign In to RemQuest</h2>

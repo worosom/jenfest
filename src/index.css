@@ -1,49 +1,53 @@
 @import "tailwindcss";
+@import "@fontsource/uncial-antiqua/400.css";
+@import "@fontsource/alegreya/400.css";
+@import "@fontsource/alegreya/400-italic.css";
+@import "@fontsource/alegreya/500.css";
+@import "@fontsource/alegreya/700.css";
 
-/* Texas Ranch Color Theme */
+/* RemQuest — "things you'd carry at the Fair Grounds"
+   Every surface is a material, and each material means one thing:
+   wood = structure & navigation · iron = actions & authority · vellum = things you read
+   cloth = belonging (faction banners) · wax = marks given to you · stone = the Questmaster Hall
+   Palette from the dyes of the Chronicles tapestry: woad, madder, weld, verdigris, oak-gall ink. */
 @theme {
-  /* Primary Colors - Sunset & Ranch */
-  --color-sunset-orange: #d97746;
-  --color-sunset-red: #c14a3a;
-  --color-sunset-pink: #e8826f;
+  /* Historical token names are kept so every screen inherits the new palette */
+  --color-sunset-orange: #a8842f; /* weld gold */
+  --color-sunset-red: #9b2d20; /* madder */
+  --color-sunset-pink: #c0614f;
 
-  /* Earth Tones - Clay, Dirt, Sand */
-  --color-clay-dark: #8b4513;
-  --color-clay: #a0522d;
-  --color-clay-light: #c5866f;
-  --color-dirt: #6b5444;
-  --color-sand: #d4b896;
-  --color-sand-light: #e8d5bb;
+  --color-clay-dark: #6e1f14; /* rubric red, as in manuscript initials */
+  --color-clay: #8f2a1c;
+  --color-clay-light: #b8574a;
+  --color-dirt: #5a4632;
+  --color-sand: #d9c69c;
+  --color-sand-light: #e9dcc0; /* vellum */
 
-  /* Leather Tones */
-  --color-leather-dark: #3d2817;
-  --color-leather: #5c3d2e;
-  --color-leather-light: #7d5a46;
+  --color-leather-dark: #2b1d12;
+  --color-leather: #4a3322;
+  --color-leather-light: #6b4c33;
 
-  /* Greens - Dark Grassy Texas Green */
-  --color-grass-dark: #3a4a2e;
-  --color-grass: #4d5e3f;
-  --color-grass-light: #6b7c5d;
+  --color-grass-dark: #3a5029; /* verdigris */
+  --color-grass: #4f6b3a;
+  --color-grass-light: #6f8a59;
 
-  /* Water - Little Lakes */
-  --color-lake-dark: #2d4654;
-  --color-lake: #3d5c6e;
-  --color-lake-light: #5d7c8e;
+  --color-lake-dark: #1f2b45; /* woad */
+  --color-lake: #2e3f61;
+  --color-lake-light: #4a5d82;
 
-  /* Neutrals */
-  --color-stone-dark: #2a2520;
-  --color-stone: #3d3530;
-  --color-stone-light: #4d443f;
-  --color-warm-gray-50: #faf9f7;
-  --color-warm-gray-100: #f5f3f0;
-  --color-warm-gray-200: #e8e4df;
-  --color-warm-gray-300: #d4ccc3;
-  --color-warm-gray-600: #7d7269;
-  --color-warm-gray-700: #5c534a;
-  --color-warm-gray-800: #3d3530;
-  --color-warm-gray-900: #2a2520;
+  --color-stone-dark: #24201c;
+  --color-stone: #3a342e;
+  --color-stone-light: #57504a;
+  --color-warm-gray-50: #f4ecd8;
+  --color-warm-gray-100: #ece1c6;
+  --color-warm-gray-200: #dccba5;
+  --color-warm-gray-300: #b9a27a;
+  --color-warm-gray-600: #6f5f49;
+  --color-warm-gray-700: #4a3a28;
+  --color-warm-gray-800: #33281c;
+  --color-warm-gray-900: #2a2118;
+  --color-white: #f8f1e1; /* paper, never screen-white */
 
-  /* Semantic Color Mappings */
   --color-primary: var(--color-clay);
   --color-primary-dark: var(--color-clay-dark);
   --color-primary-light: var(--color-clay-light);
@@ -52,24 +56,202 @@
   --color-accent-dark: var(--color-sunset-red);
   --color-accent-light: var(--color-sunset-pink);
 
-  --color-bg-primary: var(--color-warm-gray-100);
+  --color-bg-primary: var(--color-lake-dark);
   --color-bg-secondary: var(--color-sand-light);
   --color-bg-dark: var(--color-stone-dark);
 
-  --color-text-primary: var(--color-stone-dark);
-  --color-text-secondary: var(--color-leather);
-  --color-text-light: var(--color-warm-gray-600);
+  /* Oak-gall ink on vellum */
+  --color-text-primary: #2a2118;
+  --color-text-secondary: #4a3a28;
+  --color-text-light: #6f5f49;
 
-  /* RemQuest display type: the engraved, storybook voice of the Chronicles */
-  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-display: "Uncial Antiqua", "Alegreya", Georgia, serif;
+  --font-body: "Alegreya", Georgia, serif;
 }
 
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
   font-weight: 400;
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
+}
+
+/* Uncial has one weight; never fake a bold */
+.font-display {
+  font-synthesis: none;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Materials ---------- */
+
+/* Text colours re-scope per material, so ink stays dark on vellum and light on cloth, wood, iron and stone */
+.on-cloth,
+.wood,
+.stone {
+  --color-text-primary: #f1e5c9;
+  --color-text-secondary: #ddcca8;
+  --color-text-light: #b4ab98;
+}
+
+/* The ground everything rests on: woad-dyed cloth */
+.cloth-ground {
+  background: var(--color-lake-dark) url(/textures/woad.webp) 0 0 / 450px auto repeat;
+}
+
+/* Things you read */
+.vellum {
+  --color-text-primary: #2a2118;
+  --color-text-secondary: #4a3a28;
+  --color-text-light: #6f5f49;
+  color: var(--color-text-primary);
+  background-color: var(--color-sand-light);
+  background-image:
+    radial-gradient(ellipse at center, transparent 55%, rgba(110, 70, 25, 0.28) 100%),
+    url(/textures/vellum.webp);
+  background-size: auto, cover;
+  background-position: center;
+}
+
+/* Structure & navigation */
+.wood {
+  color: var(--color-text-primary);
+  background-color: #33241a;
+  background-image:
+    linear-gradient(rgba(25, 14, 6, 0.35), rgba(25, 14, 6, 0.55)),
+    url(/textures/wood.webp);
+  background-size: auto, cover;
+  background-position: center;
+}
+
+/* Actions: a forged plate with a rivet at each end */
+.iron {
+  --color-text-primary: #f1e5c9;
+  position: relative;
+  color: #f1e5c9 !important;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.75);
+  background-color: #2d2622 !important;
+  background-image:
+    radial-gradient(circle at 9px 50%, #b3a594 0, #6c5f52 1.5px, #1d1713 3px, transparent 3.5px),
+    radial-gradient(circle at calc(100% - 9px) 50%, #b3a594 0, #6c5f52 1.5px, #1d1713 3px, transparent 3.5px),
+    linear-gradient(rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.35)),
+    url(/textures/iron.webp) !important;
+  background-size: auto, auto, auto, 320px auto !important;
+  background-position: center !important;
+  border: 1px solid #120d0a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 235, 210, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 2px 3px rgba(0, 0, 0, 0.45);
+  padding-left: max(1.25rem, var(--iron-pad, 0px));
+  padding-right: max(1.25rem, var(--iron-pad, 0px));
+  transition: filter 120ms ease, transform 60ms ease;
+}
+.iron:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+.iron:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Danger: the same plate, heated */
+.iron-madder {
+  background-image:
+    radial-gradient(circle at 9px 50%, #d9a28f 0, #7a3326 1.5px, #2a0e08 3px, transparent 3.5px),
+    radial-gradient(circle at calc(100% - 9px) 50%, #d9a28f 0, #7a3326 1.5px, #2a0e08 3px, transparent 3.5px),
+    linear-gradient(rgba(155, 45, 32, 0.55), rgba(90, 20, 10, 0.75)),
+    url(/textures/iron.webp) !important;
+}
+
+/* Where you are: the brass plate */
+.brass {
+  --color-text-primary: #2a2118;
+  color: #2a2118 !important;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.35);
+  background-color: #a8842f !important;
+  background-image:
+    linear-gradient(rgba(255, 240, 190, 0.2), rgba(60, 40, 0, 0.2)),
+    url(/textures/brass.webp) !important;
+  background-size: auto, 260px auto !important;
+  background-position: center !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 210, 0.5),
+    inset 0 -1px 0 rgba(60, 40, 0, 0.5),
+    0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* The Questmaster Hall */
+.stone {
+  color: var(--color-text-primary);
+  background-color: var(--color-stone);
+  background-image:
+    linear-gradient(rgba(20, 16, 12, 0.55), rgba(20, 16, 12, 0.7)),
+    url(/textures/stone.webp);
+  background-size: auto, 700px auto;
+}
+
+/* A note nailed to the board */
+.nailed {
+  position: relative;
+}
+.nailed::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 13px;
+  height: 13px;
+  margin-left: -6.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #b5aa9f 0, #5b514a 35%, #1c1714 70%);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.55);
+  z-index: 1;
+}
+
+/* A ribbon banner, as on the tapestry: swallowtail ends */
+.ribbon {
+  --tail: 0.75em;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-synthesis: none;
+  color: #2a2118;
+  padding: 0.3em calc(var(--tail) + 0.9em) 0.35em;
+  background-color: var(--color-sand-light);
+  background-image:
+    linear-gradient(rgba(255, 250, 235, 0.15), rgba(90, 60, 20, 0.22)),
+    url(/textures/vellum.webp);
+  background-size: auto, 400px auto;
+  background-position: center;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--tail)) 50%, 100% 100%, 0 100%, var(--tail) 50%);
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45));
+}
+.ribbon-shadow {
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* Faction cloth: the faction's dye on a neutral weave */
+.dyed-cloth {
+  background-color: var(--dye, #4a3322);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.3)),
+    url(/textures/cloth.webp);
+  background-size: auto, 350px auto;
+  background-blend-mode: normal, multiply;
+}
+
+/* Keyboard focus stays visible on every material */
+:focus-visible {
+  outline: 2px solid #e2b84d;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 body {
@@ -172,4 +354,45 @@ header a,
 nav button,
 nav a {
   touch-action: manipulation;
+}
+/* Wax: a mark pressed by hand. Used for the post button and faction seals. */
+.wax-seal {
+  --wax: #9b2d20;
+  color: #f4dcc6;
+  border-radius: 48% 52% 50% 46% / 52% 47% 53% 48%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 52%, rgba(0, 0, 0, 0.25) 56%, transparent 62%),
+    radial-gradient(circle at 32% 28%, rgba(255, 210, 190, 0.45), transparent 45%),
+    radial-gradient(circle at 50% 50%, var(--wax), color-mix(in srgb, var(--wax) 60%, black));
+  box-shadow:
+    inset 0 -3px 6px rgba(0, 0, 0, 0.45),
+    inset 0 2px 3px rgba(255, 220, 200, 0.25),
+    0 4px 8px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
+  transition: transform 100ms ease;
+}
+button.wax-seal:active {
+  transform: scale(0.94);
+}
+
+/* Gold leaf: honour. Leaders, the Questmaster, and the name of the game itself. */
+.gilt {
+  --color-text-primary: #2a1a08;
+  color: #2a1a08 !important;
+  text-shadow: 0 1px 0 rgba(255, 240, 190, 0.4);
+  background-color: #c9a24a !important;
+  background-image: linear-gradient(rgba(255, 245, 200, 0.15), rgba(80, 50, 0, 0.15)), url(/textures/gold.webp) !important;
+  background-size: auto, 300px auto !important;
+  background-position: center !important;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 220, 0.6), 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.gilt-text {
+  color: #d9b45a;
+  background-image: linear-gradient(rgba(255, 240, 180, 0.25), rgba(90, 55, 0, 0.1)), url(/textures/gold.webp);
+  background-size: auto, 220px auto;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.85)) drop-shadow(0 1px 0 rgba(255, 220, 150, 0.12));
 }

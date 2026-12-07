@@ -150,7 +150,7 @@ const Feed = ({ onViewUserProfile, onNavigateToMap }) => {
     <div className="max-w-2xl mx-auto h-full flex flex-col">
       {/* Filter Tabs - Fixed at top */}
       <div className="flex-shrink-0 px-4 pb-0">
-        <div className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-b-lg shadow-lg p-2">
+        <div className="vellum border border-[var(--color-warm-gray-300)] rounded-b-lg shadow-lg p-2">
           <div className="flex gap-2">
             <FilterTab
               label="All"
@@ -280,7 +280,7 @@ const FilterTab = ({ label, icon, active, onClick, count }) => {
       onClick={onClick}
       className={`flex-1 px-3 py-2 rounded-lg font-medium text-sm transition-all flex items-center justify-center gap-1.5 ${
         active
-          ? "bg-[var(--color-clay)] text-white shadow-md"
+          ? "iron shadow-md"
           : "bg-[var(--color-warm-gray-200)] text-[var(--color-text-secondary)] hover:bg-[var(--color-warm-gray-300)]"
       }`}
     >

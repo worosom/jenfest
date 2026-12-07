@@ -17,6 +17,7 @@ import {
   KeyRound,
 } from "lucide-react";
 import { useJENbucks } from "../hooks/useJENbucks";
+import { Ribbon } from "./Heraldry";
 
 // The RemQuest Beginner's Guide, as written.
 const BEGINNERS_GUIDE = [
@@ -62,34 +63,37 @@ const HelpModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
-      <div className="bg-[var(--color-sand-light)] border-2 border-[var(--color-leather)] rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-        {/* Header */}
-        <div className="sticky top-0 bg-[var(--color-leather-dark)] p-6 rounded-t-lg">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <h1 className="font-display text-3xl font-bold text-[var(--color-sand-light)]">
-                Welcome to RemQuest.
-              </h1>
-            </div>
-            <button
-              onClick={onClose}
-              className="p-2 hover:bg-[var(--color-leather)] rounded-full transition-colors text-[var(--color-sand)]"
-            >
-              <X size={24} />
-            </button>
-          </div>
+    <div className="fixed inset-0 bg-black/75 flex items-center justify-center z-50 p-4">
+      <div className="vellum relative rounded-sm max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+        {/* The Chronicles tapestry */}
+        <div className="relative">
+          <img
+            src="/textures/tapestry.webp"
+            alt="The Chronicles of RemFest tapestry, showing the four Ages of RemFest"
+            className="w-full h-64 object-cover object-top"
+          />
+          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-[#e6d8bb]" />
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="absolute top-3 right-3 w-10 h-10 rounded-full flex items-center justify-center bg-black/65 text-[var(--color-sand-light)] hover:bg-black/80"
+          >
+            <X size={22} />
+          </button>
+        </div>
+        <div className="-mt-6 relative px-6">
+          <Ribbon as="h1">Welcome to RemQuest</Ribbon>
         </div>
 
         {/* Content */}
         <div className="p-6 space-y-6">
           {/* Beginner's Guide */}
-          <div className="bg-white border-2 border-[var(--color-leather)] rounded-lg p-6 shadow-md space-y-4">
+          <div className="space-y-4">
             <div>
-              <h2 className="font-display text-2xl font-bold text-[var(--color-text-primary)]">
+              <h2 className="font-display text-2xl text-[var(--color-text-primary)]">
                 A Beginner's Guide
               </h2>
-              <p className="text-[var(--color-text-secondary)] text-sm mt-1">
+              <p className="text-[var(--color-text-secondary)] mt-1">
                 RemQuest is a living game happening throughout RemFest. There is
                 no single goal, no correct way to play, and you do not need to
                 understand everything. Explore. Participate. Make things happen.
@@ -107,7 +111,7 @@ const HelpModal = ({ isOpen, onClose }) => {
               </div>
               );
             })}
-            <div className="bg-[var(--color-sand-light)] rounded-lg p-4 space-y-1">
+            <div className="vellum rounded-lg p-4 space-y-1">
               <h3 className="font-display text-lg font-bold text-[var(--color-text-primary)]">
                 The Most Important Rule
               </h3>
@@ -124,7 +128,7 @@ const HelpModal = ({ isOpen, onClose }) => {
           </div>
 
           {/* Core Guidelines */}
-          <div className="bg-white border-2 border-[var(--color-clay)] rounded-lg p-6 shadow-md">
+          <div className="border-t border-[var(--color-warm-gray-300)] pt-6">
             <h2 className="text-2xl font-bold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
               <Sparkles size={28} className="text-[var(--color-clay)]" />
               Core Guidelines
@@ -178,7 +182,7 @@ const HelpModal = ({ isOpen, onClose }) => {
           </div>
 
           {/* How to Get There */}
-          <div className="bg-white border-2 border-[var(--color-sunset-orange)] rounded-lg p-6 shadow-md">
+          <div className="border-t border-[var(--color-warm-gray-300)] pt-6">
             <h2 className="text-2xl font-bold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
               <MapPin size={28} className="text-[var(--color-sunset-orange)]" />
               How to Get There
@@ -206,7 +210,7 @@ const HelpModal = ({ isOpen, onClose }) => {
           </div>
 
           {/* App Features */}
-          <div className="bg-white border border-[var(--color-warm-gray-300)] rounded-lg p-6 shadow-md">
+          <div className="border-t border-[var(--color-warm-gray-300)] pt-6">
             <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-4">
               How to Use This App
             </h2>
@@ -310,7 +314,7 @@ const HelpModal = ({ isOpen, onClose }) => {
           </div>
 
           {/* Community Spirit */}
-          <div className="bg-gradient-to-r from-[var(--color-clay)] to-[var(--color-sunset-orange)] rounded-lg p-6 text-white shadow-md">
+          <div className="wood rounded-sm p-6 text-center shadow-md">
             <h2 className="font-display text-xl font-bold mb-3">The Spirit of RemFest</h2>
             <p className="text-lg leading-relaxed opacity-95 font-semibold">
               No Narcs. No Quads.
@@ -318,7 +322,7 @@ const HelpModal = ({ isOpen, onClose }) => {
           </div>
 
           {/* Add to Home Screen Instructions */}
-          <div className="bg-white border border-[var(--color-warm-gray-300)] rounded-lg p-6 shadow-md">
+          <div className="border-t border-[var(--color-warm-gray-300)] pt-6">
             <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
               <Smartphone size={24} className="text-[var(--color-clay)]" />
               Add to Home Screen
@@ -331,7 +335,7 @@ const HelpModal = ({ isOpen, onClose }) => {
 
             <div className="space-y-4">
               {/* iOS Instructions */}
-              <div className="bg-[var(--color-sand-light)] rounded-lg p-4">
+              <div className="vellum rounded-lg p-4">
                 <h3 className="font-bold text-[var(--color-text-primary)] mb-2 flex items-center gap-2">
                   <span>📱</span> iPhone/iPad (Safari)
                 </h3>
@@ -346,7 +350,7 @@ const HelpModal = ({ isOpen, onClose }) => {
               </div>
 
               {/* Android Instructions */}
-              <div className="bg-[var(--color-sand-light)] rounded-lg p-4">
+              <div className="vellum rounded-lg p-4">
                 <h3 className="font-bold text-[var(--color-text-primary)] mb-2 flex items-center gap-2">
                   <span>🤖</span> Android (Chrome)
                 </h3>
@@ -362,9 +366,9 @@ const HelpModal = ({ isOpen, onClose }) => {
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="w-full bg-[var(--color-clay)] hover:bg-[var(--color-clay-dark)] text-white font-bold py-4 px-6 rounded-lg transition-colors text-lg shadow-lg"
+            className="w-full iron font-bold py-4 rounded-md text-lg"
           >
-            Got It!
+            Got it
           </button>
         </div>
       </div>

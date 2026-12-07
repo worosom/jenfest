@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useUsers } from '../hooks/useUsers';
 import { useRemQuest } from '../hooks/useRemQuest';
 import FactionBadge from '../components/FactionBadge';
+import { FactionBanner, Ribbon } from '../components/Heraldry';
 
 const Factions = () => {
   const { user, userProfile } = useAuth();
@@ -18,79 +19,56 @@ const Factions = () => {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6 space-y-6">
-      <div>
-        <h1 className="font-display text-3xl font-bold text-[var(--color-text-primary)]">Factions</h1>
-        <p className="text-[var(--color-text-secondary)] mt-1">
+      <div className="space-y-3">
+        <Ribbon>Factions</Ribbon>
+        <p className="text-center text-[var(--color-text-secondary)] text-lg">
           Visit other factions. Trade with them. Help them. Spy on them. Befriend them. Rival them.
         </p>
       </div>
 
       {user && (
-        <div className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg p-4 flex items-center justify-between gap-3">
-          <div className="text-sm text-[var(--color-text-secondary)]">
-            <div className="mb-1">You walk with</div>
+        <div className="vellum rounded-sm p-4 flex items-center justify-between gap-3 shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)]">
+          <div className="text-[var(--color-text-secondary)]">
+            <div className="text-sm mb-1">You walk with</div>
             <FactionBadge uid={user.uid} factionId={effectiveFactionId(user.uid, userProfile?.factionId)} size="lg" />
           </div>
-          <Link
-            to="/factions/new"
-            className="flex items-center gap-1 bg-[var(--color-clay)] hover:bg-[var(--color-clay-dark)] text-white text-sm font-medium px-3 py-2 rounded-lg transition-colors"
-          >
+          <Link to="/factions/new" className="iron flex items-center gap-1.5 text-sm font-medium py-2 rounded-md flex-shrink-0">
             <Plus size={16} /> Found a faction
           </Link>
         </div>
       )}
 
       {factionsLoading ? (
-        <div className="text-[var(--color-text-light)]">Loading…</div>
+        <div className="text-center text-[var(--color-text-light)]">Loading…</div>
       ) : factionList.length === 0 ? (
-        <div className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg p-6 text-[var(--color-text-secondary)]">
+        <div className="vellum rounded-sm p-6 text-[var(--color-text-secondary)]">
           The factions have not yet gathered.
           {isQuestmaster && (
             <>
-              {' '}Seed the main factions from the{' '}
+              {' '}Gather the main factions in the{' '}
               <Link to="/questmaster" className="underline font-medium">Questmaster Hall</Link>.
             </>
           )}
         </div>
       ) : (
-        <div className="grid gap-3">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-7 pt-2">
           {factionList.map((f) => {
             const leader = f.leaderId ? getUserById(f.leaderId) : null;
             return (
-              <Link
-                key={f.id}
-                to={`/factions/${f.id}`}
-                className="block bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg shadow hover:shadow-lg transition-shadow overflow-hidden"
-              >
-                <div className="flex">
-                  <div className="w-2 flex-shrink-0" style={{ backgroundColor: f.color }} />
-                  <div className="p-4 flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)] truncate">
-                        <span className="mr-2">{f.emoji}</span>
-                        {f.name}
-                      </h2>
-                      {f.electionStatus === 'open' && (
-                        <span className="flex items-center gap-1 text-xs font-bold text-white bg-[var(--color-sunset-orange)] px-2 py-0.5 rounded-full flex-shrink-0">
-                          <Vote size={12} /> Election open
-                        </span>
-                      )}
+              <Link key={f.id} to={`/factions/${f.id}`} className="block group">
+                <div className="transition-transform group-hover:-translate-y-0.5 group-active:translate-y-0.5">
+                  <FactionBanner faction={f} size="small" />
+                </div>
+                <div className="text-center text-sm mt-2 text-[var(--color-text-secondary)] leading-snug">
+                  {f.electionStatus === 'open' && (
+                    <div className="inline-flex items-center gap-1 brass rounded px-2 py-0.5 text-xs font-bold mb-1">
+                      <Vote size={12} /> Voting open
                     </div>
-                    {f.motto && <p className="italic text-sm text-[var(--color-text-secondary)] mt-1">"{f.motto}"</p>}
-                    <p className="text-sm text-[var(--color-text-secondary)] mt-1 line-clamp-2">{f.description}</p>
-                    <div className="flex items-center gap-3 text-xs text-[var(--color-text-light)] mt-2">
-                      <span>{memberCounts[f.id] || 0} folk</span>
-                      <span>·</span>
-                      <span>
-                        {leader ? `👑 ${f.leaderTitle || 'Leader'}: ${leader.displayName}` : 'No leader yet'}
-                      </span>
-                      {!f.isMain && (
-                        <>
-                          <span>·</span>
-                          <span>Newly founded</span>
-                        </>
-                      )}
-                    </div>
+                  )}
+                  <div>{leader ? `👑 ${leader.displayName}` : 'No leader yet'}</div>
+                  <div className="text-[var(--color-text-light)]">
+                    {memberCounts[f.id] || 0} {(memberCounts[f.id] || 0) === 1 ? 'soul' : 'souls'}
+                    {!f.isMain && ', newly founded'}
                   </div>
                 </div>
               </Link>

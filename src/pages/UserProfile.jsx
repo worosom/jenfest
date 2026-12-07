@@ -103,7 +103,7 @@ const UserProfile = ({ onBack, onNavigateToMap }) => {
       </button>
 
       {/* User Info */}
-      <div className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6 mb-6">
+      <div className="vellum border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6 mb-6">
         <div className="flex items-start gap-4">
           <ProfilePicture
             src={userData?.photoURL}

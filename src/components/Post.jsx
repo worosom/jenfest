@@ -65,7 +65,7 @@ const Post = ({
   return (
     <>
       <div
-        className={`bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg px-4 py-1 ${onClick ? "cursor-pointer hover:shadow-xl transition-shadow" : ""}`}
+        className={`vellum nailed rounded-sm shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)] px-4 pt-4 pb-1 ${onClick ? "cursor-pointer" : ""}`}
         onClick={onClick}
       >
         {/* Header with scheduled date/time and Location button */}

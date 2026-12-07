@@ -22,6 +22,7 @@ import {
   HelpCircle,
   Shield,
   Crown,
+  Feather,
 } from "lucide-react";
 import MapView from "./MapView";
 import Feed from "./Feed";
@@ -112,16 +113,16 @@ const Home = () => {
     location.pathname === "/cookies";
 
   return (
-    <div className="h-[100dvh] bg-[var(--color-bg-primary)] flex flex-col overflow-hidden">
+    <div className="h-[100dvh] cloth-ground flex flex-col overflow-hidden">
       {/* Offline Indicator */}
       <OfflineIndicator />
       
       {/* Header */}
       {!isLegalPage && (
-        <header className="bg-[var(--color-leather-dark)] shadow-lg border-b border-[var(--color-leather)] flex-shrink-0 z-10">
-          <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+        <header className="wood flex-shrink-0 z-10 border-b-2 border-black/60 shadow-[0_4px_10px_rgba(0,0,0,0.55)]">
+          <div className="max-w-7xl mx-auto px-3 py-3 flex items-center justify-between gap-2">
             <Link to="/" className="flex-shrink-0">
-              <span className="font-display text-2xl font-bold tracking-wide text-[var(--color-sand-light)]">
+              <span className="font-display text-[1.15rem] min-[380px]:text-[1.35rem] sm:text-[1.7rem] gilt-text">
                 RemQuest
               </span>
             </Link>
@@ -130,10 +131,10 @@ const Home = () => {
             <AudioPlayer src="/remfest_4.0_theme_song.m4a" />
 
             {user ? (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-0.5 sm:gap-2 flex-shrink-0">
                 {/* JENbucks Balance, until The Burning */}
                 {!burned && (
-                  <div className="flex items-center gap-1 bg-[var(--color-sunset-orange)] text-white px-2 py-1 rounded-full font-bold text-sm">
+                  <div className="brass flex flex-shrink-0 whitespace-nowrap items-center gap-1 pl-1 pr-2.5 py-1 rounded-full font-bold text-sm">
                     <img src="/jenbucks.png" alt="JENbucks" className="w-5 h-5" />
                     <span>{balance}</span>
                   </div>
@@ -142,7 +143,7 @@ const Home = () => {
                 {isQuestmaster && (
                   <Link
                     to="/questmaster"
-                    className="p-2 text-[var(--color-sunset-orange)] hover:bg-[var(--color-leather)] rounded-lg transition-colors"
+                    className="p-1.5 sm:p-2 text-[var(--color-sunset-orange)] hover:bg-black/30 rounded-lg transition-colors"
                     title="Questmaster Hall"
                   >
                     <Crown size={20} />
@@ -151,7 +152,7 @@ const Home = () => {
                 
                 <button
                   onClick={() => setIsWelcomeOpen(true)}
-                  className="p-2 text-[var(--color-sand)] hover:text-[var(--color-sand-light)] hover:bg-[var(--color-leather)] rounded-lg transition-colors flex items-center gap-2"
+                  className="p-1.5 sm:p-2 text-[var(--color-sand)] hover:text-[var(--color-sand-light)] hover:bg-black/30 rounded-lg transition-colors flex items-center gap-2"
                   title="Help"
                 >
                   <HelpCircle size={20} />
@@ -161,7 +162,7 @@ const Home = () => {
                 </button>
                 <button
                   onClick={() => setIsMessagesOpen(true)}
-                  className="p-2 text-[var(--color-sand)] hover:text-[var(--color-sand-light)] hover:bg-[var(--color-leather)] rounded-lg transition-colors flex items-center gap-2 relative"
+                  className="p-1.5 sm:p-2 text-[var(--color-sand)] hover:text-[var(--color-sand-light)] hover:bg-black/30 rounded-lg transition-colors flex items-center gap-2 relative"
                   title="Messages"
                 >
                   <MessageCircle size={20} />
@@ -176,7 +177,7 @@ const Home = () => {
                 </button>
                 <button
                   onClick={handleSignOut}
-                  className="p-2 text-[var(--color-sand)] hover:text-[var(--color-sand-light)] hover:bg-[var(--color-leather)] rounded-lg transition-colors flex items-center gap-2"
+                  className="hidden sm:flex p-1.5 sm:p-2 text-[var(--color-sand)] hover:text-[var(--color-sand-light)] hover:bg-black/30 rounded-lg transition-colors items-center gap-2"
                   title="Sign Out"
                 >
                   <LogOut size={20} />
@@ -186,10 +187,10 @@ const Home = () => {
                 </button>
               </div>
             ) : (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-0.5 sm:gap-2 flex-shrink-0">
                 <button
                   onClick={() => setIsWelcomeOpen(true)}
-                  className="p-2 text-[var(--color-sand)] hover:text-[var(--color-sand-light)] hover:bg-[var(--color-leather)] rounded-lg transition-colors flex items-center gap-2"
+                  className="p-1.5 sm:p-2 text-[var(--color-sand)] hover:text-[var(--color-sand-light)] hover:bg-black/30 rounded-lg transition-colors flex items-center gap-2"
                   title="Help"
                 >
                   <HelpCircle size={20} />
@@ -199,7 +200,7 @@ const Home = () => {
                 </button>
                 <button
                   onClick={() => setIsLoginModalOpen(true)}
-                  className="p-2 text-[var(--color-sunset-orange)] hover:text-[var(--color-sunset-pink)] hover:bg-[var(--color-leather)] rounded-lg transition-colors flex items-center gap-2"
+                  className="p-1.5 sm:p-2 text-[var(--color-sunset-orange)] hover:text-[var(--color-sunset-pink)] hover:bg-black/30 rounded-lg transition-colors flex items-center gap-2"
                   title="Sign In"
                 >
                   <LogIn size={20} />
@@ -214,7 +215,7 @@ const Home = () => {
       )}
 
       {/* Main Content - Scrollable */}
-      <main className="flex-1 overflow-y-auto overflow-x-hidden">
+      <main className="on-cloth flex-1 overflow-y-auto overflow-x-hidden">
         {/* Keep MapView mounted but hidden to preserve map state */}
         <div style={{ display: location.pathname === '/map' ? 'block' : 'none', height: '100%' }}>
           <MapView onViewUserProfile={handleViewUserProfile} />
@@ -315,10 +316,11 @@ const Home = () => {
       {!isLegalPage && !hideCreatePost && (
         <button
           onClick={handleCreatePostClick}
-          className="fixed bottom-20 right-6 bg-[var(--color-clay)] text-white p-4 rounded-full shadow-lg hover:bg-[var(--color-clay-dark)] transition-all hover:scale-110 z-20"
-          title="Create Post"
+          className="fixed bottom-24 right-5 wax-seal w-16 h-16 flex items-center justify-center z-20"
+          title="Post a note"
+          aria-label="Post a note"
         >
-          <Plus size={24} />
+          <Feather size={26} />
         </button>
       )}
 
@@ -359,7 +361,7 @@ const Home = () => {
 
       {/* Bottom Navigation - Fixed */}
       {!isLegalPage && (
-        <nav className="bg-[var(--color-leather-dark)] border-t border-[var(--color-leather)] shadow-lg flex-shrink-0">
+        <nav className="wood border-t-2 border-black/60 shadow-[0_-4px_10px_rgba(0,0,0,0.5)] flex-shrink-0">
           <div className="max-w-7xl mx-auto px-4">
             <div className="flex justify-around items-center h-16">
               <NavButton
@@ -443,8 +445,8 @@ const NavButton = ({ to, onClick, icon, label, active }) => {
         onClick={onClick}
         className={`flex flex-col items-center justify-center gap-1 px-2 sm:px-4 py-2 rounded-lg transition-colors ${
           active
-            ? "text-[var(--color-sunset-orange)] bg-[var(--color-leather)]"
-            : "text-[var(--color-sand)] hover:text-[var(--color-sand-light)] hover:bg-[var(--color-leather)]"
+            ? "brass"
+            : "text-[var(--color-sand)] hover:text-[var(--color-sand-light)] hover:bg-black/25"
         }`}
       >
         {icon}
@@ -458,8 +460,8 @@ const NavButton = ({ to, onClick, icon, label, active }) => {
       to={to}
       className={`flex flex-col items-center justify-center gap-1 px-2 sm:px-4 py-2 rounded-lg transition-colors ${
         active
-          ? "text-[var(--color-sunset-orange)] bg-[var(--color-leather)]"
-          : "text-[var(--color-sand)] hover:text-[var(--color-sand-light)] hover:bg-[var(--color-leather)]"
+          ? "brass"
+          : "text-[var(--color-sand)] hover:text-[var(--color-sand-light)] hover:bg-black/25"
       }`}
     >
       {icon}

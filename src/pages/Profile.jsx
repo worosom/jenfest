@@ -5,7 +5,7 @@ import { ref, uploadBytes, getDownloadURL, listAll, deleteObject } from 'firebas
 import { db, storage } from '../config/firebase';
 import { useAuth } from '../hooks/useAuth';
 import { useRSVP } from '../hooks/useRSVP';
-import { MapPin, Save, Camera, Loader2, FileText, AlertTriangle, Trash2, Calendar } from 'lucide-react';
+import { MapPin, Save, Camera, Loader2, FileText, AlertTriangle, Trash2, Calendar, LogOut } from 'lucide-react';
 import GoogleMapComponent from '../components/Map/GoogleMapComponent';
 import FactionBadge from "../components/FactionBadge";
 import ProfilePicture from '../components/ProfilePicture';
@@ -259,7 +259,7 @@ const Profile = ({ onNavigateToMap }) => {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <div className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6 mb-6">
+      <div className="vellum border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6 mb-6">
         <div className="flex items-center gap-4 mb-6">
           <div className="relative">
             <ProfilePicture
@@ -271,7 +271,7 @@ const Profile = ({ onNavigateToMap }) => {
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={uploadingPhoto}
-              className="absolute bottom-0 right-0 p-2 bg-[var(--color-clay)] text-white rounded-full hover:bg-[var(--color-clay-dark)] transition-colors disabled:opacity-50"
+              className="absolute bottom-0 right-0 p-2 iron rounded-full hover:bg-[var(--color-clay-dark)] transition-colors disabled:opacity-50"
               title="Change photo"
             >
               {uploadingPhoto ? (
@@ -377,13 +377,24 @@ const Profile = ({ onNavigateToMap }) => {
           <button
             onClick={handleSaveProfile}
             disabled={saving}
-            className="w-full bg-[var(--color-clay)] text-white py-3 px-6 rounded-lg hover:bg-[var(--color-clay-dark)] transition-colors flex items-center justify-center gap-2 font-semibold disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+            className="w-full iron py-3 px-6 rounded-lg hover:bg-[var(--color-clay-dark)] transition-colors flex items-center justify-center gap-2 font-semibold disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
           >
             <Save size={20} />
             {saving ? 'Saving...' : 'Save Profile'}
           </button>
 
           {/* Delete Profile Section */}
+          <button
+            type="button"
+            onClick={async () => {
+              await signOut();
+              navigate('/');
+            }}
+            className="w-full mt-4 py-3 rounded-md border border-[var(--color-warm-gray-300)] text-[var(--color-text-secondary)] hover:bg-black/5 flex items-center justify-center gap-2 font-medium"
+          >
+            <LogOut size={18} /> Sign out
+          </button>
+
           <div className="pt-6 border-t border-[var(--color-warm-gray-300)]">
             <h3 className="text-sm font-medium text-[var(--color-text-primary)] mb-2">Danger Zone</h3>
             {!showDeleteConfirm ? (
@@ -443,7 +454,7 @@ const Profile = ({ onNavigateToMap }) => {
       </div>
 
       {/* RSVP'd Activities Section */}
-      <div className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6 mb-6">
+      <div className="vellum border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6 mb-6">
         <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
           <Calendar size={20} />
           My Activities
@@ -477,7 +488,7 @@ const Profile = ({ onNavigateToMap }) => {
       </div>
 
       {/* User's Posts Section */}
-      <div className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6">
+      <div className="vellum border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6">
         <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
           <FileText size={20} />
           My Posts

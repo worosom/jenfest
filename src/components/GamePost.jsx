@@ -34,7 +34,7 @@ const GamePost = ({ post, currentUserId, author, onViewUserProfile }) => {
 
   return (
     <>
-      <div className="bg-[var(--color-sand-light)] border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg px-4 py-4">
+      <div className="vellum nailed rounded-sm shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)] px-4 pt-7 pb-4">
         {/* Game Badge */}
         <div className="flex items-center gap-2 mb-3">
           <div className="bg-[var(--color-sunset-orange)] text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
@@ -136,7 +136,7 @@ const GamePost = ({ post, currentUserId, author, onViewUserProfile }) => {
           {post.gameType === "iframe" && post.iframeUrl && (
             <button
               onClick={() => setIsFullscreen(true)}
-              className="flex items-center gap-1 px-3 py-2 bg-[var(--color-clay)] text-white rounded-lg hover:bg-[var(--color-clay-dark)] transition-colors text-sm font-medium"
+              className="flex items-center gap-1 px-3 py-2 iron rounded-lg hover:bg-[var(--color-clay-dark)] transition-colors text-sm font-medium"
               title="Play fullscreen"
             >
               <Maximize2 size={16} />
@@ -207,7 +207,7 @@ const GamePost = ({ post, currentUserId, author, onViewUserProfile }) => {
               </h2>
               <button
                 onClick={() => setIsFullscreen(false)}
-                className="p-2 bg-[var(--color-clay)] text-white rounded-full hover:bg-[var(--color-clay-dark)] transition-colors"
+                className="p-2 iron rounded-full hover:bg-[var(--color-clay-dark)] transition-colors"
                 title="Close fullscreen"
               >
                 <X size={24} />

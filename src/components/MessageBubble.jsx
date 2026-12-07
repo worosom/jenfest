@@ -28,7 +28,7 @@ const MessageBubble = ({
             <div
               className={`${
                 isCurrentUser
-                  ? 'bg-[var(--color-clay)] text-white'
+                  ? 'iron'
                   : 'bg-white border border-[var(--color-warm-gray-300)]'
               } rounded-lg p-3`}
             >

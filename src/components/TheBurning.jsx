@@ -82,7 +82,7 @@ const TheBurning = () => {
             </p>
             <button
               onClick={close}
-              className="bg-[var(--color-clay)] hover:bg-[var(--color-clay-dark)] text-white font-bold py-3 px-8 rounded-lg transition-colors"
+              className="iron text-white font-bold py-3 px-8 rounded-lg transition-colors"
             >
               Alright then. What's next?
             </button>

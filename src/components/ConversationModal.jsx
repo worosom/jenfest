@@ -163,7 +163,7 @@ const ConversationModal = ({ isOpen, onClose, recipientId, onViewUserProfile }) 
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
-      <div className="bg-[var(--color-sand-light)] border-2 border-[var(--color-leather)] rounded-lg max-w-2xl w-full max-h-[80vh] flex flex-col shadow-2xl">
+      <div className="vellum border-2 border-[var(--color-leather)] rounded-lg max-w-2xl w-full max-h-[80vh] flex flex-col shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-[var(--color-warm-gray-300)]">
           <div className="flex items-center gap-3">
@@ -254,7 +254,7 @@ const ConversationModal = ({ isOpen, onClose, recipientId, onViewUserProfile }) 
               <button
                 type="submit"
                 disabled={!newMessage.trim() || sending}
-                className="bg-[var(--color-clay)] text-white px-4 py-2 rounded-lg hover:bg-[var(--color-clay-dark)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                className="iron px-4 py-2 rounded-lg hover:bg-[var(--color-clay-dark)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
               >
                 {sending ? (
                   <Loader2 size={20} className="animate-spin" />
