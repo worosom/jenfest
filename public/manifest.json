@@ -4,7 +4,7 @@
   "description": "RemQuest - the RemFest companion",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4ede3",
+  "background_color": "#1f2b45",
   "theme_color": "#6b4f3d",
   "orientation": "portrait-primary",
   "icons": [
