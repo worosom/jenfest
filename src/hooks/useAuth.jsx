@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
 import { doc, getDoc, setDoc, onSnapshot, serverTimestamp } from 'firebase/firestore';
 import { signInWithCustomToken, signOut as firebaseSignOut } from 'firebase/auth';
@@ -72,12 +72,16 @@ export const AuthProvider = ({ children }) => {
   }, [auth0User, getAccessTokenSilently]);
 
   // Create a normalized user object that matches Firebase structure
-  const user = auth0User ? {
-    uid: auth0User.sub, // Auth0 user ID (e.g., "auth0|123456")
-    displayName: auth0User.name || auth0User.nickname || 'Anonymous',
-    photoURL: auth0User.picture || '',
-    email: auth0User.email || '',
-  } : null;
+  // Kept the same object while the same person is signed in, so listeners keyed on `user` don't
+  // tear down and resubscribe every time auth state moves on
+  const sub = auth0User?.sub;
+  const name = auth0User?.name || auth0User?.nickname || 'Anonymous';
+  const picture = auth0User?.picture || '';
+  const email = auth0User?.email || '';
+  const user = useMemo(
+    () => (sub ? { uid: sub, displayName: name, photoURL: picture, email } : null),
+    [sub, name, picture, email],
+  );
 
   useEffect(() => {
     let unsubscribeProfile = null;
@@ -168,7 +172,11 @@ export const AuthProvider = ({ children }) => {
   const value = {
     user,
     userProfile,
-    loading: isLoading || syncing,
+    // Only the first check of who you are holds the app back. Firebase sign-in and the profile
+    // arrive after the app is already showing; waiting on them here unmounted everything and
+    // flashed the loading screen a second time.
+    loading: isLoading,
+    profileLoading: syncing,
     // True once Firebase has signed in too, so reads that need it (like your own messages) can wait for it
     firebaseReady: !!firebaseUser,
     signInWithGoogle,
