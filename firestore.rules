@@ -152,11 +152,20 @@ service cloud.firestore {
                         && request.resource.data.createdBy == request.auth.uid
                         && request.resource.data.isMain == false
                         && !('electionStatus' in request.resource.data));
-      // Leaders edit their faction, but not who leads it or its standing
+      // Leaders edit their faction, but not who leads it or its standing.
+      // A founded faction's leader may dissolve it, once; only Questmasters dissolve a main
+      // faction or restore a dissolved one.
       allow update: if isQuestmaster()
                     || (isLeaderOf(factionId)
+                        && resource.data.get('dissolved', false) == false
                         && !request.resource.data.diff(resource.data).affectedKeys()
-                             .hasAny(['leaderId', 'createdBy', 'isMain', 'electionStatus', 'createdAt']));
+                             .hasAny(['leaderId', 'createdBy', 'isMain', 'electionStatus', 'createdAt', 'dissolved', 'dissolvedAt', 'dissolvedBy']))
+                    || (isLeaderOf(factionId)
+                        && resource.data.get('isMain', false) == false
+                        && resource.data.get('dissolved', false) == false
+                        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['dissolved', 'dissolvedAt', 'dissolvedBy'])
+                        && request.resource.data.dissolved == true
+                        && request.resource.data.dissolvedBy == request.auth.uid);
       allow delete: if isQuestmaster();
 
       // Excommunications and citizenships, granted by the leader

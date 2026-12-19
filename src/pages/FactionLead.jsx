@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { deleteDoc, doc, onSnapshot, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
-import { ArrowLeft, Check, Circle, Lock, Save } from 'lucide-react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { collection, deleteDoc, doc, onSnapshot, serverTimestamp, setDoc, updateDoc, writeBatch } from 'firebase/firestore';
+import { ArrowLeft, Check, Circle, Flag, Lock, Save } from 'lucide-react';
 import { db } from '../config/firebase';
 import { useAuth } from '../hooks/useAuth';
 import { useUsers } from '../hooks/useUsers';
@@ -18,6 +18,104 @@ const fromDraft = (field, value) =>
     : value.trim();
 
 const inputClass = 'w-full p-2 rounded-lg border border-[var(--color-warm-gray-300)] bg-white text-sm';
+
+// Ending a faction. It keeps its record, so its name lives on in quests and the Chronicle and
+// nobody inherits its members by founding another of the same name; its people return to the Common Folk.
+const Dissolve = ({ faction, user, isQuestmaster }) => {
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+  const [lastWords, setLastWords] = useState('');
+  const [typed, setTyped] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const dissolve = async () => {
+    setBusy(true);
+    try {
+      const batch = writeBatch(db);
+      batch.update(doc(db, 'factions', faction.id), {
+        dissolved: true,
+        dissolvedAt: serverTimestamp(),
+        dissolvedBy: user.uid,
+        // Only Questmasters may touch an election; an open one simply ends with the faction
+        ...(isQuestmaster && faction.electionStatus === 'open' ? { electionStatus: 'closed' } : {}),
+      });
+      if (isQuestmaster && faction.electionStatus === 'open') {
+        batch.set(doc(db, 'elections', faction.id), { status: 'closed', updatedAt: serverTimestamp() }, { merge: true });
+      }
+      const words = lastWords.trim();
+      batch.set(doc(collection(db, 'posts')), {
+        authorId: user.uid,
+        title: `🏳️ ${faction.name} has dissolved`,
+        content: `${faction.name} is no more. Its people return to the Common Folk.${words ? `\n\nIts last words: “${words}”` : ''}`,
+        media: [],
+        mapLocation: null,
+        isActivity: false,
+        scheduledAt: null,
+        attendees: [],
+        postType: 'chronicle',
+        createdAt: serverTimestamp(),
+        published: true,
+      });
+      await batch.commit();
+      navigate('/factions');
+    } catch (error) {
+      console.error('Error dissolving faction:', error);
+      alert(`The faction was not dissolved: ${error.message}`);
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section className="rounded-sm p-4 space-y-3 border border-black/60 bg-black/45 shadow-[inset_0_0_30px_rgba(0,0,0,0.6)] text-[var(--color-sand-light)]">
+      <h2 className="font-display text-xl flex items-center gap-2">
+        <Flag size={20} className="text-[var(--color-sunset-orange)]" /> Dissolve the faction
+      </h2>
+      <p className="text-sm opacity-85">
+        {faction.name} disappears from the factions, its members return to the Common Folk, and the Chronicle records its end.
+        {isQuestmaster ? ' A Questmaster can restore it later.' : ' Only a Questmaster can bring it back.'}
+      </p>
+      {!open ? (
+        <button onClick={() => setOpen(true)} className="iron-madder iron py-2 rounded-md font-medium">
+          Dissolve {faction.name}
+        </button>
+      ) : (
+        <div className="space-y-2">
+          <label className="block">
+            <span className="text-sm">Last words for the Chronicle (optional)</span>
+            <textarea
+              value={lastWords}
+              onChange={(e) => setLastWords(e.target.value)}
+              rows={2}
+              maxLength={500}
+              className="w-full p-2 rounded-lg bg-[var(--color-stone)] border border-[var(--color-stone-light)] text-sm"
+            />
+          </label>
+          <label className="block">
+            <span className="text-sm">Type the faction's name to confirm</span>
+            <input
+              value={typed}
+              onChange={(e) => setTyped(e.target.value)}
+              placeholder={faction.name}
+              className="w-full p-2 rounded-lg bg-[var(--color-stone)] border border-[var(--color-stone-light)] text-sm"
+            />
+          </label>
+          <div className="flex gap-2">
+            <button
+              onClick={dissolve}
+              disabled={busy || typed.trim().toLowerCase() !== faction.name.trim().toLowerCase()}
+              className="iron-madder iron py-2 rounded-md font-bold disabled:opacity-50"
+            >
+              {busy ? 'Dissolving…' : 'Dissolve it'}
+            </button>
+            <button onClick={() => setOpen(false)} disabled={busy} className="px-4 py-2 rounded-md text-sm underline">
+              Keep it
+            </button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+};
 
 // The leader dashboard: the guide's checklist, everything about the faction, and its members.
 const FactionLead = () => {
@@ -72,6 +170,14 @@ const FactionLead = () => {
 
   if (factionsLoading || (faction && !draft)) {
     return <div className="p-6 text-[var(--color-text-light)]">Loading…</div>;
+  }
+  if (faction?.dissolved) {
+    return (
+      <div className="max-w-2xl mx-auto p-6 space-y-3">
+        <p className="text-[var(--color-text-secondary)]">{faction.name} has dissolved. There is nothing left to lead.</p>
+        <Link to={`/factions/${factionId}`} className="underline text-[var(--color-clay)]">Back</Link>
+      </div>
+    );
   }
   if (!faction || !canLead) {
     return (
@@ -280,6 +386,8 @@ const FactionLead = () => {
           </ul>
         )}
       </section>
+
+      {faction.id !== COMMON_FOLK_ID && (isQuestmaster || !faction.isMain) && <Dissolve faction={faction} user={user} isQuestmaster={isQuestmaster} />}
 
       {/* Sticky save bar */}
       <div className="sticky bottom-3 z-20 pointer-events-none">

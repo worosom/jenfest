@@ -187,3 +187,22 @@ test('quests: withdrawing and striking', async () => {
   await assertFails(deleteDoc(doc(as('alice'), 'quests/done')));
   await assertSucceeds(deleteDoc(doc(as('qm'), 'quests/done')));
 });
+
+test('dissolving a faction', async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), 'factions/frogs'), { name: 'Frogs', isMain: false, leaderId: 'alice', createdBy: 'alice' });
+  });
+  const dissolve = (uid, id, extra = {}) =>
+    updateDoc(doc(as(uid), `factions/${id}`), { dissolved: true, dissolvedAt: serverTimestamp(), dissolvedBy: uid, ...extra });
+
+  await assertFails(dissolve('bob', 'frogs'));                       // not a stranger
+  await assertFails(dissolve('alice', 'frogs', { dissolvedBy: 'qm' }));
+  await assertFails(dissolve('alice', 'frogs', { motto: 'Ribbit' })); // only the dissolving itself
+  await assertFails(dissolve('leader', 'pirates'));                  // main factions: Questmasters only
+  await assertFails(updateDoc(doc(as('leader'), 'factions/pirates'), { motto: 'Yarr', dissolved: false }));
+  await assertSucceeds(dissolve('alice', 'frogs'));
+  await assertFails(updateDoc(doc(as('alice'), 'factions/frogs'), { motto: 'Back again' })); // no more edits
+  await assertFails(updateDoc(doc(as('alice'), 'factions/frogs'), { dissolved: false }));    // no restoring
+  await assertSucceeds(updateDoc(doc(as('qm'), 'factions/frogs'), { dissolved: false }));
+  await assertSucceeds(dissolve('qm', 'pirates'));
+});

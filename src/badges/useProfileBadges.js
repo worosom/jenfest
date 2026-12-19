@@ -106,7 +106,7 @@ export const useProfileBadges = (uid) => {
   }, [own, uid, countedSent, storedSent]);
 
   const factionId = profile?.factionId;
-  const pledged = factionId && factionId !== COMMON_FOLK_ID && getFaction?.(factionId);
+  const pledged = factionId && factionId !== COMMON_FOLK_ID && getFaction?.(factionId) && !getFaction(factionId).dissolved;
   const mine = counts.uid === uid ? counts : {};
   const stats = {
     ...mine,

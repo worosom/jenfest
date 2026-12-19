@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { doc, updateDoc } from 'firebase/firestore';
+import { formatDistanceToNow } from 'date-fns';
 import { ArrowLeft, Crown, Pencil } from 'lucide-react';
 import { db } from '../config/firebase';
 import { useAuth } from '../hooks/useAuth';
@@ -40,6 +41,43 @@ const FactionDetail = ({ onViewUserProfile }) => {
       <div className="max-w-2xl mx-auto p-6 space-y-3">
         <p className="text-[var(--color-text-secondary)]">No such faction is known to the Chronicler.</p>
         <Link to="/factions" className="underline text-[var(--color-clay)]">Back to the factions</Link>
+      </div>
+    );
+  }
+
+  if (faction.dissolved) {
+    const by = faction.dissolvedBy ? getUserById(faction.dissolvedBy)?.displayName : null;
+    const when = faction.dissolvedAt?.toDate ? formatDistanceToNow(faction.dissolvedAt.toDate(), { addSuffix: true }) : 'just now';
+    const restore = async () => {
+      if (!confirm(`Restore ${faction.name}? Everyone still pledged to it walks with it again.`)) return;
+      setBusy(true);
+      try {
+        await updateDoc(doc(db, 'factions', faction.id), { dissolved: false, dissolvedAt: null, dissolvedBy: null });
+      } catch (error) {
+        alert(`That didn't work: ${error.message}`);
+      } finally {
+        setBusy(false);
+      }
+    };
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-6 space-y-6">
+        <Link to="/factions" className="hit inline-flex items-center gap-1 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]">
+          <ArrowLeft size={16} /> All factions
+        </Link>
+        <div className="grayscale opacity-70">
+          <FactionBanner faction={faction} />
+        </div>
+        <div className="vellum rounded-sm p-4 space-y-3 shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)]">
+          <h1 className="font-display text-2xl">{faction.name} has dissolved</h1>
+          <p className="text-[var(--color-text-secondary)]">
+            It was dissolved {when}{by ? ` by ${by}` : ''}. Its people returned to the Common Folk.
+          </p>
+          {isQuestmaster && (
+            <button onClick={restore} disabled={busy} className="iron py-2 rounded-md font-medium disabled:opacity-60">
+              Restore {faction.name}
+            </button>
+          )}
+        </div>
       </div>
     );
   }

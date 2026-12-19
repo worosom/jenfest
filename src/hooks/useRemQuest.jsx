@@ -86,13 +86,17 @@ export const RemQuestProvider = ({ user, children }) => {
   }, []);
 
   const value = useMemo(() => {
-    const factionList = Object.values(factions).sort((a, b) => {
+    // A dissolved faction keeps its record (its name lives on in quests and the Chronicle, and its
+    // id is never reused), but it leaves every list and its people return to the Common Folk.
+    const byStanding = Object.values(factions).sort((a, b) => {
       // Main factions first, in the order the guide lists them; founded factions after, oldest first
       const ia = MAIN_FACTIONS.findIndex((m) => m.id === a.id);
       const ib = MAIN_FACTIONS.findIndex((m) => m.id === b.id);
       if (ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
       return (a.createdAt?.toMillis?.() || 0) - (b.createdAt?.toMillis?.() || 0);
     });
+    const factionList = byStanding.filter((f) => !f.dissolved);
+    const dissolvedList = byStanding.filter((f) => f.dissolved);
 
     const isBanned = (factionId, uid) => banned.has(`${factionId}:${uid}`);
     const isCitizen = (factionId, uid) => citizens.has(`${factionId}:${uid}`);
@@ -100,7 +104,7 @@ export const RemQuestProvider = ({ user, children }) => {
     // A participant's faction as everyone else sees it: their pledge, unless they were
     // excommunicated or the faction no longer exists. Everyone else is Common Folk.
     const effectiveFactionId = (uid, pledgedFactionId) => {
-      if (!pledgedFactionId || !factions[pledgedFactionId] || isBanned(pledgedFactionId, uid)) {
+      if (!pledgedFactionId || !factions[pledgedFactionId] || factions[pledgedFactionId].dissolved || isBanned(pledgedFactionId, uid)) {
         return COMMON_FOLK_ID;
       }
       return pledgedFactionId;
@@ -112,6 +116,7 @@ export const RemQuestProvider = ({ user, children }) => {
       jenbucksBurned: world.jenbucksBurned === true,
       factions,
       factionList,
+      dissolvedList,
       factionsLoading,
       getFaction: (id) => factions[id] || null,
       isBanned,

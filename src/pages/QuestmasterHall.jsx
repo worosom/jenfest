@@ -23,7 +23,7 @@ In that fire, someting ancient shifted. A rift opened—not forward, but backwar
 const QuestmasterHall = () => {
   const { user } = useAuth();
   const { users, getUserById } = useUsers();
-  const { isQuestmaster, factions, factionList, world, jenbucksBurned } = useRemQuest();
+  const { isQuestmaster, factions, factionList, dissolvedList, world, jenbucksBurned } = useRemQuest();
   const [roles, setRoles] = useState([]);
   const [appointee, setAppointee] = useState('');
   const [burnWord, setBurnWord] = useState('');
@@ -212,7 +212,19 @@ const QuestmasterHall = () => {
             );
           })}
         </ul>
-        <p className="text-xs text-[var(--color-text-light)]">Call, close and decide elections from each faction's page.</p>
+        {dissolvedList.length > 0 && (
+          <p className="text-sm text-[var(--color-text-secondary)]">
+            Dissolved:{' '}
+            {dissolvedList.map((f, i) => (
+              <span key={f.id}>
+                {i > 0 && ', '}
+                <Link to={`/factions/${f.id}`} className="underline">{f.emoji} {f.name}</Link>
+              </span>
+            ))}
+            . Restore one from its page.
+          </p>
+        )}
+        <p className="text-xs text-[var(--color-text-light)]">Call, close and decide elections from each faction's page. Dissolve one from its leader dashboard.</p>
       </section>
 
       {/* The Burning */}
