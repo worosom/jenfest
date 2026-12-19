@@ -127,11 +127,32 @@ if (scenario === 'gathered') {
   batch.update(db.doc('factions/pirates'), { electionStatus: 'open' });
   batch.set(db.doc('elections/pirates/candidates/dev-rusty'), { pitch: 'Catching fish is what I do.', createdAt: now });
   batch.set(db.doc('elections/pirates/votes/dev-scott'), { candidateId: 'dev-rusty', createdAt: now });
+
+  // Quests: Scott has three confirmed (a Questling), one waits on Hannah, one on the Questmasters
+  const ago = (minutes) => admin.firestore.Timestamp.fromMillis(Date.now() - minutes * 60_000);
+  const quests = [
+    { id: 'firewood', userId: 'dev-scott', title: 'Bring us firewood', giverFactionId: 'unstable', status: 'confirmed', decidedBy: 'dev-hannah', at: 300 },
+    { id: 'drink', userId: 'dev-scott', title: 'Share a drink with a Pirate', giverFactionId: 'unstable', status: 'confirmed', decidedBy: 'dev-hannah', at: 200, honour: 'Friend of the Unstable' },
+    { id: 'signatures', userId: 'dev-scott', title: 'Obtain the signatures of three faction leaders', giverFactionId: null, status: 'confirmed', decidedBy: 'dev-alex', at: 100, story: 'Hannah signed in crab.' },
+    { id: 'pond', userId: 'dev-rusty', title: 'Ask the Wizard why the pond is angry', giverFactionId: 'unstable', status: 'pending', at: 40, story: 'He said it remembers.' },
+    { id: 'flower', userId: 'dev-alexis', title: 'Retrieve a Garden Flower', giverFactionId: null, status: 'pending', at: 15 },
+  ];
+  quests.forEach(({ id, at, ...q }) =>
+    batch.set(db.doc(`quests/seed-${id}`), {
+      story: '',
+      photoURL: null,
+      honour: null,
+      decidedBy: null,
+      ...q,
+      createdAt: ago(at + 30),
+      decidedAt: q.status === 'pending' ? null : ago(at),
+    }),
+  );
 }
 
 await batch.commit();
 
 console.log(`🌱 Seeded "${scenario}": ${PERSONAS.length} participants, Alex is Questmaster, ${posts.length} posts`);
-if (scenario === 'gathered') console.log('   + 8 factions, pledges, Hannah leads the Unstable, Pirates election open');
+if (scenario === 'gathered') console.log('   + 8 factions, pledges, Hannah leads the Unstable, Pirates election open, quests');
 console.log('   Open http://localhost:5173 and use the 🧪 button to switch participants.');
 process.exit(0);

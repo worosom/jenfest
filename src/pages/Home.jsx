@@ -23,6 +23,7 @@ import {
   Shield,
   Crown,
   Feather,
+  ScrollText,
 } from "lucide-react";
 import MapView from "./MapView";
 import Feed from "./Feed";
@@ -39,6 +40,8 @@ import FactionDetail from "./FactionDetail";
 import FactionLead from "./FactionLead";
 import FoundFaction from "./FoundFaction";
 import QuestmasterHall from "./QuestmasterHall";
+import Quests from "./Quests";
+import { useQuests } from "../hooks/useQuests";
 import TheBurning from "../components/TheBurning";
 import BadgeUnlocks from "../badges/BadgeUnlocks";
 import { useRemQuest } from "../hooks/useRemQuest";
@@ -54,6 +57,7 @@ const Home = () => {
   const unreadCount = useUnreadMessages();
   const { balance, burned } = useJENbucks();
   const { isQuestmaster } = useRemQuest();
+  const { toConfirm } = useQuests();
   const navigate = useNavigate();
   const location = useLocation();
   const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
@@ -106,6 +110,7 @@ const Home = () => {
   const hideCreatePost =
     location.pathname === "/factions/new" ||
     location.pathname === "/questmaster" ||
+    location.pathname === "/quests" ||
     location.pathname.endsWith("/lead");
 
   const isLegalPage =
@@ -317,6 +322,7 @@ const Home = () => {
             element={<FactionDetail onViewUserProfile={handleViewUserProfile} />}
           />
           <Route path="/factions/:factionId/lead" element={<FactionLead />} />
+          <Route path="/quests" element={<Quests onSignIn={() => setIsLoginModalOpen(true)} />} />
           <Route path="/questmaster" element={<QuestmasterHall />} />
           <Route path="/admin" element={<QuestmasterHall />} />
         </Routes>
@@ -395,6 +401,13 @@ const Home = () => {
                 active={location.pathname === "/schedule"}
               />
               <NavButton
+                to="/quests"
+                icon={<ScrollText size={24} />}
+                label="Quests"
+                active={location.pathname === "/quests"}
+                count={toConfirm.length}
+              />
+              <NavButton
                 to="/factions"
                 icon={<Shield size={24} />}
                 label="Factions"
@@ -450,7 +463,7 @@ const Home = () => {
   );
 };
 
-const NavButton = ({ to, onClick, icon, label, active }) => {
+const NavButton = ({ to, onClick, icon, label, active, count = 0 }) => {
   if (onClick) {
     return (
       <button
@@ -462,7 +475,7 @@ const NavButton = ({ to, onClick, icon, label, active }) => {
         }`}
       >
         {icon}
-        <span className="text-[11px] min-[360px]:text-xs font-medium leading-tight truncate max-w-full">{label}</span>
+        <span className="text-[11px] tracking-[-0.02em] min-[400px]:tracking-normal min-[400px]:text-xs font-medium leading-tight truncate max-w-full">{label}</span>
       </button>
     );
   }
@@ -475,9 +488,17 @@ const NavButton = ({ to, onClick, icon, label, active }) => {
           ? "brass"
           : "text-[var(--color-sand)] hover:text-[var(--color-sand-light)] hover:bg-black/25"
       }`}
+      aria-label={count ? `${label}, ${count} waiting on you` : undefined}
     >
-      {icon}
-      <span className="text-[11px] min-[360px]:text-xs font-medium leading-tight truncate max-w-full">{label}</span>
+      <span className="relative">
+        {icon}
+        {count > 0 && (
+          <span className="absolute -top-1.5 -right-2.5 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-[var(--color-sunset-red)] text-white text-[10px] font-bold leading-[1.1rem] text-center shadow">
+            {count > 9 ? '9+' : count}
+          </span>
+        )}
+      </span>
+      <span className="text-[11px] tracking-[-0.02em] min-[400px]:tracking-normal min-[400px]:text-xs font-medium leading-tight truncate max-w-full">{label}</span>
     </Link>
   );
 };

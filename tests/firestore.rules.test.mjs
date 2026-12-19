@@ -137,3 +137,53 @@ test('direct messages are readable only by their sender and recipient', async ()
   await assertSucceeds(getCountFromServer(query(collection(as('alice'), 'messages'), where('senderId', '==', 'alice'))));
   await assertFails(getCountFromServer(query(collection(as('carol'), 'messages'), where('senderId', '==', 'alice'))));
 });
+
+test('quests: submitting', async () => {
+  const quest = (extra = {}) => ({ userId: 'alice', title: 'Bring us firewood', story: 'Two armfuls.', giverFactionId: 'pirates', status: 'pending', createdAt: serverTimestamp(), ...extra });
+  await assertSucceeds(setDoc(doc(as('alice'), 'quests/q1'), quest()));
+  await assertSucceeds(setDoc(doc(as('alice'), 'quests/q2'), quest({ giverFactionId: null, photoURL: 'https://x/y.jpg' })));
+  await assertFails(setDoc(doc(as(null), 'quests/q3'), quest()));
+  await assertFails(setDoc(doc(as('alice'), 'quests/q3'), quest({ userId: 'bob' })));
+  await assertFails(setDoc(doc(as('alice'), 'quests/q3'), quest({ status: 'confirmed' })));
+  await assertFails(setDoc(doc(as('alice'), 'quests/q3'), quest({ honour: 'Friend of the Pirates' })));
+  await assertFails(setDoc(doc(as('alice'), 'quests/q3'), quest({ title: '' })));
+  await assertFails(setDoc(doc(as('alice'), 'quests/q3'), quest({ giverFactionId: 'nobody' })));
+  await assertSucceeds(getDocs(collection(as(null), 'quests')));
+});
+
+test('quests: the quest-giver confirms', async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    const db = ctx.firestore();
+    await setDoc(doc(db, 'quests/p'), { userId: 'alice', title: 'Share a drink with a Pirate', giverFactionId: 'pirates', status: 'pending' });
+    await setDoc(doc(db, 'quests/qm'), { userId: 'alice', title: 'Ask the Wizard why the pond is angry', giverFactionId: null, status: 'pending' });
+    await setDoc(doc(db, 'quests/own'), { userId: 'leader', title: 'Mine', giverFactionId: 'pirates', status: 'pending' });
+  });
+  const decide = (uid, id, extra = {}) =>
+    updateDoc(doc(as(uid), `quests/${id}`), { status: 'confirmed', decidedBy: uid, decidedAt: serverTimestamp(), ...extra });
+
+  await assertFails(decide('alice', 'p'));            // not yourself
+  await assertFails(decide('bob', 'p'));              // not a stranger
+  await assertFails(decide('leader', 'qm'));          // a leader only confirms their faction's quests
+  await assertFails(decide('leader', 'own'));         // nobody confirms their own
+  await assertFails(decide('leader', 'p', { decidedBy: 'qm' }));
+  await assertFails(decide('leader', 'p', { title: 'Something grander' }));
+  await assertSucceeds(decide('leader', 'p', { honour: 'Friend of the Pirates' }));
+  await assertFails(updateDoc(doc(as('leader'), 'quests/p'), { status: 'declined', decidedBy: 'leader' })); // decided once
+  await assertSucceeds(updateDoc(doc(as('qm'), 'quests/p'), { status: 'declined', decidedBy: 'qm' }));      // Questmasters overturn
+  await assertSucceeds(decide('qm', 'qm'));
+  await assertSucceeds(decide('qm', 'own'));
+});
+
+test('quests: withdrawing and striking', async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    const db = ctx.firestore();
+    await setDoc(doc(db, 'quests/pending'), { userId: 'alice', title: 'a', status: 'pending' });
+    await setDoc(doc(db, 'quests/done'), { userId: 'alice', title: 'b', status: 'confirmed' });
+    await setDoc(doc(db, 'quests/back'), { userId: 'alice', title: 'c', status: 'declined' });
+  });
+  await assertFails(deleteDoc(doc(as('bob'), 'quests/pending')));
+  await assertSucceeds(deleteDoc(doc(as('alice'), 'quests/pending')));
+  await assertSucceeds(deleteDoc(doc(as('alice'), 'quests/back')));
+  await assertFails(deleteDoc(doc(as('alice'), 'quests/done')));
+  await assertSucceeds(deleteDoc(doc(as('qm'), 'quests/done')));
+});

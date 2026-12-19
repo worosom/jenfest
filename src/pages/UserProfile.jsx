@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import FactionBadge from "../components/FactionBadge";
 import ProfileBadges from "../badges/ProfileBadges";
+import QuestRank from "../components/QuestRank";
 import ProfilePicture from "../components/ProfilePicture";
 import Post from "../components/Post";
 import ConversationModal from "../components/ConversationModal";
@@ -118,6 +119,9 @@ const UserProfile = ({ onBack, onNavigateToMap }) => {
             <div className="my-1 flex flex-wrap items-center gap-x-3 gap-y-2">
               <FactionBadge uid={userId} />
               <ProfileBadges uid={userId} name={userData?.displayName} />
+            </div>
+            <div className="mb-1">
+              <QuestRank uid={userId} />
             </div>
             {userData?.bio && (
               <p className="text-[var(--color-text-secondary)] mb-1">

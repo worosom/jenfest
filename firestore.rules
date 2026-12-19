@@ -181,6 +181,42 @@ service cloud.firestore {
       allow read, write: if isQuestmaster() || isLeaderOf(factionId);
     }
 
+    // Quests people say they completed. The quest-giver confirms: the leader of the faction
+    // that gave it, or any Questmaster. Nobody confirms their own. Reading is public (above).
+    function optionalText(d, key, max) {
+      return !(key in d) || d[key] == null || (d[key] is string && d[key].size() <= max);
+    }
+
+    match /quests/{questId} {
+      allow create: if signedIn()
+                    && request.resource.data.keys().hasOnly(['userId', 'title', 'story', 'giverFactionId', 'photoURL', 'status', 'createdAt'])
+                    && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.status == 'pending'
+                    && request.resource.data.title is string
+                    && request.resource.data.title.size() > 0
+                    && request.resource.data.title.size() <= 200
+                    && optionalText(request.resource.data, 'story', 2000)
+                    && optionalText(request.resource.data, 'photoURL', 1000)
+                    && (request.resource.data.get('giverFactionId', null) == null
+                        || exists(docPath('factions', request.resource.data.giverFactionId)));
+
+      // Leaders decide once; Questmasters may also overturn a decision
+      allow update: if signedIn()
+                    && resource.data.userId != request.auth.uid
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'decidedBy', 'decidedAt', 'honour'])
+                    && request.resource.data.status in ['confirmed', 'declined']
+                    && request.resource.data.decidedBy == request.auth.uid
+                    && optionalText(request.resource.data, 'honour', 80)
+                    && (isQuestmaster()
+                        || (resource.data.status == 'pending'
+                            && resource.data.get('giverFactionId', null) != null
+                            && isLeaderOf(resource.data.giverFactionId)));
+
+      // Withdraw your own before it is confirmed; Questmasters strike any from the log
+      allow delete: if isQuestmaster()
+                    || (signedIn() && resource.data.userId == request.auth.uid && resource.data.status != 'confirmed');
+    }
+
     // Leader elections: everyone may apply and vote while open; votes advise, Questmasters decide
     match /elections/{factionId} {
       allow write: if isQuestmaster();

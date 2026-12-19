@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from './hooks/useAuth';
 import { UsersProvider } from './hooks/useUsers';
 import { JENbucksProvider } from './hooks/useJENbucks';
 import { RemQuestProvider } from './hooks/useRemQuest';
+import { QuestsProvider } from './hooks/useQuests';
 import ErrorBoundary from './components/ErrorBoundary';
 import Home from './pages/Home';
 import { USE_EMULATORS } from './config/firebase';
@@ -69,9 +70,11 @@ function JENbucksWrapper({ children }) {
   const { user } = useAuth();
   return (
     <RemQuestProvider user={user}>
-      <JENbucksProvider user={user}>
-        {children}
-      </JENbucksProvider>
+      <QuestsProvider user={user}>
+        <JENbucksProvider user={user}>
+          {children}
+        </JENbucksProvider>
+      </QuestsProvider>
     </RemQuestProvider>
   );
 }

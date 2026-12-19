@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { doc, updateDoc, collection, query, where, orderBy, onSnapshot, deleteDoc, getDocs } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL, listAll, deleteObject } from 'firebase/storage';
 import { db, storage } from '../config/firebase';
@@ -9,6 +9,7 @@ import { MapPin, Save, Camera, Loader2, FileText, AlertTriangle, Trash2, Calenda
 import GoogleMapComponent from '../components/Map/GoogleMapComponent';
 import FactionBadge from "../components/FactionBadge";
 import ProfileBadges from "../badges/ProfileBadges";
+import QuestRank from "../components/QuestRank";
 import ProfilePicture from '../components/ProfilePicture';
 import Post from '../components/Post';
 
@@ -303,6 +304,9 @@ const Profile = ({ onNavigateToMap }) => {
               <FactionBadge uid={user?.uid} />
               <ProfileBadges uid={user?.uid} name={displayName} />
             </div>
+            <Link to="/quests" className="hit mt-2 inline-block">
+              <QuestRank uid={user?.uid} />
+            </Link>
           </div>
         </div>
 

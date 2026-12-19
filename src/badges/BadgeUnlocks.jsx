@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { animate, createScope, createTimeline, splitText, stagger, utils } from 'animejs';
 import { useAuth } from '../hooks/useAuth';
 import { useProfileBadges } from './useProfileBadges';
+import { useQuests } from '../hooks/useQuests';
 import { RANK, markSeen, readSeen, subscribeSeen, writeSeen } from './seen';
 
 const SPARKS = 16;
@@ -101,7 +102,7 @@ const Ceremony = ({ item, onDone }) => {
       ref={root}
       role="dialog"
       aria-modal="true"
-      aria-label={`Badge earned: ${item.current.name}`}
+      aria-label={`${item.kicker || 'Badge earned'}: ${item.current.name}`}
       data-ceremony
       className="fixed inset-0 z-[120] flex flex-col items-center justify-center px-6 text-center select-none overflow-hidden"
       onClick={skip}
@@ -126,7 +127,7 @@ const Ceremony = ({ item, onDone }) => {
       </div>
 
       <div className="relative mt-6 max-w-sm">
-        <p className="bc-kicker text-sm tracking-wide text-[#e9d9b4]">{gold ? 'Gold leaf earned' : 'Badge earned'}</p>
+        <p className="bc-kicker text-sm tracking-wide text-[#e9d9b4]">{item.kicker || (gold ? 'Gold leaf earned' : 'Badge earned')}</p>
         <h2 className="bc-name font-display text-[2.4rem] leading-tight mt-1 text-[#f3dfa6]">{item.current.name}</h2>
         <p className="bc-text mt-2 text-[#ece2c9]">{item.current.text}</p>
         <button
@@ -151,7 +152,10 @@ const isBusy = () => !!document.querySelector('.fixed.inset-0:not([data-ceremony
 const BadgeUnlocks = () => {
   const { user } = useAuth();
   const uid = user?.uid;
-  const { levels, ready } = useProfileBadges(uid);
+  const { levels, ready: badgesReady } = useProfileBadges(uid);
+  const { rankOf, loading: questsLoading } = useQuests();
+  const ready = badgesReady && !questsLoading;
+  const { rank, level: rankLevel } = rankOf(uid);
   const seen = useSyncExternalStore(subscribeSeen, () => readSeen(uid));
   const [busy, setBusy] = useState(true);
 
@@ -172,11 +176,21 @@ const BadgeUnlocks = () => {
   useEffect(() => {
     if (!uid || !ready || seen) return;
     const baseline = Object.fromEntries(earned.filter((l) => l.badge.id !== 'jentrified').map((l) => [l.badge.id, l.level]));
-    writeSeen(uid, baseline);
+    writeSeen(uid, { ...baseline, rank: rankLevel });
   });
 
   if (!uid || !ready || !seen || busy) return null;
   const pending = earned.filter((l) => (RANK[seen[l.badge.id]] || 0) < RANK[l.level]);
+  // A rank risen since last shown (devices from before ranks existed start from the first)
+  if (!pending.length && rankLevel > (seen.rank || 1)) {
+    return (
+      <Ceremony
+        key={`rank-${rankLevel}`}
+        item={{ badge: { sigil: rank.sigil }, level: 'gold', kicker: `You rose to level ${rankLevel}`, current: rank }}
+        onDone={() => writeSeen(uid, { ...(readSeen(uid) || {}), rank: rankLevel })}
+      />
+    );
+  }
   if (!pending.length) return null;
   const next = pending.sort((a, b) => RANK[a.level] - RANK[b.level])[0];
 
