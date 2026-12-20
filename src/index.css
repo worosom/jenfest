@@ -165,6 +165,17 @@
   background-size: auto, auto, cover;
   background-position: center;
 }
+/* Vellum that scrolls inside itself: the sheet moves with the writing, not behind it.
+   The texture tiles at a fixed size, since stretching one image over a long sheet blurs it */
+.vellum.overflow-y-auto {
+  background-image:
+    linear-gradient(rgba(238, 228, 204, 0.5), rgba(238, 228, 204, 0.5)),
+    url(/textures/vellum.webp);
+  background-size: auto, 640px auto;
+  background-position: 0 0;
+  background-repeat: repeat;
+  background-attachment: local;
+}
 
 /* Structure & navigation */
 .wood {

@@ -132,7 +132,7 @@ const HelpModal = ({ isOpen, onClose }) => {
 
           {/* Core Guidelines */}
           <div className="ornament-top">
-            <h2 className="text-2xl font-bold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
+            <h2 className="font-heading text-2xl text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
               <Sparkles size={28} className="text-[var(--color-clay)]" />
               Core Guidelines
             </h2>
@@ -186,7 +186,7 @@ const HelpModal = ({ isOpen, onClose }) => {
 
           {/* How to Get There */}
           <div className="ornament-top">
-            <h2 className="text-2xl font-bold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
+            <h2 className="font-heading text-2xl text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
               <MapPin size={28} className="text-[var(--color-sunset-orange)]" />
               How to Get There
             </h2>
@@ -214,7 +214,7 @@ const HelpModal = ({ isOpen, onClose }) => {
 
           {/* App Features */}
           <div className="ornament-top">
-            <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-4">
+            <h2 className="font-heading text-2xl text-[var(--color-text-primary)] mb-4">
               How to Use This App
             </h2>
 
