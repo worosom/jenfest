@@ -9,7 +9,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useUsers } from '../hooks/useUsers';
 import { useRemQuest } from '../hooks/useRemQuest';
 import { useQuests } from '../hooks/useQuests';
-import { Ribbon } from '../components/Heraldry';
+import { Ribbon, WaxSeal } from '../components/Heraldry';
 import ProfilePicture from '../components/ProfilePicture';
 import QuestRank from '../components/QuestRank';
 
@@ -47,6 +47,19 @@ const shrink = (file, max = 1280) =>
 const FactionName = ({ faction }) => (
   <span className="whitespace-nowrap">
     {faction.emoji} {faction.name}
+  </span>
+);
+
+// The seal a confirmed quest is pressed with: the giving faction's colour and emblem,
+// or the Questmasters' key
+const QuestSeal = ({ faction, size }) => (
+  <span className="pressed inline-flex flex-shrink-0">
+    <WaxSeal
+      color={faction?.color || '#9b2d20'}
+      emblem={faction?.emoji || '🗝️'}
+      size={size}
+      title={`Confirmed for ${faction ? faction.name : 'the Questmasters'}`}
+    />
   </span>
 );
 
@@ -276,7 +289,7 @@ const ToConfirm = ({ quest, user }) => {
 const MyQuest = ({ quest }) => {
   const giverOf = useGiver();
   const { getUserById } = useUsers();
-  const { waitingOn, name } = giverOf(quest);
+  const { waitingOn, name, faction } = giverOf(quest);
   const decider = quest.decidedBy ? getUserById(quest.decidedBy)?.displayName || 'a Questmaster' : null;
 
   const withdraw = async () => {
@@ -290,12 +303,13 @@ const MyQuest = ({ quest }) => {
 
   return (
     <li className="py-3 first:pt-2 last:pb-0 flex gap-3">
-      <span
-        className={`badge-seal badge-seal-md ${quest.status === 'confirmed' ? 'gilt' : quest.status === 'pending' ? 'badge-seal-empty' : 'wax-seal'}`}
-        aria-hidden="true"
-      >
-        {quest.status === 'confirmed' ? '✓' : quest.status === 'pending' ? '⏳' : '↩'}
-      </span>
+      {quest.status === 'confirmed' ? (
+        <QuestSeal faction={faction} size={40} />
+      ) : (
+        <span className="badge-seal badge-seal-md badge-seal-empty" aria-hidden="true">
+          {quest.status === 'pending' ? '⏳' : '↩'}
+        </span>
+      )}
       <div className="min-w-0 flex-1">
         <p className="font-bold leading-snug">{quest.title}</p>
         <p className="text-sm text-[var(--color-text-secondary)] mt-0.5">
@@ -363,7 +377,7 @@ const Quests = ({ onSignIn }) => {
                   ? 'Quests sent to the Questmasters, and to any faction. Confirm what you know was done.'
                   : 'Quests people say they completed for your faction.'}
               </p>
-              <ul className="divide-y divide-[var(--color-warm-gray-300)]">
+              <ul className="ink-divide">
                 {toConfirm.map((q) => (
                   <ToConfirm key={q.id} quest={q} user={user} />
                 ))}
@@ -376,7 +390,7 @@ const Quests = ({ onSignIn }) => {
           {mine.length > 0 && (
             <section className={card}>
               <h2 className={`${h2} mb-1`}>Your quests</h2>
-              <ul className="divide-y divide-[var(--color-warm-gray-300)]">
+              <ul className="ink-divide">
                 {mine.map((q) => (
                   <MyQuest key={q.id} quest={q} />
                 ))}
@@ -393,7 +407,7 @@ const Quests = ({ onSignIn }) => {
         ) : recent.length === 0 ? (
           <p className="text-center text-[var(--color-text-secondary)]">No quests confirmed yet. Find a faction leader and ask for one.</p>
         ) : (
-          <ul className={`${card} divide-y divide-[var(--color-warm-gray-300)]`}>
+          <ul className={`${card} ink-divide`}>
             {recent.slice(0, 30).map((q) => {
               const { faction } = giverOf(q);
               return (
@@ -402,9 +416,14 @@ const Quests = ({ onSignIn }) => {
                     <Person uid={q.userId} />
                     <span className={`${meta} flex-shrink-0`}>{ago(q.decidedAt)}</span>
                   </div>
-                  <p className="font-bold text-lg leading-snug mt-2">{q.title}</p>
-                  {faction && <p className={meta}>For <FactionName faction={faction} /></p>}
-                  {q.honour && <p className="text-sm mt-1">Now known as <span className="italic font-medium">{q.honour}</span></p>}
+                  <div className="flex items-start gap-3 mt-2">
+                    <div className="min-w-0 flex-1">
+                      <p className="font-bold text-lg leading-snug">{q.title}</p>
+                      {faction && <p className={meta}>For <FactionName faction={faction} /></p>}
+                      {q.honour && <p className="text-sm mt-1">Now known as <span className="italic font-medium">{q.honour}</span></p>}
+                    </div>
+                    <QuestSeal faction={faction} size={44} />
+                  </div>
                   {q.story && <p className="text-[var(--color-text-secondary)] mt-1.5 whitespace-pre-line line-clamp-3">{q.story}</p>}
                   <QuestPhoto url={q.photoURL} />
                   {isQuestmaster && (

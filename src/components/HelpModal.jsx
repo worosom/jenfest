@@ -65,7 +65,9 @@ const HelpModal = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 bg-black/75 flex items-center justify-center z-50 p-4">
-      <div className="vellum relative rounded-sm max-w-2xl w-full max-h-[90dvh] overflow-y-auto shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+      <div className="max-w-2xl w-full flex flex-col drop-shadow-[0_20px_30px_rgba(0,0,0,0.7)]">
+      <div className="scroll-roll" aria-hidden="true" />
+      <div className="scroll-sheet vellum relative overflow-y-auto">
         {/* The Chronicles tapestry */}
         <div className="relative">
           <img
@@ -129,7 +131,7 @@ const HelpModal = ({ isOpen, onClose }) => {
           </div>
 
           {/* Core Guidelines */}
-          <div className="border-t border-[var(--color-warm-gray-300)] pt-6">
+          <div className="ornament-top">
             <h2 className="text-2xl font-bold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
               <Sparkles size={28} className="text-[var(--color-clay)]" />
               Core Guidelines
@@ -183,7 +185,7 @@ const HelpModal = ({ isOpen, onClose }) => {
           </div>
 
           {/* How to Get There */}
-          <div className="border-t border-[var(--color-warm-gray-300)] pt-6">
+          <div className="ornament-top">
             <h2 className="text-2xl font-bold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
               <MapPin size={28} className="text-[var(--color-sunset-orange)]" />
               How to Get There
@@ -211,7 +213,7 @@ const HelpModal = ({ isOpen, onClose }) => {
           </div>
 
           {/* App Features */}
-          <div className="border-t border-[var(--color-warm-gray-300)] pt-6">
+          <div className="ornament-top">
             <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-4">
               How to Use This App
             </h2>
@@ -323,8 +325,8 @@ const HelpModal = ({ isOpen, onClose }) => {
           </div>
 
           {/* Add to Home Screen Instructions */}
-          <div className="border-t border-[var(--color-warm-gray-300)] pt-6">
-            <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
+          <div className="ornament-top">
+            <h2 className="font-heading text-xl text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
               <Smartphone size={24} className="text-[var(--color-clay)]" />
               Add to Home Screen
             </h2>
@@ -379,6 +381,8 @@ const HelpModal = ({ isOpen, onClose }) => {
             <Link to="/cookies" onClick={onClose} className="hit underline">Cookies</Link>
           </div>
         </div>
+      </div>
+      <div className="scroll-roll" aria-hidden="true" />
       </div>
     </div>
   );
