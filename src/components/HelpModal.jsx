@@ -94,7 +94,7 @@ const HelpModal = ({ isOpen, onClose }) => {
               <h2 className="font-heading text-2xl text-[var(--color-text-primary)]">
                 A Beginner's Guide
               </h2>
-              <p className="text-[var(--color-text-secondary)] mt-1">
+              <p className="drop-cap text-[var(--color-text-secondary)] mt-2">
                 RemQuest is a living game happening throughout RemFest. There is
                 no single goal, no correct way to play, and you do not need to
                 understand everything. Explore. Participate. Make things happen.
@@ -112,7 +112,7 @@ const HelpModal = ({ isOpen, onClose }) => {
               </div>
               );
             })}
-            <div className="vellum rounded-lg p-4 space-y-1">
+            <div className="vellum flourished rounded-sm px-6 py-5 space-y-1 text-center">
               <h3 className="font-heading text-lg text-[var(--color-text-primary)]">
                 The Most Important Rule
               </h3>

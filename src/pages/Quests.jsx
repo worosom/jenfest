@@ -351,7 +351,7 @@ const Quests = ({ onSignIn }) => {
         </div>
       ) : (
         <>
-          <section className={card} aria-label="Your rank">
+          <section className={`${card} flourished !px-6 !py-5`} aria-label="Your rank">
             <QuestRank uid={user.uid} full own />
           </section>
 

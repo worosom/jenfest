@@ -117,8 +117,8 @@ const FactionDetail = ({ onViewUserProfile }) => {
       <header className="space-y-5">
         <h1 className="sr-only">{faction.name}</h1>
         <FactionBanner faction={faction} />
-        <div className="vellum nailed rounded-sm px-4 pt-7 pb-4 space-y-3 shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)]">
-          <p className="text-[var(--color-text-secondary)]">{faction.description}</p>
+        <div className="vellum nailed flourished rounded-sm px-5 pt-8 pb-5 space-y-3 shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)]">
+          <p className="drop-cap text-[var(--color-text-secondary)]">{faction.description}</p>
           <div className="flex items-center gap-2 text-sm">
             <Crown size={16} className="text-[var(--color-sunset-orange)]" />
             {leader ? (

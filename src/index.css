@@ -265,6 +265,37 @@
   z-index: 1;
 }
 
+/* Ink flourishes in a card's four corners, for the few cards that matter most.
+   Drawn over the vellum, under the text, and never in the way of a tap */
+.flourished {
+  position: relative;
+}
+.flourished::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  pointer-events: none;
+  opacity: 0.75;
+  background:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><g fill='none' stroke='%23704a1c' stroke-width='1.3' stroke-linecap='round'><path d='M3 37V11Q3 3 11 3H37'/><path d='M8 22V13Q8 8 13 8H22'/><path d='M13 13c5 0 8 3 7 7-1 3-5 3-6 1s1-4 3-2'/></g><g fill='%23704a1c'><path d='M3 37l2 3-2 3-2-3z'/><path d='M37 3l3 2 3-2-3-2z'/></g></svg>") top left / 34px no-repeat,
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><g transform='translate(44 0) scale(-1 1)'><g fill='none' stroke='%23704a1c' stroke-width='1.3' stroke-linecap='round'><path d='M3 37V11Q3 3 11 3H37'/><path d='M8 22V13Q8 8 13 8H22'/><path d='M13 13c5 0 8 3 7 7-1 3-5 3-6 1s1-4 3-2'/></g><g fill='%23704a1c'><path d='M3 37l2 3-2 3-2-3z'/><path d='M37 3l3 2 3-2-3-2z'/></g></g></svg>") top right / 34px no-repeat,
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><g transform='translate(0 44) scale(1 -1)'><g fill='none' stroke='%23704a1c' stroke-width='1.3' stroke-linecap='round'><path d='M3 37V11Q3 3 11 3H37'/><path d='M8 22V13Q8 8 13 8H22'/><path d='M13 13c5 0 8 3 7 7-1 3-5 3-6 1s1-4 3-2'/></g><g fill='%23704a1c'><path d='M3 37l2 3-2 3-2-3z'/><path d='M37 3l3 2 3-2-3-2z'/></g></g></svg>") bottom left / 34px no-repeat,
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><g transform='translate(44 44) scale(-1 -1)'><g fill='none' stroke='%23704a1c' stroke-width='1.3' stroke-linecap='round'><path d='M3 37V11Q3 3 11 3H37'/><path d='M8 22V13Q8 8 13 8H22'/><path d='M13 13c5 0 8 3 7 7-1 3-5 3-6 1s1-4 3-2'/></g><g fill='%23704a1c'><path d='M3 37l2 3-2 3-2-3z'/><path d='M37 3l3 2 3-2-3-2z'/></g></g></svg>") bottom right / 34px no-repeat;
+}
+
+/* An illuminated initial: the first letter in blackletter, in madder with a gilt edge */
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-synthesis: none;
+  font-size: 3.5em;
+  font-size-adjust: none;
+  line-height: 0.82;
+  margin: 0.06em 0.1em 0 0;
+  color: var(--color-sunset-red);
+  text-shadow: 0.02em 0.03em 0 #c9a24a;
+}
+
 /* A ribbon banner, as on the tapestry: swallowtail ends */
 .ribbon {
   --tail: 0.75em;
