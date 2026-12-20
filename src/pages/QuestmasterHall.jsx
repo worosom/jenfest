@@ -11,7 +11,7 @@ import ProfilePicture from '../components/ProfilePicture';
 import { Ribbon } from '../components/Heraldry';
 
 const card = 'vellum rounded-sm shadow-[0_6px_14px_-4px_rgba(0,0,0,0.7)] p-5 space-y-3';
-const h2 = 'font-display text-xl text-[var(--color-text-primary)] flex items-center gap-2';
+const h2 = 'font-heading text-xl text-[var(--color-text-primary)] flex items-center gap-2';
 const button = 'iron py-2 rounded-md font-medium disabled:opacity-50';
 
 const BURNING_CHRONICLE = `At midnight, the Crab gathered everyone present.
@@ -229,7 +229,7 @@ const QuestmasterHall = () => {
 
       {/* The Burning */}
       <section className="rounded-sm p-5 space-y-3 border border-black/60 bg-black/45 shadow-[inset_0_0_30px_rgba(0,0,0,0.6)] text-[var(--color-sand-light)]">
-        <h2 className="font-display text-xl flex items-center gap-2"><Flame size={20} className="text-[var(--color-sunset-orange)]" /> The Burning</h2>
+        <h2 className="font-heading text-xl flex items-center gap-2"><Flame size={20} className="text-[var(--color-sunset-orange)]" /> The Burning</h2>
         {jenbucksBurned ? (
           <p className="text-sm opacity-80">
             The JENbucks were burned{world.burnedAt ? ` on ${world.burnedAt.toDate().toLocaleString()}` : ''}

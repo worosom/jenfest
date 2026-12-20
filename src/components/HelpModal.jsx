@@ -91,7 +91,7 @@ const HelpModal = ({ isOpen, onClose }) => {
           {/* Beginner's Guide */}
           <div className="space-y-4">
             <div>
-              <h2 className="font-display text-2xl text-[var(--color-text-primary)]">
+              <h2 className="font-heading text-2xl text-[var(--color-text-primary)]">
                 A Beginner's Guide
               </h2>
               <p className="text-[var(--color-text-secondary)] mt-1">
@@ -113,7 +113,7 @@ const HelpModal = ({ isOpen, onClose }) => {
               );
             })}
             <div className="vellum rounded-lg p-4 space-y-1">
-              <h3 className="font-display text-lg font-bold text-[var(--color-text-primary)]">
+              <h3 className="font-heading text-lg text-[var(--color-text-primary)]">
                 The Most Important Rule
               </h3>
               <p className="text-[var(--color-text-secondary)] text-sm">
@@ -316,7 +316,7 @@ const HelpModal = ({ isOpen, onClose }) => {
 
           {/* Community Spirit */}
           <div className="wood rounded-sm p-6 text-center shadow-md">
-            <h2 className="font-display text-xl font-bold mb-3">The Spirit of RemFest</h2>
+            <h2 className="font-heading text-xl mb-3">The Spirit of RemFest</h2>
             <p className="text-lg leading-relaxed opacity-95 font-semibold">
               No Narcs. No Quads.
             </p>

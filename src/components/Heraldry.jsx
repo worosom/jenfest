@@ -42,7 +42,7 @@ export const FactionBanner = ({ faction, size = 'hero', children }) => {
         }}
       >
         <div className={hero ? 'text-6xl mb-3' : 'text-3xl mb-1'} aria-hidden="true">{faction.emoji}</div>
-        <div className={`font-display ${hero ? 'text-3xl' : 'text-base leading-tight'}`}>{faction.name}</div>
+        <div className={hero ? 'font-display text-3xl' : 'font-heading text-base leading-tight'}>{faction.name}</div>
         {hero && faction.motto && <p className="italic opacity-90 mt-2 text-lg">“{faction.motto}”</p>}
         {children}
       </div>

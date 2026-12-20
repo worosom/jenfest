@@ -67,7 +67,7 @@ const Dissolve = ({ faction, user, isQuestmaster }) => {
 
   return (
     <section className="rounded-sm p-4 space-y-3 border border-black/60 bg-black/45 shadow-[inset_0_0_30px_rgba(0,0,0,0.6)] text-[var(--color-sand-light)]">
-      <h2 className="font-display text-xl flex items-center gap-2">
+      <h2 className="font-heading text-xl flex items-center gap-2">
         <Flag size={20} className="text-[var(--color-sunset-orange)]" /> Dissolve the faction
       </h2>
       <p className="text-sm opacity-85">
@@ -261,7 +261,7 @@ const FactionLead = () => {
       {/* Checklist */}
       <section className="vellum border-2 border-[var(--color-leather)] rounded-lg p-4">
         <div className="flex items-baseline justify-between mb-3">
-          <h2 className="font-display text-xl text-[var(--color-text-primary)]">Before RemFest</h2>
+          <h2 className="font-heading text-xl text-[var(--color-text-primary)]">Before RemFest</h2>
           <span className="text-sm font-bold text-[var(--color-text-secondary)]">
             {doneCount}/{LEADER_CHECKLIST.length}
           </span>
@@ -291,7 +291,7 @@ const FactionLead = () => {
 
       {/* Basics */}
       <section className="vellum border border-[var(--color-warm-gray-300)] rounded-lg p-4 space-y-3">
-        <h2 className="font-display text-xl text-[var(--color-text-primary)]">The Faction</h2>
+        <h2 className="font-heading text-xl text-[var(--color-text-primary)]">The Faction</h2>
         <div className="grid grid-cols-[4rem_1fr_3.5rem] gap-2">
           <input value={draft.emoji} onChange={set('emoji')} className={`${inputClass} text-center text-xl`} maxLength={4} aria-label="Emoji" />
           <input
@@ -309,7 +309,7 @@ const FactionLead = () => {
       {FACTION_SECTIONS.map((section) => (
         <section key={section.id} className="vellum border border-[var(--color-warm-gray-300)] rounded-lg p-4 space-y-3">
           <div>
-            <h2 className="font-display text-xl text-[var(--color-text-primary)] flex items-center gap-2">
+            <h2 className="font-heading text-xl text-[var(--color-text-primary)] flex items-center gap-2">
               {section.title}
               {(section.private || section.fields.every((f) => f.private)) && (
                 <span className="flex items-center gap-1 text-xs font-sans font-medium text-[var(--color-text-light)]">
@@ -343,7 +343,7 @@ const FactionLead = () => {
 
       {/* Members */}
       <section className="vellum border border-[var(--color-warm-gray-300)] rounded-lg p-4 space-y-3">
-        <h2 className="font-display text-xl text-[var(--color-text-primary)]">Members</h2>
+        <h2 className="font-heading text-xl text-[var(--color-text-primary)]">Members</h2>
         <p className="text-sm italic text-[var(--color-text-light)]">
           Grant citizenship to those who have earned it. Excommunicate those who must go: they return to the Common Folk and cannot rejoin unless pardoned.
         </p>

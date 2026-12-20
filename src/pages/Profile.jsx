@@ -461,7 +461,7 @@ const Profile = ({ onNavigateToMap }) => {
 
       {/* RSVP'd Activities Section */}
       <div className="vellum border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6 mb-6">
-        <h2 className="font-display text-2xl text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
+        <h2 className="font-heading text-2xl text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
           <Calendar size={20} />
           My Activities
         </h2>
@@ -495,7 +495,7 @@ const Profile = ({ onNavigateToMap }) => {
 
       {/* User's Posts Section */}
       <div className="vellum border border-[var(--color-warm-gray-300)] rounded-lg shadow-lg p-6">
-        <h2 className="font-display text-2xl text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
+        <h2 className="font-heading text-2xl text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
           <FileText size={20} />
           My Posts
         </h2>

@@ -59,7 +59,7 @@ const UserProfileModal = ({ isOpen, onClose, userId }) => {
       <div className="bg-white rounded-lg max-w-2xl w-full max-h-[90dvh] overflow-hidden flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b">
-          <h2 className="font-display text-2xl text-[var(--color-text-primary)]">Profile</h2>
+          <h2 className="font-heading text-2xl text-[var(--color-text-primary)]">Profile</h2>
           <button
             onClick={onClose}
             className="p-2 hover:bg-gray-100 rounded-full transition-colors"

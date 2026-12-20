@@ -184,7 +184,7 @@ const ConversationModal = ({ isOpen, onClose, recipientId, onViewUserProfile }) 
             <div>
               <button
                 onClick={() => onViewUserProfile?.(recipientId)}
-                className="font-display text-2xl text-[var(--color-text-primary)] hover:text-[var(--color-clay)] transition-colors"
+                className="font-heading text-2xl text-[var(--color-text-primary)] hover:text-[var(--color-clay)] transition-colors"
               >
                 {recipient?.displayName || 'Anonymous'}
               </button>

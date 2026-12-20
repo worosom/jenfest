@@ -48,7 +48,7 @@ const Collection = ({ levels, own, name, onClose }) => {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-3 px-5 pt-4 pb-2">
-          <h2 className="font-display text-2xl leading-tight">{own ? 'Your badges' : name ? `${name}’s badges` : 'Badges'}</h2>
+          <h2 className="font-heading text-2xl leading-tight">{own ? 'Your badges' : name ? `${name}’s badges` : 'Badges'}</h2>
           <button onClick={onClose} aria-label="Close badges" className="hit p-1 text-[var(--color-text-secondary)]">
             <X size={22} />
           </button>
@@ -64,7 +64,7 @@ const Collection = ({ levels, own, name, onClose }) => {
           )}
           {rest.length > 0 && (
             <>
-              <h3 className="font-display text-xl mt-4 mb-1">{own ? 'Still to earn' : 'Not yet earned'}</h3>
+              <h3 className="font-heading text-xl mt-4 mb-1">{own ? 'Still to earn' : 'Not yet earned'}</h3>
               <ul className="divide-y divide-[var(--color-warm-gray-300)]/60 opacity-80">{rest.map(row)}</ul>
             </>
           )}

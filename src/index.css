@@ -9,6 +9,16 @@
   font-display: swap;
 }
 
+/* Uncial Antiqua (Astigmatic, OFL): the storybook hand for everyday headings.
+   Olde English is kept for the big moments: banners, rank names, ceremonies */
+@font-face {
+  font-family: "Uncial Antiqua";
+  src: url("/fonts/uncial-antiqua.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* RemQuest — "things you'd carry at the Fair Grounds"
    Every surface is a material, and each material means one thing:
    wood = structure & navigation · iron = actions & authority · vellum = things you read
@@ -70,6 +80,7 @@
   --color-text-light: #5a4a35;
 
   --font-display: "Olde English", "Alegreya", Georgia, serif;
+  --font-heading: "Uncial Antiqua", "Alegreya", Georgia, serif;
   --font-body: "Alegreya", Georgia, serif;
 }
 
@@ -91,6 +102,14 @@
   letter-spacing: 0.015em;
   word-spacing: 0.08em;
 }
+/* Uncial already reads large: no size adjustment, and never a faked bold */
+.font-heading {
+  font-family: var(--font-heading);
+  font-synthesis: none;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
 /* iOS 15–16 Safari has no font-size-adjust (it arrived in Safari 17): scale blackletter
    by the same ratio instead. Olde English's x-height is 0.377em; 0.53 / 0.377 ≈ 1.4 */
 @supports not (font-size-adjust: 0.53) {

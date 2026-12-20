@@ -14,7 +14,7 @@ import ProfilePicture from '../components/ProfilePicture';
 import QuestRank from '../components/QuestRank';
 
 const card = 'vellum rounded-sm p-4 shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)]';
-const h2 = 'font-display text-xl leading-tight text-[var(--color-text-primary)]';
+const h2 = 'font-heading text-xl leading-tight text-[var(--color-text-primary)]';
 const lede = 'text-sm text-[var(--color-text-secondary)] mt-1';
 const meta = 'text-sm text-[var(--color-text-light)]';
 const inputClass = 'w-full p-2 rounded-lg border border-[var(--color-warm-gray-300)] bg-white text-base';
@@ -387,7 +387,7 @@ const Quests = ({ onSignIn }) => {
       )}
 
       <section>
-        <h2 className="font-display text-2xl leading-tight text-center text-[var(--color-text-primary)] mb-3">Lately seen through</h2>
+        <h2 className="font-heading text-2xl leading-tight text-center text-[var(--color-text-primary)] mb-3">Lately seen through</h2>
         {loading ? (
           <p className="text-center text-[var(--color-text-light)]">Loading…</p>
         ) : recent.length === 0 ? (

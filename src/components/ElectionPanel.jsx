@@ -128,7 +128,7 @@ const ElectionPanel = ({ faction }) => {
   return (
     <section className="vellum nailed rounded-sm px-4 pt-7 pb-4 space-y-4 shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)]">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="font-display text-xl text-[var(--color-text-primary)] flex items-center gap-2">
+        <h2 className="font-heading text-xl text-[var(--color-text-primary)] flex items-center gap-2">
           <Vote size={20} className="text-[var(--color-sunset-orange)]" />
           Leadership Election
         </h2>

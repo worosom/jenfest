@@ -120,7 +120,7 @@ const Schedule = ({ onViewUserProfile }) => {
       {Object.entries(groupedActivities).map(([day, dayActivities]) => (
         <div key={day} className="mb-8">
           <h2 className="sticky top-0 z-10 pt-1 pb-3">
-            <span className="wood inline-block font-display text-xl px-4 py-1.5 rounded-sm border border-black/50 shadow-[0_4px_8px_rgba(0,0,0,0.5)]">
+            <span className="wood inline-block font-heading text-xl px-4 py-1.5 rounded-sm border border-black/50 shadow-[0_4px_8px_rgba(0,0,0,0.5)]">
             {day}
             </span>
           </h2>

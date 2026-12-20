@@ -68,7 +68,7 @@ const FactionDetail = ({ onViewUserProfile }) => {
           <FactionBanner faction={faction} />
         </div>
         <div className="vellum rounded-sm p-4 space-y-3 shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)]">
-          <h1 className="font-display text-2xl">{faction.name} has dissolved</h1>
+          <h1 className="font-heading text-2xl">{faction.name} has dissolved</h1>
           <p className="text-[var(--color-text-secondary)]">
             It was dissolved {when}{by ? ` by ${by}` : ''}. Its people returned to the Common Folk.
           </p>
@@ -177,7 +177,7 @@ const FactionDetail = ({ onViewUserProfile }) => {
 
       {publicSections.map((section) => (
         <section key={section.id} className="vellum rounded-sm p-4 shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)]">
-          <h2 className="font-display text-xl text-[var(--color-text-primary)] mb-3">{section.title}</h2>
+          <h2 className="font-heading text-xl text-[var(--color-text-primary)] mb-3">{section.title}</h2>
           <dl className="space-y-3">
             {section.fields.map((field) => (
               <div key={field.key}>
@@ -192,7 +192,7 @@ const FactionDetail = ({ onViewUserProfile }) => {
       ))}
 
       <section className="vellum rounded-sm p-4 shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)]">
-        <h2 className="font-display text-xl text-[var(--color-text-primary)] mb-3">
+        <h2 className="font-heading text-xl text-[var(--color-text-primary)] mb-3">
           Members <span className="text-base font-normal text-[var(--color-text-light)]">({members.length})</span>
         </h2>
         {members.length === 0 ? (
