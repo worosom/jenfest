@@ -14,7 +14,9 @@ import ProfilePicture from '../components/ProfilePicture';
 import QuestRank from '../components/QuestRank';
 
 const card = 'vellum rounded-sm p-4 shadow-[0_6px_14px_-4px_rgba(0,0,0,0.6)]';
-const h2 = 'font-display text-2xl text-[var(--color-text-primary)] mb-1';
+const h2 = 'font-display text-xl leading-tight text-[var(--color-text-primary)]';
+const lede = 'text-sm text-[var(--color-text-secondary)] mt-1';
+const meta = 'text-sm text-[var(--color-text-light)]';
 const inputClass = 'w-full p-2 rounded-lg border border-[var(--color-warm-gray-300)] bg-white text-base';
 const QUESTMASTERS = '-'; // the giver option for anyone who is not a faction
 
@@ -42,6 +44,12 @@ const shrink = (file, max = 1280) =>
   });
 
 // Who a quest is waiting on, in words
+const FactionName = ({ faction }) => (
+  <span className="whitespace-nowrap">
+    {faction.emoji} {faction.name}
+  </span>
+);
+
 const useGiver = () => {
   const { getFaction } = useRemQuest();
   const { getUserById } = useUsers();
@@ -109,7 +117,7 @@ const SubmitQuest = ({ user }) => {
     <form onSubmit={submit} className={`${card} space-y-3`}>
       <div>
         <h2 className={h2}>Submit a quest</h2>
-        <p className="text-sm text-[var(--color-text-secondary)]">
+        <p className={lede}>
           Tell whoever gave you the quest that it is done. It counts toward your rank once they confirm it.
         </p>
       </div>
@@ -140,7 +148,7 @@ const SubmitQuest = ({ user }) => {
           ))}
           <option value={QUESTMASTERS}>A Questmaster, another player, or a strange encounter</option>
         </select>
-        {chosen && <span className="block text-xs text-[var(--color-text-light)] mt-1">Confirmed by {chosen.waitingOn}.</span>}
+        {chosen && <span className={`block mt-1 ${meta}`}>Confirmed by {chosen.waitingOn}.</span>}
       </label>
       <label className="block">
         <span className="text-sm font-medium">
@@ -226,15 +234,15 @@ const ToConfirm = ({ quest, user }) => {
   };
 
   return (
-    <li className="py-3 space-y-2">
+    <li className="py-4 first:pt-3 last:pb-0 space-y-3">
       <div className="flex items-center justify-between gap-2">
         <Person uid={quest.userId} />
-        <span className="text-xs text-[var(--color-text-light)] flex-shrink-0">{ago(quest.createdAt)}</span>
+        <span className={`${meta} flex-shrink-0`}>{ago(quest.createdAt)}</span>
       </div>
       <div>
-        <p className="font-bold">{quest.title}</p>
-        <p className="text-xs text-[var(--color-text-light)]">Given by {faction ? `${faction.emoji} ${faction.name}` : 'a Questmaster, a player, or a strange encounter'}</p>
-        {quest.story && <p className="text-sm text-[var(--color-text-secondary)] mt-1 whitespace-pre-line">{quest.story}</p>}
+        <p className="font-bold text-lg leading-snug">{quest.title}</p>
+        <p className={meta}>Given by {faction ? <FactionName faction={faction} /> : 'a Questmaster, a player, or a strange encounter'}</p>
+        {quest.story && <p className="mt-1.5 whitespace-pre-line">{quest.story}</p>}
         <QuestPhoto url={quest.photoURL} />
       </div>
       <label className="block">
@@ -281,7 +289,7 @@ const MyQuest = ({ quest }) => {
   };
 
   return (
-    <li className="py-3 flex gap-3">
+    <li className="py-3 first:pt-2 last:pb-0 flex gap-3">
       <span
         className={`badge-seal badge-seal-md ${quest.status === 'confirmed' ? 'gilt' : quest.status === 'pending' ? 'badge-seal-empty' : 'wax-seal'}`}
         aria-hidden="true"
@@ -290,7 +298,7 @@ const MyQuest = ({ quest }) => {
       </span>
       <div className="min-w-0 flex-1">
         <p className="font-bold leading-snug">{quest.title}</p>
-        <p className="text-sm text-[var(--color-text-secondary)]">
+        <p className="text-sm text-[var(--color-text-secondary)] mt-0.5">
           {quest.status === 'pending' && <>Waiting for {waitingOn} to confirm.</>}
           {quest.status === 'confirmed' && <>Confirmed by {decider} for {name}, {ago(quest.decidedAt)}.</>}
           {quest.status === 'declined' && <>Sent back by {decider}. Talk to them, then submit it again.</>}
@@ -301,7 +309,7 @@ const MyQuest = ({ quest }) => {
           </p>
         )}
         {quest.status !== 'confirmed' && (
-          <button onClick={withdraw} className="hit text-xs underline text-[var(--color-text-light)] mt-1">
+          <button onClick={withdraw} className="hit text-sm underline text-[var(--color-text-light)] mt-1">
             {quest.status === 'pending' ? 'Withdraw' : 'Remove'}
           </button>
         )}
@@ -329,7 +337,7 @@ const Quests = ({ onSignIn }) => {
     <div className="max-w-2xl mx-auto px-4 py-6 space-y-6">
       <div className="space-y-3">
         <Ribbon>Quests</Ribbon>
-        <p className="text-center text-[var(--color-text-secondary)] text-lg">
+        <p className="text-center text-[var(--color-text-secondary)] sm:text-lg max-w-md mx-auto text-balance">
           Some are important. Some are useful. Some are ridiculous. Each one you see through raises your rank.
         </p>
       </div>
@@ -350,7 +358,7 @@ const Quests = ({ onSignIn }) => {
           {toConfirm.length > 0 && (
             <section className={card}>
               <h2 className={h2}>Waiting on you</h2>
-              <p className="text-sm text-[var(--color-text-secondary)]">
+              <p className={lede}>
                 {isQuestmaster
                   ? 'Quests sent to the Questmasters, and to any faction. Confirm what you know was done.'
                   : 'Quests people say they completed for your faction.'}
@@ -367,7 +375,7 @@ const Quests = ({ onSignIn }) => {
 
           {mine.length > 0 && (
             <section className={card}>
-              <h2 className={h2}>Your quests</h2>
+              <h2 className={`${h2} mb-1`}>Your quests</h2>
               <ul className="divide-y divide-[var(--color-warm-gray-300)]">
                 {mine.map((q) => (
                   <MyQuest key={q.id} quest={q} />
@@ -379,30 +387,28 @@ const Quests = ({ onSignIn }) => {
       )}
 
       <section>
-        <h2 className="font-display text-2xl mb-2">Lately seen through</h2>
+        <h2 className="font-display text-2xl leading-tight text-center text-[var(--color-text-primary)] mb-3">Lately seen through</h2>
         {loading ? (
-          <p className="text-[var(--color-text-light)]">Loading…</p>
+          <p className="text-center text-[var(--color-text-light)]">Loading…</p>
         ) : recent.length === 0 ? (
-          <p className="text-[var(--color-text-secondary)]">No quests confirmed yet. Find a faction leader and ask for one.</p>
+          <p className="text-center text-[var(--color-text-secondary)]">No quests confirmed yet. Find a faction leader and ask for one.</p>
         ) : (
-          <ul className={`${card} divide-y divide-[var(--color-warm-gray-300)] !py-1`}>
+          <ul className={`${card} divide-y divide-[var(--color-warm-gray-300)]`}>
             {recent.slice(0, 30).map((q) => {
               const { faction } = giverOf(q);
               return (
-                <li key={q.id} className="py-3">
+                <li key={q.id} className="py-4 first:pt-0 last:pb-0">
                   <div className="flex items-center justify-between gap-2">
                     <Person uid={q.userId} />
-                    <span className="text-xs text-[var(--color-text-light)] flex-shrink-0">{ago(q.decidedAt)}</span>
+                    <span className={`${meta} flex-shrink-0`}>{ago(q.decidedAt)}</span>
                   </div>
-                  <p className="mt-1">
-                    <span className="font-bold">{q.title}</span>
-                    {faction && <span className="text-[var(--color-text-secondary)]"> for {faction.emoji} {faction.name}</span>}
-                  </p>
-                  {q.honour && <p className="text-sm italic">Now known as {q.honour}</p>}
-                  {q.story && <p className="text-sm text-[var(--color-text-secondary)] mt-1 whitespace-pre-line line-clamp-3">{q.story}</p>}
+                  <p className="font-bold text-lg leading-snug mt-2">{q.title}</p>
+                  {faction && <p className={meta}>For <FactionName faction={faction} /></p>}
+                  {q.honour && <p className="text-sm mt-1">Now known as <span className="italic font-medium">{q.honour}</span></p>}
+                  {q.story && <p className="text-[var(--color-text-secondary)] mt-1.5 whitespace-pre-line line-clamp-3">{q.story}</p>}
                   <QuestPhoto url={q.photoURL} />
                   {isQuestmaster && (
-                    <button onClick={() => strike(q)} className="hit text-xs underline text-[var(--color-sunset-red)] mt-1">
+                    <button onClick={() => strike(q)} className="hit text-sm underline text-[var(--color-sunset-red)] mt-1.5">
                       Strike from the log
                     </button>
                   )}

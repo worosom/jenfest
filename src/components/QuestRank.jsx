@@ -27,16 +27,16 @@ const QuestRank = ({ uid, full = false, own = false }) => {
   }
 
   return (
-    <div className="flex items-center gap-4">
-      <span className={`badge-seal ${level > 1 ? 'gilt' : 'wax-seal'} !w-16 !h-16 !text-3xl`} aria-hidden="true">
+    <div className="flex items-start gap-4">
+      <span className={`badge-seal ${level > 1 ? 'gilt' : 'wax-seal'} !w-16 !h-16 !text-3xl flex-shrink-0 mt-1`} aria-hidden="true">
         {rank.sigil}
       </span>
       <div className="min-w-0 flex-1">
         <div className="text-sm text-[var(--color-text-light)]">Level {level}</div>
-        <div className="font-display text-3xl leading-tight">{rank.name}</div>
-        <p className="text-sm text-[var(--color-text-secondary)]">{rank.text}</p>
+        <div className="font-display text-3xl leading-none mt-1">{rank.name}</div>
+        <p className="text-[var(--color-text-secondary)] leading-snug mt-1 text-pretty">{rank.text}</p>
         {next && (
-          <div className="mt-2">
+          <div className="mt-3">
             <div
               className="h-2 rounded-full bg-black/15 overflow-hidden"
               role="progressbar"
@@ -47,13 +47,13 @@ const QuestRank = ({ uid, full = false, own = false }) => {
             >
               <div className="h-full gilt transition-[width] duration-700" style={{ width: `${progress * 100}%` }} />
             </div>
-            <p className="text-xs text-[var(--color-text-light)] mt-1">
+            <p className="text-sm text-[var(--color-text-light)] mt-1.5">
               {toNext} more confirmed {toNext === 1 ? 'quest' : 'quests'} {own ? 'and you become' : 'to'} {next.name}.
             </p>
           </div>
         )}
         {honours.length > 0 && (
-          <p className="mt-2 text-sm">
+          <p className="mt-3 text-sm">
             <span className="text-[var(--color-text-light)]">Titles granted: </span>
             <span className="italic font-medium">{honours.join(', ')}</span>
           </p>
