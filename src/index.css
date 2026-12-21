@@ -845,8 +845,8 @@ button.wax-seal:active {
 }
 
 /* ---------- Where Is Hunter's Wallet? ----------
-   The Chronicles tapestry in a dark frame; the relics are woven into it, a little sepia,
-   with the grain of the weave over them, until found. */
+   The Chronicles tapestry in a dark frame. Hidden relics are painted into its pictures
+   (see tapestry.js); only found ones are drawn here, shining over the cloth. */
 .hw-view {
   overflow: hidden;
   touch-action: none;
@@ -868,11 +868,16 @@ button.wax-seal:active {
 .hw-stage.is-moving {
   will-change: transform;
 }
-.hw-stage > img {
+.hw-stage > canvas {
   display: block;
   width: 100%;
   height: 100%;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.hw-stage.is-woven > canvas {
+  opacity: 1;
 }
 .hw-layer {
   position: absolute;
@@ -888,13 +893,13 @@ button.wax-seal:active {
 .hw-fx {
   z-index: 2;
 }
-.hw-tiles img {
+.hw-tiles canvas {
   position: absolute;
   display: block;
   opacity: 0;
   transition: opacity 0.18s ease;
 }
-.hw-tiles img.is-ready {
+.hw-tiles canvas.is-ready {
   opacity: 1;
 }
 .hw-relic {
@@ -905,23 +910,7 @@ button.wax-seal:active {
   display: block;
   width: 100%;
   height: auto;
-  filter: sepia(0.11) contrast(0.95) saturate(0.91) brightness(0.96) drop-shadow(0 2px 2px rgba(26, 17, 8, 0.45));
-}
-.hw-relic::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.16;
-  mix-blend-mode: overlay;
-  background-image:
-    repeating-linear-gradient(0deg, rgba(255, 245, 220, 0.22) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgba(40, 25, 10, 0.22) 0 1px, transparent 1px 3px);
-}
-.hw-relic.is-found img {
   filter: drop-shadow(0 0 10px rgba(242, 203, 114, 0.95)) saturate(1.1) brightness(1.06);
-}
-.hw-relic.is-found::after {
-  display: none;
 }
 .hw-ring-found,
 .hw-ring-miss,

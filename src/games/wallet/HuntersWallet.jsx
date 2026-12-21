@@ -203,7 +203,7 @@ const HuntersWallet = ({ onClose }) => {
           <div className="relative flex-1 min-h-0">
             <div ref={viewRef} className="hw-view absolute inset-0" aria-label="The Chronicles tapestry: drag to look around, pinch or double-tap to zoom, tap a relic when you spot it">
               <div ref={stageRef} className="hw-stage">
-                <img ref={baseRef} alt="" draggable="false" />
+                <canvas ref={baseRef} />
                 <div ref={tilesRef} className="hw-layer hw-tiles" />
                 <div ref={relicsRef} className="hw-layer hw-relics" />
                 <div ref={fxRef} className="hw-layer hw-fx" />

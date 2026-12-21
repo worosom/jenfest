@@ -1,5 +1,6 @@
 // The tapestry itself: panning, zooming, sharper weave streamed in as you zoom, the relics
-// woven into it, and what a tap lands on. Plain DOM, so dragging and pinching never wait on React.
+// woven into it, and what a tap lands on. Plain DOM and canvas, so dragging and pinching never
+// wait on React.
 import { EAGLE_EYE, TAPESTRY } from './relics';
 
 const DESIGN_W = TAPESTRY.designWidth;
@@ -10,15 +11,114 @@ const DOUBLE_TAP_MS = 300;
 const DOUBLE_TAP_PX = 30;
 const TAP_SLOP = 7;
 
-// Relic proportions (height / width), for hit-testing before their pictures are on screen
-const aspect = {};
-export const preloadRelics = (relics) =>
-  relics.forEach((r) => {
-    if (aspect[r.id]) return;
+// ---------- Relics woven into the cloth ----------
+// A hidden relic is never drawn over the tapestry: it is painted into the tapestry's own pictures,
+// the base and every sharper tile. So it appears only when its patch of cloth does, never before
+// the tapestry has loaded, and is never sharper than the weave around it while tiles stream in.
+
+// The dyes: sepia 0.11, then contrast 0.95, saturate 0.91, brightness 0.96, as one colour matrix
+const TONE = (() => {
+  const a = 1 - 0.11;
+  const sepia = [
+    [0.393 + 0.607 * a, 0.769 - 0.769 * a, 0.189 - 0.189 * a],
+    [0.349 - 0.349 * a, 0.686 + 0.314 * a, 0.168 - 0.168 * a],
+    [0.272 - 0.272 * a, 0.534 - 0.534 * a, 0.131 + 0.869 * a],
+  ];
+  const t = 0.91;
+  const saturate = [
+    [0.213 + 0.787 * t, 0.715 - 0.715 * t, 0.072 - 0.072 * t],
+    [0.213 - 0.213 * t, 0.715 + 0.285 * t, 0.072 - 0.072 * t],
+    [0.213 - 0.213 * t, 0.715 - 0.715 * t, 0.072 + 0.928 * t],
+  ];
+  const [contrast, brightness] = [0.95, 0.96];
+  const m = saturate.map((row) => [0, 1, 2].map((j) => row.reduce((sum, x, i) => sum + x * sepia[i][j], 0) * contrast * brightness));
+  return { m, offset: 255 * (0.5 - 0.5 * contrast) * brightness };
+})();
+
+// Each relic's picture, toned once to the tapestry's dyes with the grain of the weave over it
+const woven = new Map(); // id -> Promise<canvas | null>
+const aspect = {}; // height / width, for hit-testing
+const weave = (relic) => {
+  if (!woven.has(relic.id)) {
+    woven.set(
+      relic.id,
+      new Promise((resolve) => {
+        const im = new Image();
+        im.onload = () => {
+          aspect[relic.id] = im.naturalHeight / im.naturalWidth;
+          const c = document.createElement('canvas');
+          c.width = im.naturalWidth;
+          c.height = im.naturalHeight;
+          const ctx = c.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(im, 0, 0);
+          const px = ctx.getImageData(0, 0, c.width, c.height);
+          const d = px.data;
+          const { m, offset } = TONE;
+          // A thread every 3 tapestry units: light across, dark down
+          const period = Math.max(3, Math.round(c.width / ((relic.baseSize * EAGLE_EYE) / 3)));
+          const thread = Math.max(1, Math.round(period / 3));
+          for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+            if (!d[i + 3]) continue;
+            const x = p % c.width;
+            const y = (p / c.width) | 0;
+            const grain = (y % period < thread ? 1.035 : 1) * (x % period < thread ? 0.965 : 1);
+            const [r, g, b] = [d[i], d[i + 1], d[i + 2]];
+            d[i] = (m[0][0] * r + m[0][1] * g + m[0][2] * b + offset) * grain;
+            d[i + 1] = (m[1][0] * r + m[1][1] * g + m[1][2] * b + offset) * grain;
+            d[i + 2] = (m[2][0] * r + m[2][1] * g + m[2][2] * b + offset) * grain;
+          }
+          ctx.putImageData(px, 0, 0);
+          resolve(c);
+        };
+        im.onerror = () => resolve(null);
+        im.src = relic.src;
+      }),
+    );
+  }
+  return woven.get(relic.id);
+};
+export const preloadRelics = (relics) => relics.forEach(weave);
+
+const picturesOf = async (relics) => Object.fromEntries(await Promise.all(relics.map(async (r) => [r.id, await weave(r)])));
+
+// Paints relics into one picture of the tapestry: `k` is its pixels per tapestry unit and
+// (ox, oy) its top-left corner, in tapestry units
+const paintRelics = (ctx, relics, pictures, k, ox, oy) => {
+  for (const r of relics) {
+    const pic = pictures[r.id];
+    if (!pic) continue;
+    const w = r.baseSize * r.scale * EAGLE_EYE * k;
+    const h = (w * pic.height) / pic.width;
+    const cx = ((r.x / 100) * DESIGN_W - ox) * k;
+    const cy = ((r.y / 100) * DESIGN_H - oy) * k;
+    const reach = Math.hypot(w, h) / 2 + 4 * k;
+    if (cx < -reach || cy < -reach || cx > ctx.canvas.width + reach || cy > ctx.canvas.height + reach) continue;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate((r.rot * Math.PI) / 180);
+    ctx.scale(r.flipX ? -1 : 1, 1);
+    ctx.shadowColor = 'rgba(26, 17, 8, 0.45)';
+    ctx.shadowBlur = 2 * k;
+    ctx.shadowOffsetY = 2 * k;
+    ctx.drawImage(pic, -w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
+};
+
+const loadImage = (src) =>
+  new Promise((resolve, reject) => {
     const im = new Image();
-    im.onload = () => (aspect[r.id] = im.naturalHeight / im.naturalWidth);
-    im.src = r.src;
+    im.decoding = 'async';
+    im.onload = () => resolve(im);
+    im.onerror = reject;
+    im.src = src;
   });
+
+// A canvas's pixels are let go of at once, rather than whenever the page gets round to it
+const discard = (canvas) => {
+  canvas.remove();
+  canvas.width = canvas.height = 0;
+};
 
 export const createTapestry = ({ viewport, stage, base, hires, sprites, fx }, handlers) => {
   const v = { zoom: 0.5, tx: 0, ty: 0, minZoom: 0.2, maxZoom: 2.5 * (LEVELS.at(-1).width / DESIGN_W) };
@@ -105,7 +205,7 @@ export const createTapestry = ({ viewport, stage, base, hires, sprites, fx }, ha
     tileFrame = requestAnimationFrame(updateTiles);
   };
   const clearTiles = () => {
-    tiles.forEach((el) => el.remove());
+    tiles.forEach(discard);
     tiles.clear();
   };
   const updateTiles = () => {
@@ -138,28 +238,34 @@ export const createTapestry = ({ viewport, stage, base, hires, sprites, fx }, ha
         return;
       }
       const [, r, c] = key.split(':').map(Number);
-      const img = new Image();
-      img.decoding = 'async';
-      img.draggable = false;
-      img.alt = '';
+      const tile = document.createElement('canvas');
       const w = Math.min(ts, level.width - c * ts);
       const h = Math.min(ts, level.height - r * ts);
       const pad = 0.5 / (v.zoom * dpr); // a hair of overlap hides seams between tiles
-      Object.assign(img.style, {
+      Object.assign(tile.style, {
         left: `${(c * ts) / k - pad}px`,
         top: `${(r * ts) / k - pad}px`,
         width: `${w / k + 2 * pad}px`,
         height: `${h / k + 2 * pad}px`,
         zIndex: String(li),
       });
-      img.onload = () => {
-        img.classList.add('is-ready');
-        scheduleTiles();
-      };
-      img.onerror = () => img.remove();
-      img.src = level.src.replace('{r}', r).replace('{c}', c) + VERSION;
-      hires.appendChild(img);
-      tiles.set(key, img);
+      const src = level.src.replace('{r}', r).replace('{c}', c) + VERSION;
+      Promise.all([loadImage(src), picturesOf(relics)])
+        .then(([img, pictures]) => {
+          if (destroyed || tiles.get(key) !== tile) return;
+          tile.width = w;
+          tile.height = h;
+          const ctx = tile.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          paintRelics(ctx, relics, pictures, k, (c * ts) / k, (r * ts) / k);
+        })
+        .catch(() => {}) // a tile that won't load leaves the base showing there
+        .finally(() => {
+          tile.classList.add('is-ready');
+          scheduleTiles();
+        });
+      hires.appendChild(tile);
+      tiles.set(key, tile);
       pending++;
     });
 
@@ -167,18 +273,34 @@ export const createTapestry = ({ viewport, stage, base, hires, sprites, fx }, ha
     tiles.forEach((el, key) => {
       if (wanted.has(key)) return;
       if (key.startsWith(`${li}:`) || pending === 0) {
-        el.remove();
+        discard(el);
         tiles.delete(key);
       }
     });
   };
 
   // ---------- The relics ----------
-  const drawRelics = () => {
+  // The base picture, with the relics painted in. Until it is ready the frame stays empty.
+  const baseImage = loadImage(TAPESTRY.base.src + VERSION);
+  let paintId = 0;
+  const paintBase = async () => {
+    const id = ++paintId;
+    const [img, pictures] = await Promise.all([baseImage, picturesOf(relics)]);
+    if (destroyed || id !== paintId) return;
+    base.width = img.naturalWidth;
+    base.height = img.naturalHeight;
+    const ctx = base.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    paintRelics(ctx, relics, pictures, img.naturalWidth / DESIGN_W, 0, 0);
+    stage.classList.add('is-woven');
+  };
+
+  // Found relics shine over the cloth; the hidden ones are only in it
+  const drawFound = () => {
     sprites.replaceChildren(
-      ...relics.map((r) => {
+      ...relics.filter((r) => found.has(r.id)).map((r) => {
         const el = document.createElement('div');
-        el.className = `hw-relic${found.has(r.id) ? ' is-found' : ''}`;
+        el.className = 'hw-relic is-found';
         el.style.width = `${r.baseSize * r.scale * EAGLE_EYE}px`;
         el.style.left = `${r.x}%`;
         el.style.top = `${r.y}%`;
@@ -194,9 +316,15 @@ export const createTapestry = ({ viewport, stage, base, hires, sprites, fx }, ha
   };
 
   const setRelics = (next, nextFound) => {
-    relics = next;
+    if (next !== relics) {
+      // Hidden somewhere new: every picture is painted again
+      relics = next;
+      paintBase();
+      clearTiles();
+      scheduleTiles();
+    }
     found = nextFound;
-    drawRelics();
+    drawFound();
   };
 
   // The relic under a point of the tapestry, testing each one's turned outline.
@@ -391,7 +519,6 @@ export const createTapestry = ({ viewport, stage, base, hires, sprites, fx }, ha
   });
   ro.observe(viewport);
 
-  base.src = TAPESTRY.base.src + VERSION;
 
   return {
     setRelics,
