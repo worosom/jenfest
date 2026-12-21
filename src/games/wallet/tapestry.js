@@ -34,6 +34,7 @@ export const createTapestry = ({ viewport, stage, base, hires, sprites, fx }, ha
   // ---------- Where the view is ----------
   const apply = () => {
     stage.style.transform = `translate(${v.tx}px, ${v.ty}px) scale(${v.zoom})`;
+    stage.style.setProperty('--z', v.zoom); // lets marks keep a steady line width on screen
     // Composite cheaply while moving, then let the browser redraw it crisp
     stage.classList.add('is-moving');
     clearTimeout(movingTimer);
@@ -82,8 +83,8 @@ export const createTapestry = ({ viewport, stage, base, hires, sprites, fx }, ha
   };
 
   // Glides to a point of the tapestry, given in percent, close enough to see a relic there
-  const panTo = (xPct, yPct, zoomTo) => {
-    const z = Math.min(v.maxZoom, Math.max(v.zoom, zoomTo));
+  const panTo = (xPct, yPct, zoomTo, exact = false) => {
+    const z = Math.min(v.maxZoom, exact ? zoomTo : Math.max(v.zoom, zoomTo));
     v.zoom = z;
     v.tx = viewport.clientWidth / 2 - (xPct / 100) * DESIGN_W * z;
     v.ty = viewport.clientHeight / 2 - (yPct / 100) * DESIGN_H * z;
@@ -240,9 +241,18 @@ export const createTapestry = ({ viewport, stage, base, hires, sprites, fx }, ha
     beacon?.remove();
     beacon = null;
   };
-  const showBeacon = (xPct, yPct) => {
+  // A hint: a wide ring around somewhere the relic is, never centred on it. The view steps
+  // back if needed to show the whole ring, but never moves closer.
+  const showArea = (target, size, random = Math.random) => {
+    const angle = random() * Math.PI * 2;
+    const dist = (size / 2) * (0.3 + 0.4 * Math.sqrt(random())); // well off centre, still well inside
+    const xPct = Math.max(12, Math.min(88, target.x + ((Math.cos(angle) * dist) / DESIGN_W) * 100));
+    const yPct = Math.max(8, Math.min(92, target.y + ((Math.sin(angle) * dist) / DESIGN_H) * 100));
     clearBeacon();
     beacon = mark('hw-beacon', xPct, yPct, 0);
+    beacon.style.width = beacon.style.height = `${size}px`;
+    const room = Math.min(viewport.clientWidth, viewport.clientHeight) * 0.9;
+    panTo(xPct, yPct, Math.max(v.minZoom, Math.min(v.zoom, room / size)), true);
   };
 
   // ---------- Hands on the tapestry ----------
@@ -389,7 +399,7 @@ export const createTapestry = ({ viewport, stage, base, hires, sprites, fx }, ha
     zoomBy,
     panTo,
     ringFound,
-    showBeacon,
+    showArea,
     clearBeacon,
     destroy() {
       destroyed = true;

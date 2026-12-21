@@ -10,7 +10,8 @@ import { sounds } from './sounds';
 // Chronicles tapestry, in Eagle Eye: every one of them small. Pan, zoom, and tap what you spot.
 
 const SOUND_KEY = 'remquest_wallet_sound';
-const CLOSE_LOOK = 1.35; // how near a hint or a recovered relic brings the tapestry
+const CLOSE_LOOK = 1.35; // how near a recovered relic brings the tapestry
+const HINT_AREA = 620; // across the hint's ring, in tapestry units: well over a third of its width
 const NOTE_MS = 4200;
 const WELCOME = "Find Hunter's Wallet and six RemFest relics. Pinch or double-tap to look closer, drag to look around.";
 
@@ -121,12 +122,9 @@ const HuntersWallet = ({ onClose }) => {
     begin();
     setHints((h) => h + 1);
     play('hint');
-    // A little off the exact spot: it narrows the search without giving it away
-    const x = Math.max(8, Math.min(92, target.x + (Math.random() - 0.5) * 4.5));
-    const y = Math.max(8, Math.min(92, target.y + (Math.random() - 0.5) * 3.5));
-    tapestry.current.showBeacon(x, y);
-    tapestry.current.panTo(x, y, CLOSE_LOOK);
-    say(`${target.name}: ${target.clue}`, 5500);
+    // Which part of the tapestry to search, and no more: the relic is somewhere in a wide ring
+    tapestry.current.showArea(target, HINT_AREA);
+    say(`${target.name} is somewhere in the ring.`, 4200);
   };
 
   const hideAgain = () => {
