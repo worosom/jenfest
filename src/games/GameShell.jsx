@@ -80,7 +80,8 @@ const GameShell = ({ title, onClose, children, scroll = true, toast = null }) =>
       className="fixed inset-0 z-[90] cloth-ground on-cloth text-[var(--color-text-primary)] flex flex-col"
     >
       <header className="wood flex items-center justify-between gap-3 px-4 pt-[calc(0.6rem+env(safe-area-inset-top))] pb-2.5 shadow-[0_3px_8px_rgba(0,0,0,0.55)] relative z-10">
-        <h1 className="font-display text-[1.3rem] min-[380px]:text-[1.6rem] leading-none gilt-text whitespace-nowrap truncate min-w-0">{title}</h1>
+        {/* Room above and to the left for the blackletter swashes, which truncate would otherwise cut off */}
+        <h1 className="font-display text-[1.3rem] min-[380px]:text-[1.6rem] leading-none gilt-text whitespace-nowrap truncate min-w-0 py-2 -my-2 pl-1.5 -ml-1.5 pr-1">{title}</h1>
         <button
           onClick={onClose}
           aria-label={`Close ${title}`}

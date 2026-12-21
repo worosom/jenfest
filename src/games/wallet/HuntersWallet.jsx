@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Maximize, Minus, Plus, Shuffle, Volume2, VolumeX } from 'lucide-react';
+import { Maximize, Minus, Plus, Volume2, VolumeX } from 'lucide-react';
 import GameShell from '../GameShell';
 import { useGameRecord } from '../badges';
 import { hide, RELICS } from './relics';
@@ -195,9 +195,6 @@ const HuntersWallet = ({ onClose }) => {
               <button onClick={hint} className="iron rounded-lg py-1.5 text-sm font-bold" title="Hint (H)">
                 Hint
               </button>
-              <button onClick={hideAgain} className="iron rounded-lg p-2" style={SQUARE} aria-label="Hide the relics again" title="Hide the relics again">
-                <Shuffle size={16} />
-              </button>
               <button onClick={toggleSound} className="iron rounded-lg p-2" style={SQUARE} aria-label={sound ? 'Sound off' : 'Sound on'} aria-pressed={sound}>
                 {sound ? <Volume2 size={16} /> : <VolumeX size={16} />}
               </button>
@@ -277,7 +274,7 @@ const HuntersWallet = ({ onClose }) => {
           <div className="hw-won vellum flourished rounded-sm max-w-sm w-full px-6 py-6 text-center shadow-[0_24px_60px_rgba(0,0,0,0.8)]">
             <h2 id="hw-won" className="font-display text-3xl leading-tight">Hunter's Wallet Recovered!</h2>
             <p className="italic text-[var(--color-text-secondary)] mt-2 text-balance">
-              “Time will tell who you choose to be — and today, you chose eagle eyes.”
+              “Time will tell who you choose to be{'\u00a0'}— and today, you chose eagle eyes.”
             </p>
             <dl className="grid grid-cols-3 gap-2 mt-5">
               {[
