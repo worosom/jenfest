@@ -1,7 +1,7 @@
 // The tapestry itself: panning, zooming, sharper weave streamed in as you zoom, the relics
 // woven into it, and what a tap lands on. Plain DOM and canvas, so dragging and pinching never
 // wait on React.
-import { EAGLE_EYE, TAPESTRY } from './relics';
+import { RELIC_SCALE, TAPESTRY } from './relics';
 
 const DESIGN_W = TAPESTRY.designWidth;
 const DESIGN_H = Math.round((DESIGN_W * TAPESTRY.base.height) / TAPESTRY.base.width);
@@ -55,7 +55,7 @@ const weave = (relic) => {
           const d = px.data;
           const { m, offset } = TONE;
           // A thread every 3 tapestry units: light across, dark down
-          const period = Math.max(3, Math.round(c.width / ((relic.baseSize * EAGLE_EYE) / 3)));
+          const period = Math.max(3, Math.round(c.width / ((relic.baseSize * RELIC_SCALE) / 3)));
           const thread = Math.max(1, Math.round(period / 3));
           for (let i = 0, p = 0; i < d.length; i += 4, p++) {
             if (!d[i + 3]) continue;
@@ -87,7 +87,7 @@ const paintRelics = (ctx, relics, pictures, k, ox, oy) => {
   for (const r of relics) {
     const pic = pictures[r.id];
     if (!pic) continue;
-    const w = r.baseSize * r.scale * EAGLE_EYE * k;
+    const w = r.baseSize * r.scale * RELIC_SCALE * k;
     const h = (w * pic.height) / pic.width;
     const cx = ((r.x / 100) * DESIGN_W - ox) * k;
     const cy = ((r.y / 100) * DESIGN_H - oy) * k;
@@ -301,7 +301,7 @@ export const createTapestry = ({ viewport, stage, base, hires, sprites, fx }, ha
       ...relics.filter((r) => found.has(r.id)).map((r) => {
         const el = document.createElement('div');
         el.className = 'hw-relic is-found';
-        el.style.width = `${r.baseSize * r.scale * EAGLE_EYE}px`;
+        el.style.width = `${r.baseSize * r.scale * RELIC_SCALE}px`;
         el.style.left = `${r.x}%`;
         el.style.top = `${r.y}%`;
         el.style.transform = `translate(-50%, -50%) rotate(${r.rot}deg) scaleX(${r.flipX ? -1 : 1})`;
@@ -334,7 +334,7 @@ export const createTapestry = ({ viewport, stage, base, hires, sprites, fx }, ha
     let best = null;
     let bestD = Infinity;
     for (const r of relics) {
-      const w = r.baseSize * r.scale * EAGLE_EYE;
+      const w = r.baseSize * r.scale * RELIC_SCALE;
       const h = w * (aspect[r.id] || 1);
       const cx = (r.x / 100) * DESIGN_W;
       const cy = (r.y / 100) * DESIGN_H;

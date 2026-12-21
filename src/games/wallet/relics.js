@@ -14,8 +14,8 @@ export const TAPESTRY = {
   ],
 };
 
-// Eagle Eye: every relic is woven in at 0.72 of its size
-export const EAGLE_EYE = 0.72;
+// Every relic is woven in at 0.72 of its listed size, small enough to take a sharp eye
+export const RELIC_SCALE = 0.72;
 
 export const RELICS = [
   {

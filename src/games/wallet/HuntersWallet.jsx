@@ -7,7 +7,7 @@ import { createTapestry, preloadRelics } from './tapestry';
 import { sounds } from './sounds';
 
 // Where Is Hunter's Wallet? Hunter's Wallet and six relics of RemFest are woven into the
-// Chronicles tapestry, in Eagle Eye: every one of them small. Pan, zoom, and tap what you spot.
+// Chronicles tapestry, every one of them small. Pan, zoom, and tap what you spot.
 
 const SOUND_KEY = 'remquest_wallet_sound';
 const CLOSE_LOOK = 1.35; // how near a recovered relic brings the tapestry

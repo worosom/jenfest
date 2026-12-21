@@ -31,7 +31,7 @@ export const GAME_BADGES = {
     game: "Where Is Hunter's Wallet?",
     sigil: '🦅',
     tried: { name: 'Kept an Eye Out', text: "Searched the tapestry for Hunter's Wallet." },
-    completed: { name: 'Eagle Eyes', text: "Recovered Hunter's Wallet and all six relics, in Eagle Eye." },
+    completed: { name: 'Eagle Eyes', text: "Recovered Hunter's Wallet and all six relics." },
   },
 };
 
