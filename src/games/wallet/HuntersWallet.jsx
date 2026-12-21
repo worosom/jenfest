@@ -235,7 +235,7 @@ const HuntersWallet = ({ onClose }) => {
         {/* What to find */}
         <aside className="wood flex-shrink-0 min-[820px]:w-72 shadow-[0_-3px_8px_rgba(0,0,0,0.45)] min-[820px]:shadow-[-3px_0_8px_rgba(0,0,0,0.45)] pb-[env(safe-area-inset-bottom)] min-[820px]:overflow-y-auto">
           <h2 className="font-heading text-lg leading-tight px-3 pt-2 pb-0.5 gilt-text">Can you find</h2>
-          <ul className="flex gap-2 overflow-x-auto px-3 pt-1 pb-3 snap-x min-[820px]:flex-col min-[820px]:overflow-x-visible">
+          <ul className="flex gap-2 overflow-x-auto px-3 pt-1 pb-3 snap-x scroll-px-3 min-[820px]:flex-col min-[820px]:overflow-x-visible">
             {relics.map((r) => {
               const got = found.has(r.id);
               return (
@@ -245,10 +245,10 @@ const HuntersWallet = ({ onClose }) => {
                     className={`hw-chip vellum w-full h-full text-left rounded-sm pl-1.5 pr-2.5 py-1.5 flex items-center gap-2 ${got ? 'is-found' : ''} ${selected === r.id ? 'is-chosen' : ''}`}
                     aria-label={`${r.name}${got ? ', recovered' : ''}: ${got ? 'show where it was' : 'read its clue'}`}
                   >
-                    <span className="relative w-11 h-11 flex-shrink-0 grid place-items-center">
-                      <img src={r.src} alt="" className="max-w-full max-h-full object-contain" draggable="false" />
+                    <span className="relative w-11 h-11 flex-shrink-0">
+                      <img src={r.src} alt="" className="w-full h-full object-contain" draggable="false" />
                       {got && (
-                        <span className="pressed absolute -right-1 -bottom-1 wax-seal badge-seal badge-seal-sm" aria-hidden="true">
+                        <span className="pressed absolute -right-1.5 -bottom-1 wax-seal badge-seal badge-seal-sm !w-5 !h-5 !text-[0.6rem]" aria-hidden="true">
                           ✓
                         </span>
                       )}
