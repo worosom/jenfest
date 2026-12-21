@@ -965,7 +965,8 @@ button.wax-seal:active {
 .hw-chip.is-found {
   filter: saturate(0.6);
 }
-/* The feed's still: a glass that sees twice as close */
+/* The feed's still: a glass held over the feast, showing it twice as close. The glass has its
+   own picture, cut from the sharpest weave, centred on the same spot it covers. */
 .hw-still {
   position: relative;
   display: block;
@@ -983,16 +984,39 @@ button.wax-seal:active {
 .hw-lens {
   position: absolute;
   left: 47%;
-  top: 9%;
+  top: 5%;
   width: 30%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: url(/games/wallet/still.webp?v=1) 63.9% 29.3% / 220% auto;
+  background: url(/games/wallet/still-lens.webp?v=1) center / cover;
   box-shadow:
     0 0 0 3px #b8893a,
     0 0 0 5px #5a3a14,
     0 6px 12px rgba(0, 0, 0, 0.6),
     inset 0 0 12px rgba(255, 245, 210, 0.35);
+}
+/* Its handle: turned wood in a brass collar, reaching down and away from the rim */
+.hw-lens::before {
+  content: "";
+  position: absolute;
+  left: calc(14.6% - 6.5%);
+  top: 85.4%;
+  width: 13%;
+  height: 62%;
+  transform-origin: top center;
+  transform: rotate(45deg);
+  border-radius: 2px 2px 40% 40% / 2px 2px 12% 12%;
+  border-top: 5px solid #b8893a;
+  background: linear-gradient(90deg, #2e1b0c, #7a4a22 45%, #4a2c14);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+}
+/* Light caught on the glass */
+.hw-lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 45% 30% at 32% 24%, rgba(255, 255, 255, 0.35), transparent 70%);
 }
 @media (prefers-reduced-motion: reduce) {
   .hw-beacon,
