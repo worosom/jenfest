@@ -178,7 +178,7 @@ const HuntersWallet = ({ onClose }) => {
 
   return (
     <GameShell title="Hunter's Wallet" onClose={onClose} scroll={false} toast={record.toast}>
-      <div className="flex-1 min-h-0 flex flex-col min-[820px]:flex-row">
+      <div className="relative flex-1 min-h-0 flex flex-col min-[820px]:flex-row">
         <div className="flex-1 min-h-0 min-w-0 flex flex-col">
           {/* What's been found, the clock, and the tools */}
           <div className="flex items-center gap-2 px-3 py-2">
@@ -265,38 +265,45 @@ const HuntersWallet = ({ onClose }) => {
             })}
           </ul>
         </aside>
-      </div>
 
-      {won && (
-        <div className="absolute inset-0 z-30 grid place-items-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="hw-won">
-          <div className="hw-won vellum flourished rounded-sm max-w-sm w-full px-6 py-6 text-center shadow-[0_24px_60px_rgba(0,0,0,0.8)]">
-            <h2 id="hw-won" className="font-display text-3xl leading-tight">Hunter's Wallet Recovered!</h2>
-            <p className="italic text-[var(--color-text-secondary)] mt-2 text-balance">
-              “Time will tell who you choose to be{'\u00a0'}— and today, you chose eagle eyes.”
-            </p>
-            <dl className="grid grid-cols-3 gap-2 mt-5">
-              {[
-                ['Time', clock(seconds)],
-                ['Accuracy', `${taps ? Math.round((found.size / taps) * 100) : 100}%`],
-                ['Hints', hints],
-              ].map(([label, value]) => (
-                <div key={label} className="flex flex-col-reverse">
-                  <dt className="text-xs text-[var(--color-text-light)]">{label}</dt>
-                  <dd className="font-bold text-xl tabular-nums">{value}</dd>
+        {/* Under the header, so the game can still be closed from here */}
+        {won && (
+          <div className="absolute inset-0 z-30 grid place-items-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="hw-won">
+            <div className="hw-won vellum flourished rounded-sm max-w-sm w-full px-6 py-6 text-center shadow-[0_24px_60px_rgba(0,0,0,0.8)]">
+              <h2 id="hw-won" className="font-display text-3xl leading-tight">Hunter's Wallet Recovered!</h2>
+              <p className="italic text-[var(--color-text-secondary)] mt-2 text-balance">
+                “Time will tell who you choose to be{'\u00a0'}— and today, you chose eagle eyes.”
+              </p>
+              <dl className="grid grid-cols-3 gap-2 mt-5">
+                {[
+                  ['Time', clock(seconds)],
+                  ['Accuracy', `${taps ? Math.round((found.size / taps) * 100) : 100}%`],
+                  ['Hints', hints],
+                ].map(([label, value]) => (
+                  <div key={label} className="flex flex-col-reverse">
+                    <dt className="text-xs text-[var(--color-text-light)]">{label}</dt>
+                    <dd className="font-bold text-xl tabular-nums">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-6 flex flex-col gap-2 items-center">
+                <button onClick={hideAgain} className="iron rounded-lg py-2.5 font-bold w-full">
+                  Hide them again
+                </button>
+                <div className="flex gap-5">
+                  <button onClick={() => setWon(false)} className="hit text-sm text-[var(--color-clay)] font-bold underline-offset-2 hover:underline">
+                    Look at the tapestry
+                  </button>
+                  <button onClick={onClose} className="hit text-sm text-[var(--color-clay)] font-bold underline-offset-2 hover:underline">
+                    Back to the feed
+                  </button>
                 </div>
-              ))}
-            </dl>
-            <div className="mt-6 flex flex-col gap-2 items-center">
-              <button onClick={hideAgain} className="iron rounded-lg py-2.5 font-bold w-full">
-                Hide them again
-              </button>
-              <button onClick={() => setWon(false)} className="hit text-sm text-[var(--color-clay)] font-bold underline-offset-2 hover:underline">
-                Look at the tapestry
-              </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
+
     </GameShell>
   );
 };
