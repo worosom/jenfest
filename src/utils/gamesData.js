@@ -45,5 +45,16 @@ export const gamesData = [
     createdAt: new Date("2026-12-07T12:00:01"),
     published: true,
   },
+  {
+    id: "hunterswallet",
+    title: "Where Is Hunter's Wallet?",
+    postType: "game",
+    gameType: "hunterswallet",
+    content:
+      "Hunter's Wallet was lost somewhere between the easel and the Lowlands, and six relics of RemFest with it. All of them are woven into the Chronicles tapestry, and all of them small. Eagle eyes only.",
+    authorId: "system",
+    createdAt: new Date("2026-12-21"),
+    published: true,
+  },
   // Add more games here as needed
 ];

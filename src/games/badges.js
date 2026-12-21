@@ -28,6 +28,12 @@ export const GAME_BADGES = {
     tried: { name: 'Entered the Bank', text: 'Turned a card in The Robbed Bank.' },
     completed: { name: 'Recovered the Cards', text: 'Recovered every card the robbers took.' },
   },
+  hunterswallet: {
+    game: "Where Is Hunter's Wallet?",
+    sigil: '🦅',
+    tried: { name: 'Kept an Eye Out', text: "Searched the tapestry for Hunter's Wallet." },
+    completed: { name: 'Eagle Eyes', text: "Recovered Hunter's Wallet and all six relics, in Eagle Eye." },
+  },
 };
 
 // Records progress in one game. Writes only what is new, and returns a toast to show

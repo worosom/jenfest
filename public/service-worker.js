@@ -5,6 +5,8 @@
 // - Pages: the network first, but never more than a few seconds of waiting on a weak signal;
 //   then the saved copy.
 // - Textures, fonts and pictures: shown from here at once, refreshed quietly behind.
+// - A game's own art (/games/…): saved as it is first seen, then always served from here. Each
+//   file is named by its version, so it never needs refreshing.
 // - Firebase, Auth0 and the Netlify functions are never touched: they handle their own offline.
 //
 // At build time, vite.config.js fills in BUILD and PRECACHE below.
@@ -17,9 +19,11 @@ const APP = 'remquest-app'; // built files from this build and the one before
 const PAGES = 'remquest-pages';
 const MEDIA = 'remquest-media'; // textures, fonts, icons, map
 const PHOTOS = 'remquest-photos'; // pictures people post (Firebase Storage)
-const KEEP = [APP, PAGES, MEDIA, PHOTOS];
+const GAME_ART = 'remquest-game-art'; // the tapestry's tiles and the like
+const KEEP = [APP, PAGES, MEDIA, PHOTOS, GAME_ART];
 const MANIFEST_KEY = '/__remquest-precache'; // which built files the current build needs
 const PHOTO_LIMIT = 300;
+const GAME_ART_LIMIT = 160;
 const PAGE_WAIT = 3500;
 
 self.addEventListener('install', (event) => {
@@ -94,6 +98,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(builtFile(request));
     return;
   }
+  if (url.pathname.startsWith('/games/')) {
+    event.respondWith(gameArt(request));
+    return;
+  }
   // Audio is streamed in ranges, which can't be stored whole: left to the browser
   if (MEDIA_FILE.test(url.pathname) || url.pathname === '/manifest.json') {
     event.respondWith(fromCacheThenRefresh(MEDIA, request));
@@ -119,6 +127,19 @@ async function builtFile(request) {
   // Netlify answers a missing file with the app page; never keep that as a script
   const type = res.headers.get('content-type') || '';
   if (res.ok && !type.includes('text/html')) app.put(request, res.clone());
+  return res;
+}
+
+async function gameArt(request) {
+  const cache = await caches.open(GAME_ART);
+  const saved = await cache.match(request, { ignoreVary: true });
+  if (saved) return saved;
+  const res = await fetch(request);
+  const type = res.headers.get('content-type') || '';
+  if (res.ok && !type.includes('text/html')) {
+    await cache.put(request, res.clone());
+    trim(cache, GAME_ART_LIMIT);
+  }
   return res;
 }
 

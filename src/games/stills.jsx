@@ -98,3 +98,11 @@ export const BankStill = () => (
   </span>
 );
 
+
+// A patch of the Chronicles tapestry, with a glass held over it
+export const WalletStill = () => (
+  <span className="hw-still">
+    <img src="/games/wallet/still.webp?v=1" alt="" width="640" height="384" loading="lazy" draggable="false" />
+    <span className="hw-lens" aria-hidden="true" />
+  </span>
+);
